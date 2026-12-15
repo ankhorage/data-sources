@@ -47,8 +47,8 @@ interface OpenApiDiscoveryPlan {
 }
 
 interface OpenApiDiscoveryCandidate {
-  readonly url: string;
   readonly scopeToRequestedService: boolean;
+  readonly url: string;
 }
 
 /*** Normalizes trailing slashes for segment-safe service-path comparisons. */

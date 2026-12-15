@@ -16,9 +16,9 @@ import type {
 
 interface OwnerEntry {
   readonly api: ApiDefinition;
-  readonly operation: DataOperationConfig;
-  readonly fieldNames: ReadonlyMap<string, string>;
   readonly descriptor: FlowApiOperationDescriptor;
+  readonly fieldNames: ReadonlyMap<string, string>;
+  readonly operation: DataOperationConfig;
 }
 
 /** Resolves handles only within the private owner registry and never echoes rejected identities. */
@@ -81,7 +81,7 @@ function resolveFlowParameters(
 function resolveFlowBody(
   body: DataContractValue | undefined,
   entry: OwnerEntry,
-): { readonly value: DataContractValue | undefined } | undefined {
+): undefined | { readonly value: DataContractValue | undefined } {
   if (body === undefined) return { value: undefined };
   const schema = entry.descriptor.input.body?.schema;
   if (schema === undefined) return undefined;

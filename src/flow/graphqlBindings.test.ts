@@ -1,9 +1,12 @@
-import type { DataContractValue } from '@ankhorage/contracts/data';
 import { expect, it } from 'bun:test';
 
+import type { DataContractValue } from '@ankhorage/contracts/data';
+
 import { createGraphQlApi } from '../graphql';
-import { createFlowApiOperationOwner } from './index';
+
 import type { FlowApiOperationDescriptor, FlowApiOperationOwner } from './types';
+
+import { createFlowApiOperationOwner } from './index';
 
 const flowHandleKey = new TextEncoder().encode('01234567890123456789012345678901');
 

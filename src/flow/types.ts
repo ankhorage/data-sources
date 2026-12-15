@@ -10,19 +10,19 @@ import type { FlowProviderCapabilityRef } from '@ankhorage/contracts/flow';
 
 /** A credential-free, serializable description of one Data Sources operation. */
 export interface FlowApiOperationDescriptor {
-  readonly id: string;
-  readonly capability: FlowProviderCapabilityRef;
-  readonly source: FlowApiOperationSource;
-  readonly protocol: 'graphql' | 'http';
-  readonly intent: DataOperationIntent;
-  readonly method?: FlowApiOperationMethod;
-  readonly endpoint: FlowApiOperationEndpoint;
-  readonly input: FlowApiOperationInput;
-  readonly result: FlowApiOperationResult;
-  readonly errors: readonly FlowApiOperationErrorCategory[];
-  readonly pagination?: FlowApiOperationPagination;
-  readonly rateLimit: FlowApiOperationRateLimit;
   readonly auth: FlowApiOperationAuthRequirement;
+  readonly capability: FlowProviderCapabilityRef;
+  readonly endpoint: FlowApiOperationEndpoint;
+  readonly errors: readonly FlowApiOperationErrorCategory[];
+  readonly id: string;
+  readonly input: FlowApiOperationInput;
+  readonly intent: DataOperationIntent;
+  readonly protocol: 'graphql' | 'http';
+  readonly rateLimit: FlowApiOperationRateLimit;
+  readonly result: FlowApiOperationResult;
+  readonly source: FlowApiOperationSource;
+  readonly method?: FlowApiOperationMethod;
+  readonly pagination?: FlowApiOperationPagination;
 }
 
 /** The server-side Data Sources identity resolved when a Flow capability is invoked. */
@@ -53,8 +53,8 @@ export interface FlowApiOperationParameter {
 
 /** Values bound by a Flow consumer using only persisted opaque handles. */
 export interface FlowApiOperationBindings {
-  readonly parameters?: Readonly<Record<string, DataContractValue>>;
   readonly body?: DataContractValue;
+  readonly parameters?: Readonly<Record<string, DataContractValue>>;
 }
 
 /** Server-owned 32-byte key material that makes persisted Flow handles opaque and restart-stable.
@@ -81,14 +81,14 @@ export interface FlowApiOperationOwner {
     endpointId: string,
     operationId: string,
   ): DataSourceDiagnosticResult<FlowApiOperationDescriptor>;
-  resolve(
-    descriptor: FlowApiOperationDescriptor,
-    bindings: FlowApiOperationBindings,
-  ): DataSourceDiagnosticResult<ResolvedFlowApiOperation>;
   projectResult(
     descriptor: FlowApiOperationDescriptor,
     value: DataContractValue,
   ): DataSourceDiagnosticResult<DataContractValue>;
+  resolve(
+    descriptor: FlowApiOperationDescriptor,
+    bindings: FlowApiOperationBindings,
+  ): DataSourceDiagnosticResult<ResolvedFlowApiOperation>;
 }
 
 /** Public HTTP methods recognized by the Flow descriptor protocol. */
@@ -102,12 +102,12 @@ export interface FlowApiOperationPagination {
 
 /** The response contract and artifact shape available to a Flow node. */
 export interface FlowApiOperationResult {
-  readonly response?: {
-    readonly status?: number;
-    readonly schema?: DataSchema;
-  };
   readonly artifact: {
     readonly kind: 'artifact';
+  };
+  readonly response?: {
+    readonly schema?: DataSchema;
+    readonly status?: number;
   };
 }
 

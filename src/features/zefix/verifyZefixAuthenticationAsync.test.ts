@@ -5,9 +5,9 @@ import { verifyZefixAuthenticationAsync } from '../../index.js';
 describe('Zefix Basic authentication', () => {
   it('performs one protected request and returns only a safe status', async () => {
     const requests: {
-      url: string;
-      authorization: string | null;
+      authorization: null | string;
       redirect: RequestRedirect;
+      url: string;
     }[] = [];
     const result = await verifyZefixAuthenticationAsync({
       username: 'user@example.ch',

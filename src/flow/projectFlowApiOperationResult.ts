@@ -10,9 +10,9 @@ import { matchesFlowSchema } from './matchesFlowSchema.js';
 import type { FlowApiOperationDescriptor } from './types.js';
 
 interface FlowResultOwnerEntry {
-  readonly operation: DataOperationConfig;
-  readonly fieldNames: ReadonlyMap<string, string>;
   readonly descriptor: FlowApiOperationDescriptor;
+  readonly fieldNames: ReadonlyMap<string, string>;
+  readonly operation: DataOperationConfig;
 }
 
 /*** Converts a provider response into the registered opaque Flow result field handles. */

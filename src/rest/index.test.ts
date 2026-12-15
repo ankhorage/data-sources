@@ -31,7 +31,7 @@ function definition(): ManualRestApiDefinition {
               },
             ],
           },
-          { id: 'posts.create', method: 'POST', intent: 'create', path: '/posts' },
+          { id: 'posts.create', intent: 'create', method: 'POST', path: '/posts' },
         ],
       },
     ],
@@ -74,7 +74,7 @@ describe('manual REST API normalization', () => {
         {
           id: 'broken',
           path: '/broken/{id}',
-          operations: [{ id: 'broken.trace', method: 'TRACE', intent: 'read' }],
+          operations: [{ id: 'broken.trace', intent: 'read', method: 'TRACE' }],
         },
       ],
     });

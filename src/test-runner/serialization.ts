@@ -137,7 +137,7 @@ function readValue(
 }
 
 function isDataContractValue(value: unknown): value is DataContractValue {
-  if (value === null || ['string', 'number', 'boolean'].includes(typeof value)) return true;
+  if (value === null || ['boolean', 'number', 'string'].includes(typeof value)) return true;
   if (Array.isArray(value)) return value.every(isDataContractValue);
   return typeof value === 'object' && Object.values(value).every(isDataContractValue);
 }

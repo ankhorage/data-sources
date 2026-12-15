@@ -81,9 +81,9 @@ describe('GraphQL API normalization', () => {
       introspectionEnabled: false,
       operations: [
         {
+          document: 'query Viewer { viewer { id } }',
           id: 'query.viewer',
           kind: 'query',
-          document: 'query Viewer { viewer { id } }',
         },
       ],
     });

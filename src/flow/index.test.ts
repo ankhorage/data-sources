@@ -1,9 +1,11 @@
-import type { ApiDefinition, DataSchema } from '@ankhorage/contracts/data';
 import { expect, it } from 'bun:test';
+
+import type { ApiDefinition, DataSchema } from '@ankhorage/contracts/data';
 
 import { createGraphQlApi } from '../graphql';
 import { importOpenApiDocument } from '../openapi';
 import { createManualRestApi, type ManualRestOperationDefinition } from '../rest';
+
 import { createFlowApiOperationOwner } from './index';
 
 const secret = 'do-not-persist';
@@ -20,7 +22,7 @@ const unclassifiedOperation: Partial<ManualRestOperationDefinition> = {
   description: secret,
   path: `/orders/{orderId}?access_token=${secret}`,
   parameters: [
-    { name: 'orderId', location: 'path' },
+    { location: 'path', name: 'orderId' },
     {
       name: secret,
       location: 'query',
@@ -125,7 +127,7 @@ it('projects REST operations as stable, typed, secret-free Flow descriptors', ()
     result: { artifact: { kind: 'artifact' } },
     pagination: { kind: 'page' },
     rateLimit: { kind: 'unknown' },
-    auth: { required: true, kind: 'oauth2' },
+    auth: { kind: 'oauth2', required: true },
   });
   expect(JSON.stringify(result.data)).not.toContain(secret);
   expect(JSON.stringify(result.data)).not.toContain('credential-secret');
@@ -198,8 +200,8 @@ it('fails closed without echoing rejected parameter values', () => {
   const header = project(
     restApi({
       parameters: [
-        { name: 'orderId', location: 'path' },
-        { name: 'x-api-key', location: 'header' },
+        { location: 'path', name: 'orderId' },
+        { location: 'header', name: 'x-api-key' },
       ],
     }),
     'orders',

@@ -13,11 +13,11 @@ export function projectFlowOperationOutput(
   diagnostics: DataSourceDiagnostic[],
   createFieldHandle: (name: string, identity: string) => string,
 ):
+  | undefined
   | {
       readonly result: FlowApiOperationResult;
       readonly pagination?: NonNullable<FlowApiOperationDescriptor['pagination']>;
-    }
-  | undefined {
+    } {
   const { response } = operation;
   const schema =
     response?.schema === undefined
