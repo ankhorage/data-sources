@@ -20,8 +20,8 @@ export type EndpointTestCredentialResolver = (
 ) => EndpointTestCredential | Promise<EndpointTestCredential | undefined> | undefined;
 
 export interface EndpointTestFetchInit {
-  readonly method: string;
   readonly headers: EndpointTestHeaders;
+  readonly method: string;
   readonly body?: string;
 }
 
@@ -40,42 +40,42 @@ export interface EndpointTestInput {
   readonly api: ApiDefinition;
   readonly endpointId: EndpointId;
   readonly operationId: OperationId;
-  readonly values?: EndpointTestInputValues;
+  readonly credentialResolver?: EndpointTestCredentialResolver;
   readonly dryRun?: boolean;
   readonly fetch?: EndpointTestFetch;
-  readonly credentialResolver?: EndpointTestCredentialResolver;
+  readonly values?: EndpointTestInputValues;
 }
 
 export interface EndpointTestRequestDiagnostic {
   readonly apiId: string;
+  readonly dryRun: boolean;
   readonly endpointId: EndpointId;
+  readonly headers: EndpointTestHeaders;
+  readonly method: string;
   readonly operationId: OperationId;
   readonly url: string;
-  readonly method: string;
-  readonly headers: EndpointTestHeaders;
   readonly body?: string;
-  readonly dryRun: boolean;
 }
 
 export interface EndpointTestResponseDiagnostic {
-  readonly status: number;
   readonly ok: boolean;
-  readonly headers?: EndpointTestHeaders;
+  readonly status: number;
   readonly bodyText?: string;
+  readonly headers?: EndpointTestHeaders;
   readonly parsedBody?: DataContractValue;
 }
 
 export type EndpointTestResult =
   | {
-      readonly ok: true;
-      readonly request: EndpointTestRequestDiagnostic;
-      readonly response?: EndpointTestResponseDiagnostic;
-      readonly data?: DataContractValue;
       readonly diagnostics: readonly DataSourceDiagnostic[];
-    }
-  | {
       readonly ok: false;
       readonly request?: EndpointTestRequestDiagnostic;
       readonly response?: EndpointTestResponseDiagnostic;
+    }
+  | {
       readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly ok: true;
+      readonly request: EndpointTestRequestDiagnostic;
+      readonly data?: DataContractValue;
+      readonly response?: EndpointTestResponseDiagnostic;
     };

@@ -1,7 +1,9 @@
-import type { ApiDefinition } from '@ankhorage/contracts/data';
 import { expect, it } from 'bun:test';
 
+import type { ApiDefinition } from '@ankhorage/contracts/data';
+
 import { createManualRestApi } from '../rest';
+
 import { createFlowApiOperationOwner } from './index';
 
 const firstHandleKey = new TextEncoder().encode('01234567890123456789012345678901');

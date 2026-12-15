@@ -1,14 +1,17 @@
+import { expect, it } from 'bun:test';
+
 import type {
   DataContractValue,
   DataSchema,
   DataSourceDiagnosticResult,
 } from '@ankhorage/contracts/data';
-import { expect, it } from 'bun:test';
 
 import { createGraphQlApi } from '../graphql';
 import { createManualRestApi } from '../rest';
-import { createFlowApiOperationOwner } from './index';
+
 import type { FlowApiOperationDescriptor } from './types';
+
+import { createFlowApiOperationOwner } from './index';
 
 const flowHandleKey = new TextEncoder().encode('01234567890123456789012345678901');
 
@@ -137,13 +140,13 @@ it('rejects invalid provider output values without leaking provider secrets', ()
   if (!descriptor.ok) return;
   const sentinel = 'provider-output-sentinel-secret';
   const invalidValues: readonly DataContractValue[] = [
-    { id: 42, count: 2 },
+    { count: 2, id: 42 },
     { id: sentinel, count: 'wrong-integer' },
     { id: { value: sentinel }, count: 2 },
     { id: sentinel, count: 2, detail: { id: 'wrong-boolean' } },
     { id: sentinel, count: 2, items: [{ price: 'wrong-number' }] },
     { count: 2 },
-    { id: null, count: 2 },
+    { count: 2, id: null },
   ];
 
   for (const value of invalidValues) {

@@ -12,6 +12,7 @@ import {
   type GraphQlIntrospectionResult,
 } from '../graphql/index.js';
 import { importOpenApiDocument, type OpenApiDocumentObject } from '../openapi/index.js';
+
 import {
   isSuccessfulStatus,
   normalizeCandidateUrl,
@@ -30,8 +31,8 @@ export const DEFAULT_OPENAPI_DISCOVERY_PATHS = [
 ] as const;
 
 export interface ExternalApiFetchInit {
-  readonly method: 'GET' | 'POST';
   readonly headers: Readonly<Record<string, string>>;
+  readonly method: 'GET' | 'POST';
   readonly body?: string;
 }
 
@@ -54,58 +55,58 @@ export type OpenApiDiscoveryAttemptOutcome =
   | 'unsupported-document';
 
 export interface OpenApiDiscoveryAttempt {
-  readonly url: string;
   readonly outcome: OpenApiDiscoveryAttemptOutcome;
+  readonly url: string;
   readonly status?: number;
 }
 
 export interface DiscoverOpenApiInput {
+  readonly fetch: ExternalApiFetch;
   readonly id: string;
   readonly url: string;
-  readonly fetch: ExternalApiFetch;
   readonly baseUrl?: string;
+  readonly conventionalPaths?: readonly string[];
   readonly credential?: CredentialRef;
-  readonly name?: string;
   readonly description?: string;
   readonly metadata?: DataContractValue;
-  readonly conventionalPaths?: readonly string[];
+  readonly name?: string;
 }
 
 export type DiscoverOpenApiResult =
   | {
-      readonly ok: true;
-      readonly data: ExternalRestApiDefinition;
-      readonly documentUrl: string;
       readonly attempts: readonly OpenApiDiscoveryAttempt[];
+      readonly data: ExternalRestApiDefinition;
       readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly documentUrl: string;
+      readonly ok: true;
     }
   | {
-      readonly ok: false;
       readonly attempts: readonly OpenApiDiscoveryAttempt[];
       readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly ok: false;
     };
 
 export interface IntrospectGraphQlApiInput {
-  readonly id: string;
   readonly endpointUrl: string;
   readonly fetch: ExternalApiFetch;
-  readonly headers?: Readonly<Record<string, string>>;
+  readonly id: string;
   readonly credential?: CredentialRef;
-  readonly name?: string;
   readonly description?: string;
-  readonly schemaVersion?: string;
+  readonly headers?: Readonly<Record<string, string>>;
   readonly metadata?: DataContractValue;
+  readonly name?: string;
+  readonly schemaVersion?: string;
 }
 
 export type IntrospectGraphQlApiResult =
   | {
-      readonly ok: true;
       readonly data: ExternalGraphQlApiDefinition;
       readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly ok: true;
     }
   | {
-      readonly ok: false;
       readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly ok: false;
       readonly status?: number;
     };
 

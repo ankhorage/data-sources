@@ -52,8 +52,8 @@ export const GRAPHQL_INTROSPECTION_QUERY = `query AnkhorageGraphQlIntrospection 
 }`;
 
 export interface GraphQlIntrospectionRequest {
-  readonly query: typeof GRAPHQL_INTROSPECTION_QUERY;
   readonly operationName: 'AnkhorageGraphQlIntrospection';
+  readonly query: typeof GRAPHQL_INTROSPECTION_QUERY;
 }
 
 export function createGraphQlIntrospectionRequest(): GraphQlIntrospectionRequest {

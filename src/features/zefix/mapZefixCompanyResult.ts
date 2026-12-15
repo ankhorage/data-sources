@@ -14,8 +14,8 @@ import type {
  * intentionally absent: they must be stored by their application owner, not mixed with Zefix data.
  */
 export function mapZefixCompanyResult(
-  wire: ZefixCompanyShort | ZefixCompanyFull,
-): ZefixCompanyResult | undefined {
+  wire: ZefixCompanyFull | ZefixCompanyShort,
+): undefined | ZefixCompanyResult {
   if (wire.uid === undefined || !ZEFIX_UID_PATTERN.test(wire.uid)) return undefined;
 
   return {
@@ -37,24 +37,24 @@ export function mapZefixCompanyResult(
 }
 
 export interface ZefixCompanyResult {
-  readonly provider: 'zefix';
-  /** Exact provider DTO, never a location for manual CRM fields. */
-  readonly wire: ZefixCompanyShort | ZefixCompanyFull;
   /** Curated provider facts used for acquisition; all fields come directly from `wire`. */
   readonly company: ZefixCompanyResultCompany;
+  readonly provider: 'zefix';
+  /** Exact provider DTO, never a location for manual CRM fields. */
+  readonly wire: ZefixCompanyFull | ZefixCompanyShort;
 }
 
 export interface ZefixCompanyResultCompany {
   readonly uid: string;
-  readonly name?: string;
-  readonly ehraid?: number;
-  readonly chid?: string;
-  readonly legalSeat?: string;
-  readonly canton?: string;
-  readonly legalForm?: ZefixLegalForm;
-  readonly status?: ZefixCompanyStatus;
   readonly address?: ZefixAddress;
+  readonly canton?: string;
+  readonly chid?: string;
+  readonly ehraid?: number;
+  readonly legalForm?: ZefixLegalForm;
+  readonly legalSeat?: string;
+  readonly name?: string;
   readonly purpose?: string;
+  readonly status?: ZefixCompanyStatus;
 }
 
 const ZEFIX_UID_PATTERN = /^CHE-?\d{3}\.?\d{3}\.?\d{3}$/;

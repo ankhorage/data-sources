@@ -9,9 +9,9 @@ import { testEndpoint } from '../../test-runner/index.js';
  * @security verifyZefixAuthenticationAsync.test.ts#performs one protected request and returns only a safe status
  */
 export async function verifyZefixAuthenticationAsync(input: {
-  readonly username?: string;
-  readonly password?: string;
   readonly fetch?: typeof globalThis.fetch;
+  readonly password?: string;
+  readonly username?: string;
 }): Promise<ZefixAuthenticationStatus> {
   const { username, password } = input;
   if (
@@ -59,11 +59,11 @@ export async function verifyZefixAuthenticationAsync(input: {
 
 type ZefixAuthenticationStatus =
   | 'authenticated'
-  | 'missing-credentials'
-  | 'unauthorized'
   | 'forbidden'
-  | 'rate-limited'
+  | 'missing-credentials'
   | 'network-error'
+  | 'rate-limited'
+  | 'unauthorized'
   | 'upstream-error';
 
 const ZEFIX_AUTHENTICATION_API = normalizeManualRestApi({
@@ -75,7 +75,7 @@ const ZEFIX_AUTHENTICATION_API = normalizeManualRestApi({
     {
       id: 'legal-form',
       path: '/api/v1/legalForm',
-      operations: [{ id: 'legal-form.list', method: 'GET', intent: 'read' }],
+      operations: [{ id: 'legal-form.list', intent: 'read', method: 'GET' }],
     },
   ],
 });

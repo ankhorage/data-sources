@@ -1,7 +1,9 @@
-import { isCapability } from '@ankhorage/capability';
 import { describe, expect, test } from 'bun:test';
 
+import { isCapability } from '@ankhorage/capability';
+
 import packageManifest from '../../package.json';
+
 import { CAPABILITIES } from './index';
 
 describe('CAPABILITIES', () => {

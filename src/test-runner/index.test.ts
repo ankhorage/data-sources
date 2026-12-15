@@ -1,5 +1,6 @@
-import type { ApiDefinition, ExternalRestApiDefinition } from '@ankhorage/contracts/data';
 import { expect, it } from 'bun:test';
+
+import type { ApiDefinition, ExternalRestApiDefinition } from '@ankhorage/contracts/data';
 
 import { buildEndpointTestRequest, type EndpointTestFetch, testEndpoint } from './index';
 
@@ -141,7 +142,7 @@ it('serializes body parameters without provider-specific handling', async () => 
     endpointId: 'posts',
     operationId: 'posts.create',
     dryRun: true,
-    values: { title: 'Hello', published: true },
+    values: { published: true, title: 'Hello' },
     credentialResolver: () => ({ headers: {} }),
   });
   expect(result.ok).toBe(true);
