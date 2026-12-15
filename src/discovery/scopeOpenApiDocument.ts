@@ -31,8 +31,8 @@ export function scopeOpenApiDocument(
 }
 
 type ScopeOpenApiDocumentResult =
-  | { readonly ok: true; readonly document: OpenApiDocumentObject }
-  | { readonly ok: false; readonly diagnostic: DataSourceDiagnostic };
+  | { readonly diagnostic: DataSourceDiagnostic; readonly ok: false }
+  | { readonly document: OpenApiDocumentObject; readonly ok: true };
 
 /*** Removes credentials, query parameters, and fragments from a URL included in diagnostics. */
 function redactDiagnosticUrl(rawUrl: string): string {

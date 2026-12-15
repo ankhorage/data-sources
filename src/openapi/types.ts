@@ -9,21 +9,21 @@ export interface OpenApiServerObject {
 
 export interface OpenApiSchemaObject {
   readonly $ref?: string;
-  readonly type?: string | readonly string[];
-  readonly title?: string;
-  readonly description?: string;
-  readonly enum?: readonly DataContractValue[];
-  readonly const?: DataContractValue;
-  readonly default?: DataContractValue;
-  readonly format?: string;
-  readonly nullable?: boolean;
-  readonly required?: readonly string[];
-  readonly properties?: Readonly<Record<string, OpenApiSchemaObject>>;
   readonly additionalProperties?: boolean | OpenApiSchemaObject;
-  readonly items?: OpenApiSchemaObject;
   readonly allOf?: readonly OpenApiSchemaObject[];
   readonly anyOf?: readonly OpenApiSchemaObject[];
+  readonly const?: DataContractValue;
+  readonly default?: DataContractValue;
+  readonly description?: string;
+  readonly enum?: readonly DataContractValue[];
+  readonly format?: string;
+  readonly items?: OpenApiSchemaObject;
+  readonly nullable?: boolean;
   readonly oneOf?: readonly OpenApiSchemaObject[];
+  readonly properties?: Readonly<Record<string, OpenApiSchemaObject>>;
+  readonly required?: readonly string[];
+  readonly title?: string;
+  readonly type?: readonly string[] | string;
 }
 
 export interface OpenApiMediaTypeObject {
@@ -31,32 +31,32 @@ export interface OpenApiMediaTypeObject {
 }
 
 export interface OpenApiRequestBodyObject {
+  readonly content?: Readonly<Record<string, OpenApiMediaTypeObject>>;
   readonly description?: string;
   readonly required?: boolean;
-  readonly content?: Readonly<Record<string, OpenApiMediaTypeObject>>;
 }
 
 export interface OpenApiResponseObject {
-  readonly description?: string;
   readonly content?: Readonly<Record<string, OpenApiMediaTypeObject>>;
+  readonly description?: string;
 }
 
 export interface OpenApiParameterObject {
-  readonly name: string;
   readonly in: string;
-  readonly required?: boolean;
+  readonly name: string;
   readonly description?: string;
+  readonly required?: boolean;
   readonly schema?: OpenApiSchemaObject;
 }
 
 export interface OpenApiOperationObject {
-  readonly operationId?: string;
-  readonly summary?: string;
-  readonly description?: string;
   readonly deprecated?: boolean;
+  readonly description?: string;
+  readonly operationId?: string;
   readonly parameters?: readonly OpenApiParameterObject[];
   readonly requestBody?: OpenApiRequestBodyObject;
   readonly responses?: Readonly<Record<string, OpenApiResponseObject>>;
+  readonly summary?: string;
 }
 
 export type OpenApiPathItemObject = Partial<Record<OpenApiHttpMethod, OpenApiOperationObject>> & {
@@ -69,25 +69,25 @@ export interface OpenApiComponentsObject {
 }
 
 export interface OpenApiDocumentObject {
-  readonly openapi?: string;
+  readonly components?: OpenApiComponentsObject;
   readonly info?: {
+    readonly description?: string;
     readonly title?: string;
     readonly version?: string;
-    readonly description?: string;
   };
-  readonly servers?: readonly OpenApiServerObject[];
+  readonly openapi?: string;
   readonly paths?: Readonly<Record<string, OpenApiPathItemObject>>;
-  readonly components?: OpenApiComponentsObject;
+  readonly servers?: readonly OpenApiServerObject[];
 }
 
 export interface OpenApiImportInput {
-  readonly id: string;
   readonly document: OpenApiDocumentObject;
+  readonly id: string;
   readonly baseUrl?: string;
   readonly credential?: CredentialRef;
+  readonly description?: string;
   readonly documentId?: string;
   readonly documentUrl?: string;
-  readonly name?: string;
-  readonly description?: string;
   readonly metadata?: DataContractValue;
+  readonly name?: string;
 }

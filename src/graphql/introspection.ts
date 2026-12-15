@@ -40,7 +40,7 @@ export function normalizeGraphQlIntrospectionOperations(
 
 function normalizeRootOperations(
   kind: GraphQlOperationKind,
-  rootTypeName: string | null | undefined,
+  rootTypeName: null | string | undefined,
   types: readonly GraphQlIntrospectionType[],
 ): readonly GraphQlOperationDefinition[] {
   if (rootTypeName === undefined || rootTypeName === null) return [];
@@ -146,7 +146,7 @@ function normalizeGraphQlTypeRef(type: GraphQlIntrospectionTypeRef): DataSchema 
   return type.name === undefined || type.name === null ? {} : { ref: { id: type.name } };
 }
 
-function normalizeGraphQlNamedScalar(name: string | null | undefined): DataSchema {
+function normalizeGraphQlNamedScalar(name: null | string | undefined): DataSchema {
   if (name === 'Boolean') return { type: 'boolean' };
   if (name === 'Float') return { type: 'number' };
   if (name === 'ID' || name === 'String') return { type: 'string' };

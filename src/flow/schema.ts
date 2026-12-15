@@ -34,11 +34,11 @@ function projectSchemaIdentity(schema: DataSchema): DataSchema {
 
 /** Copies validated recursive schema composition fields. */
 function projectSchemaComposition(children: {
-  readonly items?: DataSchema;
+  readonly additionalProperties?: boolean | DataSchema;
   readonly allOf?: readonly DataSchema[];
   readonly anyOf?: readonly DataSchema[];
+  readonly items?: DataSchema;
   readonly oneOf?: readonly DataSchema[];
-  readonly additionalProperties?: boolean | DataSchema;
 }): DataSchema {
   return {
     ...(children.additionalProperties === undefined
@@ -58,14 +58,14 @@ function projectChildren(
   path: string,
   createFieldHandle: (name: string, identity: string) => string,
 ):
+  | undefined
   | {
-      readonly items?: DataSchema;
+      readonly additionalProperties?: boolean | DataSchema;
       readonly allOf?: readonly DataSchema[];
       readonly anyOf?: readonly DataSchema[];
+      readonly items?: DataSchema;
       readonly oneOf?: readonly DataSchema[];
-      readonly additionalProperties?: boolean | DataSchema;
-    }
-  | undefined {
+    } {
   const items = projectOptional(schema.items, diagnostics, `${path}[]`, createFieldHandle);
   const allOf = projectList(schema.allOf, diagnostics, `${path}.allOf`, createFieldHandle);
   const anyOf = projectList(schema.anyOf, diagnostics, `${path}.anyOf`, createFieldHandle);
@@ -134,11 +134,11 @@ function projectProperties(
 function isOptionalProjectionValid(
   schema: DataSchema,
   projections: {
-    readonly items?: DataSchema;
+    readonly additionalProperties?: boolean | DataSchema;
     readonly allOf?: readonly DataSchema[];
     readonly anyOf?: readonly DataSchema[];
+    readonly items?: DataSchema;
     readonly oneOf?: readonly DataSchema[];
-    readonly additionalProperties?: boolean | DataSchema;
   },
 ): boolean {
   return !(

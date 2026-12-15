@@ -6,13 +6,15 @@ import type {
 } from '@ankhorage/contracts/data';
 import { isDataSchema } from '@ankhorage/contracts/data';
 
+import { isDataContractList, isDataContractRecord } from './dataContractGuards.js';
+import { findFlowOwnerEntry } from './findFlowOwnerEntry.js';
 import { matchesFlowSchema } from './matchesFlowSchema.js';
 import type { FlowApiOperationDescriptor } from './types.js';
 
 interface FlowResultOwnerEntry {
-  readonly operation: DataOperationConfig;
-  readonly fieldNames: ReadonlyMap<string, string>;
   readonly descriptor: FlowApiOperationDescriptor;
+  readonly fieldNames: ReadonlyMap<string, string>;
+  readonly operation: DataOperationConfig;
 }
 
 /*** Converts a provider response into the registered opaque Flow result field handles. */
@@ -21,13 +23,8 @@ export function projectFlowApiOperationResult(
   descriptor: FlowApiOperationDescriptor,
   value: DataContractValue,
 ): DataSourceDiagnosticResult<DataContractValue> {
-  const entry = entries.get(descriptor.source.handle);
-  if (
-    entry === undefined ||
-    descriptor.id !== descriptor.source.handle ||
-    JSON.stringify(descriptor) !== JSON.stringify(entry.descriptor)
-  )
-    return resultNotFound();
+  const entry = findFlowOwnerEntry(entries, descriptor);
+  if (entry === undefined) return resultNotFound();
   const sourceSchema = entry.operation.response?.schema;
   const projectedSchema = entry.descriptor.result.response?.schema;
   if (sourceSchema === undefined || projectedSchema === undefined) return resultNotFound();
@@ -108,16 +105,4 @@ function resultNotFound(): DataSourceDiagnosticResult<never> {
       },
     ],
   };
-}
-
-/*** Narrows serializable values to records before replacing their provider-owned field identities. */
-function isDataContractRecord(
-  value: DataContractValue,
-): value is Readonly<Record<string, DataContractValue>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Narrows serializable values to lists before projecting each declared result item. */
-function isDataContractList(value: DataContractValue): value is readonly DataContractValue[] {
-  return Array.isArray(value);
 }

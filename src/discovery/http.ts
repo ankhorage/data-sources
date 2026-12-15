@@ -2,7 +2,7 @@ interface TextResponse {
   text(): Promise<string>;
 }
 
-export function parseHttpUrl(rawUrl: string): URL | undefined {
+export function parseHttpUrl(rawUrl: string): undefined | URL {
   try {
     const parsed = new URL(rawUrl.trim());
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return undefined;

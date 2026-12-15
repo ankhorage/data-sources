@@ -19,9 +19,9 @@ export type SupportedApiOrigin = (typeof SUPPORTED_API_ORIGINS)[number];
 
 export interface DataSourcesPackageInfo {
   readonly packageName: typeof DATA_SOURCES_PACKAGE_NAME;
-  readonly supportedKinds: typeof SUPPORTED_DATA_SOURCE_KINDS;
   readonly supportedApiOrigins: typeof SUPPORTED_API_ORIGINS;
   readonly supportedApiProtocols: typeof SUPPORTED_API_PROTOCOLS;
+  readonly supportedKinds: typeof SUPPORTED_DATA_SOURCE_KINDS;
 }
 
 export function getDataSourcesPackageInfo(): DataSourcesPackageInfo {

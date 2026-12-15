@@ -57,7 +57,7 @@ export function normalizeOpenApiSchemas(
   );
 }
 
-function normalizeOpenApiSchemaRef(ref: string | undefined): { readonly id: string } | undefined {
+function normalizeOpenApiSchemaRef(ref: string | undefined): undefined | { readonly id: string } {
   if (ref === undefined) return undefined;
   const prefix = '#/components/schemas/';
   return { id: ref.startsWith(prefix) ? ref.slice(prefix.length) : ref };
@@ -86,7 +86,7 @@ function normalizeAdditionalProperties(
 }
 
 function normalizeSchemaType(
-  type: string | readonly string[] | undefined,
+  type: readonly string[] | string | undefined,
 ): DataSchemaPrimitiveType | readonly DataSchemaPrimitiveType[] | undefined {
   if (type === undefined) return undefined;
   if (typeof type === 'string') return isDataSchemaPrimitive(type) ? type : undefined;

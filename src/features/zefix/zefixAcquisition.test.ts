@@ -19,7 +19,7 @@ const SEARCH_COMPANY = {
 const UID_COMPANY = {
   ...SEARCH_COMPANY,
   canton: 'ZH',
-  address: { street: 'Example street', houseNumber: '1', city: 'Zurich', swissZipCode: '8000' },
+  address: { city: 'Zurich', houseNumber: '1', street: 'Example street', swissZipCode: '8000' },
   purpose: 'Documented company purpose',
 } satisfies ZefixCompanyFull;
 
@@ -29,7 +29,7 @@ describe('Zefix Acquisition executor boundary', () => {
       api: createZefixPublicRestApi(),
       endpointId: 'company-search',
       operationId: 'company.search',
-      values: { name: 'Example', activeOnly: true },
+      values: { activeOnly: true, name: 'Example' },
       credentialResolver: () => ({ headers: { authorization: 'Basic trusted-host-only' } }),
       dryRun: true,
     });
@@ -37,9 +37,9 @@ describe('Zefix Acquisition executor boundary', () => {
     expect(result).toMatchObject({
       ok: true,
       request: {
-        url: 'https://www.zefix.admin.ch/ZefixPublicREST/api/v1/company/search',
-        method: 'POST',
         body: '{"name":"Example","activeOnly":true}',
+        method: 'POST',
+        url: 'https://www.zefix.admin.ch/ZefixPublicREST/api/v1/company/search',
       },
     });
   });
@@ -96,9 +96,9 @@ describe('Zefix company result mapper', () => {
         legalForm: { uid: '0101', name: { de: 'Aktiengesellschaft' } },
         status: 'ACTIVE',
         address: {
-          street: 'Example street',
-          houseNumber: '1',
           city: 'Zurich',
+          houseNumber: '1',
+          street: 'Example street',
           swissZipCode: '8000',
         },
         purpose: 'Documented company purpose',

@@ -9,44 +9,44 @@ export type GraphQlOperationKind = 'mutation' | 'query' | 'subscription';
 
 export interface GraphQlIntrospectionTypeRef {
   readonly kind: string;
-  readonly name?: string | null;
+  readonly name?: null | string;
   readonly ofType?: GraphQlIntrospectionTypeRef | null;
 }
 
 export interface GraphQlIntrospectionInputValue {
   readonly name: string;
-  readonly description?: string | null;
   readonly type: GraphQlIntrospectionTypeRef;
-  readonly defaultValue?: string | null;
+  readonly defaultValue?: null | string;
+  readonly description?: null | string;
 }
 
 export interface GraphQlIntrospectionField {
   readonly name: string;
-  readonly description?: string | null;
-  readonly args?: readonly GraphQlIntrospectionInputValue[] | null;
   readonly type: GraphQlIntrospectionTypeRef;
+  readonly args?: null | readonly GraphQlIntrospectionInputValue[];
+  readonly description?: null | string;
 }
 
 export interface GraphQlIntrospectionEnumValue {
   readonly name: string;
-  readonly description?: string | null;
+  readonly description?: null | string;
 }
 
 export interface GraphQlIntrospectionType {
   readonly kind: string;
-  readonly name?: string | null;
-  readonly description?: string | null;
-  readonly fields?: readonly GraphQlIntrospectionField[] | null;
-  readonly inputFields?: readonly GraphQlIntrospectionInputValue[] | null;
-  readonly enumValues?: readonly GraphQlIntrospectionEnumValue[] | null;
-  readonly possibleTypes?: readonly GraphQlIntrospectionTypeRef[] | null;
+  readonly description?: null | string;
+  readonly enumValues?: null | readonly GraphQlIntrospectionEnumValue[];
+  readonly fields?: null | readonly GraphQlIntrospectionField[];
+  readonly inputFields?: null | readonly GraphQlIntrospectionInputValue[];
+  readonly name?: null | string;
+  readonly possibleTypes?: null | readonly GraphQlIntrospectionTypeRef[];
 }
 
 export interface GraphQlIntrospectionSchema {
-  readonly queryType?: { readonly name?: string | null } | null;
-  readonly mutationType?: { readonly name?: string | null } | null;
-  readonly subscriptionType?: { readonly name?: string | null } | null;
-  readonly types?: readonly GraphQlIntrospectionType[] | null;
+  readonly mutationType?: null | { readonly name?: null | string };
+  readonly queryType?: null | { readonly name?: null | string };
+  readonly subscriptionType?: null | { readonly name?: null | string };
+  readonly types?: null | readonly GraphQlIntrospectionType[];
 }
 
 export interface GraphQlIntrospectionResult {
@@ -56,24 +56,24 @@ export interface GraphQlIntrospectionResult {
 export interface GraphQlOperationDefinition {
   readonly id: OperationId;
   readonly kind: GraphQlOperationKind;
-  readonly name?: string;
   readonly description?: string;
   readonly document?: string;
-  readonly variables?: DataSchema;
+  readonly metadata?: DataContractValue;
+  readonly name?: string;
   readonly response?: DataSchema;
   readonly selectionPath?: string;
-  readonly metadata?: DataContractValue;
+  readonly variables?: DataSchema;
 }
 
 export interface GraphQlApiDefinition {
-  readonly id: string;
   readonly endpointUrl: string;
-  readonly name?: string;
-  readonly description?: string;
+  readonly id: string;
   readonly credential?: CredentialRef;
+  readonly description?: string;
   readonly introspection?: GraphQlIntrospectionResult;
   readonly introspectionEnabled?: boolean;
-  readonly schemaVersion?: string;
-  readonly operations?: readonly GraphQlOperationDefinition[];
   readonly metadata?: DataContractValue;
+  readonly name?: string;
+  readonly operations?: readonly GraphQlOperationDefinition[];
+  readonly schemaVersion?: string;
 }

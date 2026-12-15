@@ -215,7 +215,7 @@ function chooseResponseEntry(
 
 function firstContentEntry(
   content: Readonly<Record<string, OpenApiMediaTypeObject>> | undefined,
-): { readonly contentType: string; readonly schema?: OpenApiSchemaObject } | undefined {
+): undefined | { readonly contentType: string; readonly schema?: OpenApiSchemaObject } {
   const entry = content === undefined ? undefined : Object.entries(content)[0];
   if (entry === undefined) return undefined;
   const [contentType, media] = entry;

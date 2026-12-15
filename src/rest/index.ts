@@ -25,36 +25,36 @@ export interface ManualRestOperationDefinition {
   readonly id: OperationId;
   readonly intent: DataOperationIntent;
   readonly method: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly path?: string;
   readonly credential?: CredentialRef;
+  readonly description?: string;
+  readonly metadata?: DataContractValue;
+  readonly name?: string;
+  readonly pagination?: DataOperationPagination;
   readonly parameters?: readonly DataOperationParameter[];
+  readonly path?: string;
   readonly request?: DataOperationRequest;
   readonly response?: DataOperationResponse;
-  readonly pagination?: DataOperationPagination;
-  readonly metadata?: DataContractValue;
 }
 
 export interface ManualRestEndpointDefinition {
   readonly id: EndpointId;
-  readonly path: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly credential?: CredentialRef;
   readonly operations: readonly ManualRestOperationDefinition[];
+  readonly path: string;
+  readonly credential?: CredentialRef;
+  readonly description?: string;
   readonly metadata?: DataContractValue;
+  readonly name?: string;
 }
 
 export interface ManualRestApiDefinition {
-  readonly id: string;
   readonly baseUrl: string;
-  readonly name?: string;
-  readonly description?: string;
-  readonly credential?: CredentialRef;
   readonly endpoints: readonly ManualRestEndpointDefinition[];
-  readonly schemas?: DataSchemaRegistry;
+  readonly id: string;
+  readonly credential?: CredentialRef;
+  readonly description?: string;
   readonly metadata?: DataContractValue;
+  readonly name?: string;
+  readonly schemas?: DataSchemaRegistry;
 }
 
 export function isManualRestMethod(method: string): method is ManualRestMethod {

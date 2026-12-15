@@ -29,9 +29,9 @@ const FLOW_PROVIDER_ID = '@ankhorage/data-sources';
 
 interface FlowApiOperationOwnerEntry {
   readonly api: ApiDefinition;
-  readonly operation: DataOperationConfig;
-  readonly fieldNames: ReadonlyMap<string, string>;
   readonly descriptor: FlowApiOperationDescriptor;
+  readonly fieldNames: ReadonlyMap<string, string>;
+  readonly operation: DataOperationConfig;
 }
 
 /*** Projects one server-resolved API operation into a credential-free Flow capability descriptor.

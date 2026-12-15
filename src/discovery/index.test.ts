@@ -1,6 +1,7 @@
 import { expect, it } from 'bun:test';
 
 import { buildEndpointTestRequest } from '../test-runner';
+
 import {
   createOpenApiDiscoveryCandidates,
   discoverOpenApi,

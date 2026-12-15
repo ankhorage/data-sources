@@ -11,9 +11,9 @@ import type {
 
 describe('Zefix upstream public contracts', () => {
   it('represents official search input and minimal company responses', () => {
-    const request = { name: 'Example', activeOnly: true } satisfies ZefixCompanySearchQuery;
+    const request = { activeOnly: true, name: 'Example' } satisfies ZefixCompanySearchQuery;
     const results: ZefixOperationResponse<'POST /api/v1/company/search'> = [
-      { uid: 'CHE123456789', name: 'Example AG', status: 'ACTIVE' },
+      { name: 'Example AG', status: 'ACTIVE', uid: 'CHE123456789' },
     ];
     expect(request.name).toBe('Example');
     expect(results[0]?.status).toBe('ACTIVE');

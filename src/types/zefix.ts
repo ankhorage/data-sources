@@ -18,16 +18,16 @@ export type ZefixErrorType =
   | 'INTERNAL_SERVER_ERROR'
   | 'INVALID_QUERY_WORDS'
   | 'INVALID_REQUEST_DATA'
-  | 'RESULTLIST_TO_LARGE'
-  | 'NOT_FOUND';
+  | 'NOT_FOUND'
+  | 'RESULTLIST_TO_LARGE';
 
 /** Exact Zefix status vocabulary, distinct from UI labels. */
-export type ZefixCompanyStatus = 'ACTIVE' | 'CANCELLED' | 'BEING_CANCELLED';
+export type ZefixCompanyStatus = 'ACTIVE' | 'BEING_CANCELLED' | 'CANCELLED';
 
 /** Upstream schema: ErrorDetails. */
 export interface ZefixErrorDetails {
-  readonly type?: ZefixErrorType;
   readonly message?: string;
+  readonly type?: ZefixErrorType;
 }
 
 /** Upstream schema: RestApiErrorResponse. */
@@ -39,49 +39,49 @@ export interface ZefixRestApiErrorResponse {
 export interface ZefixCompanySearchQuery {
   /** At least 3 characters; supports * as a wildcard. */
   readonly name: string;
+  readonly activeOnly?: boolean;
+  /** Cannot be combined with registryOfCommerceId or legalSeatId. */
+  readonly canton?: string;
   /** Internal legal form identifier (1–999). */
   readonly legalFormId?: number;
   /** Public four-character eCH-0097 legal form code. */
   readonly legalFormUid?: string;
-  /** Cannot be combined with legalSeatId or canton. */
-  readonly registryOfCommerceId?: number;
   /** Cannot be combined with registryOfCommerceId or canton. */
   readonly legalSeatId?: number;
-  /** Cannot be combined with registryOfCommerceId or legalSeatId. */
-  readonly canton?: string;
-  readonly activeOnly?: boolean;
+  /** Cannot be combined with legalSeatId or canton. */
+  readonly registryOfCommerceId?: number;
 }
 
 /** Upstream schema: DFIEString (de/fr/it/en translation fields). */
 export interface ZefixDFIEString {
   readonly de?: string;
+  readonly en?: string;
   readonly fr?: string;
   readonly it?: string;
-  readonly en?: string;
 }
 
 /** Upstream schema: LegalForm. */
 export interface ZefixLegalForm {
   readonly id?: number;
-  readonly uid?: string;
   readonly name?: ZefixDFIEString;
   readonly shortName?: ZefixDFIEString;
+  readonly uid?: string;
 }
 
 /** Upstream schema: CompanyShort. */
 export interface ZefixCompanyShort {
-  readonly name?: string;
-  readonly ehraid?: number;
-  readonly uid?: string;
   readonly chid?: string;
-  readonly legalSeatId?: number;
-  readonly legalSeat?: string;
-  readonly registryOfCommerceId?: number;
+  readonly deletionDate?: ZefixDate;
+  readonly ehraid?: number;
   readonly legalForm?: ZefixLegalForm;
-  readonly status?: ZefixCompanyStatus;
+  readonly legalSeat?: string;
+  readonly legalSeatId?: number;
+  readonly name?: string;
+  readonly registryOfCommerceId?: number;
   /** Most recent SOGC publication date, not necessarily incorporation. */
   readonly sogcDate?: ZefixDate;
-  readonly deletionDate?: ZefixDate;
+  readonly status?: ZefixCompanyStatus;
+  readonly uid?: string;
 }
 
 /** Upstream schema: MutationType. */
@@ -92,31 +92,31 @@ export interface ZefixMutationType {
 
 /** Upstream schema: SogcPublication. */
 export interface ZefixSogcPublication {
-  readonly sogcDate?: ZefixDate;
-  readonly sogcId?: number;
-  readonly registryOfCommerceId?: number;
-  readonly registryOfCommerceCanton?: string;
-  readonly registryOfCommerceJournalId?: number;
-  readonly registryOfCommerceJournalDate?: ZefixDate;
   readonly message?: string;
   readonly mutationTypes?: readonly ZefixMutationType[];
+  readonly registryOfCommerceCanton?: string;
+  readonly registryOfCommerceId?: number;
+  readonly registryOfCommerceJournalDate?: ZefixDate;
+  readonly registryOfCommerceJournalId?: number;
+  readonly sogcDate?: ZefixDate;
+  readonly sogcId?: number;
 }
 
 /** Upstream schema: SogcPublicationAndCompanyShort. */
 export interface ZefixSogcPublicationAndCompanyShort {
-  readonly sogcPublication?: ZefixSogcPublication;
   readonly companyShort?: ZefixCompanyShort;
+  readonly sogcPublication?: ZefixSogcPublication;
 }
 
 /** Upstream schema: RegistryOfCommerce. */
 export interface ZefixRegistryOfCommerce {
-  readonly registryOfCommerceId?: number;
-  readonly canton?: string;
   readonly address1?: string;
   readonly address2?: string;
   readonly address3?: string;
   readonly address4?: string;
+  readonly canton?: string;
   readonly homepage?: string;
+  readonly registryOfCommerceId?: number;
   /** Excerpt URL pattern for active companies. */
   readonly url2?: string;
   /** Cantonal registry contact address, not company contact information. */
@@ -129,13 +129,13 @@ export interface ZefixRegistryOfCommerce {
 
 /** Upstream schema: Address. */
 export interface ZefixAddress {
-  readonly organisation?: string;
-  readonly careOf?: string;
-  readonly street?: string;
-  readonly houseNumber?: string;
   readonly addon?: string;
-  readonly poBox?: string;
+  readonly careOf?: string;
   readonly city?: string;
+  readonly houseNumber?: string;
+  readonly organisation?: string;
+  readonly poBox?: string;
+  readonly street?: string;
   readonly swissZipCode?: string;
 }
 
@@ -149,22 +149,22 @@ export interface ZefixCompanyOldName {
 
 /** Upstream schema: CompanyFull, extending CompanyShort. */
 export interface ZefixCompanyFull extends ZefixCompanyShort {
-  readonly translation?: readonly string[];
-  readonly purpose?: string;
-  readonly sogcPub?: readonly ZefixSogcPublication[];
   readonly address?: ZefixAddress;
+  readonly auditCompanies?: readonly ZefixCompanyShort[];
+  readonly branchOffices?: readonly ZefixCompanyShort[];
   readonly canton?: string;
+  readonly cantonalExcerptWeb?: string;
+  readonly capitalCurrency?: string;
   /** The nominal capital is a string in the Zefix API. */
   readonly capitalNominal?: string;
-  readonly capitalCurrency?: string;
-  readonly headOffices?: readonly ZefixCompanyShort[];
   readonly furtherHeadOffices?: readonly ZefixCompanyShort[];
-  readonly branchOffices?: readonly ZefixCompanyShort[];
   readonly hasTakenOver?: readonly ZefixCompanyShort[];
-  readonly wasTakenOverBy?: readonly ZefixCompanyShort[];
-  readonly auditCompanies?: readonly ZefixCompanyShort[];
+  readonly headOffices?: readonly ZefixCompanyShort[];
   readonly oldNames?: readonly ZefixCompanyOldName[];
-  readonly cantonalExcerptWeb?: string;
+  readonly purpose?: string;
+  readonly sogcPub?: readonly ZefixSogcPublication[];
+  readonly translation?: readonly string[];
+  readonly wasTakenOverBy?: readonly ZefixCompanyShort[];
   readonly zefixDetailWeb?: ZefixDFIEString;
 }
 
@@ -178,29 +178,28 @@ export interface ZefixBfsCommunity {
 
 /** All 14 named schemas from the official Zefix PublicREST specification. */
 export interface ZefixSchemas {
-  readonly ErrorDetails: ZefixErrorDetails;
-  readonly RestApiErrorResponse: ZefixRestApiErrorResponse;
+  readonly Address: ZefixAddress;
+  readonly BfsCommunity: ZefixBfsCommunity;
+  readonly CompanyFull: ZefixCompanyFull;
+  readonly CompanyOldName: ZefixCompanyOldName;
   readonly CompanySearchQuery: ZefixCompanySearchQuery;
   readonly CompanyShort: ZefixCompanyShort;
   readonly DFIEString: ZefixDFIEString;
+  readonly ErrorDetails: ZefixErrorDetails;
   readonly LegalForm: ZefixLegalForm;
   readonly MutationType: ZefixMutationType;
+  readonly RegistryOfCommerce: ZefixRegistryOfCommerce;
+  readonly RestApiErrorResponse: ZefixRestApiErrorResponse;
   readonly SogcPublication: ZefixSogcPublication;
   readonly SogcPublicationAndCompanyShort: ZefixSogcPublicationAndCompanyShort;
-  readonly RegistryOfCommerce: ZefixRegistryOfCommerce;
-  readonly Address: ZefixAddress;
-  readonly CompanyFull: ZefixCompanyFull;
-  readonly CompanyOldName: ZefixCompanyOldName;
-  readonly BfsCommunity: ZefixBfsCommunity;
 }
 
 /** Every documented operation and its exact successful response payload. */
 export interface ZefixOperations {
-  readonly 'POST /api/v1/company/search': {
-    readonly body: ZefixCompanySearchQuery;
-    readonly response: readonly ZefixCompanyShort[];
+  readonly 'GET /api/v1/community': {
+    readonly response: readonly ZefixBfsCommunity[];
   };
-  readonly 'GET /api/v1/company/uid/{id}': {
+  readonly 'GET /api/v1/company/chid/{id}': {
     readonly path: { readonly id: string };
     readonly response: readonly ZefixCompanyFull[];
   };
@@ -208,17 +207,12 @@ export interface ZefixOperations {
     readonly path: { readonly id: number };
     readonly response: ZefixCompanyFull;
   };
-  readonly 'GET /api/v1/company/chid/{id}': {
+  readonly 'GET /api/v1/company/uid/{id}': {
     readonly path: { readonly id: string };
     readonly response: readonly ZefixCompanyFull[];
   };
-  readonly 'GET /api/v1/sogc/{id}': {
-    readonly path: { readonly id: number };
-    readonly response: ZefixSogcPublicationAndCompanyShort;
-  };
-  readonly 'GET /api/v1/sogc/bydate/{date}': {
-    readonly path: { readonly date: ZefixDate };
-    readonly response: readonly ZefixSogcPublicationAndCompanyShort[];
+  readonly 'GET /api/v1/legalForm': {
+    readonly response: readonly ZefixLegalForm[];
   };
   readonly 'GET /api/v1/registryOfCommerce': {
     readonly response: readonly ZefixRegistryOfCommerce[];
@@ -227,11 +221,17 @@ export interface ZefixOperations {
     readonly path: { readonly id: string };
     readonly response: ZefixRegistryOfCommerce;
   };
-  readonly 'GET /api/v1/legalForm': {
-    readonly response: readonly ZefixLegalForm[];
+  readonly 'GET /api/v1/sogc/bydate/{date}': {
+    readonly path: { readonly date: ZefixDate };
+    readonly response: readonly ZefixSogcPublicationAndCompanyShort[];
   };
-  readonly 'GET /api/v1/community': {
-    readonly response: readonly ZefixBfsCommunity[];
+  readonly 'GET /api/v1/sogc/{id}': {
+    readonly path: { readonly id: number };
+    readonly response: ZefixSogcPublicationAndCompanyShort;
+  };
+  readonly 'POST /api/v1/company/search': {
+    readonly body: ZefixCompanySearchQuery;
+    readonly response: readonly ZefixCompanyShort[];
   };
 }
 
