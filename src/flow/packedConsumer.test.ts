@@ -1,8 +1,7 @@
+import { expect, it } from 'bun:test';
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-
-import { expect, it } from 'bun:test';
 
 const repositoryRoot = resolve(import.meta.dir, '../..');
 
