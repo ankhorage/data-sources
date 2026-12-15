@@ -4,6 +4,8 @@ import type {
   DataSchemaPrimitiveType,
 } from '@ankhorage/contracts/data';
 
+import { isDataContractList, isDataContractRecord } from './dataContractGuards.js';
+
 /*** Validates a serializable Flow value against its declared projected schema. */
 export function matchesFlowSchema(
   value: DataContractValue,
@@ -77,16 +79,4 @@ function matchesFlowType(value: DataContractValue, type: DataSchemaPrimitiveType
   if (type === 'number') return typeof value === 'number';
   if (type === 'object') return isDataContractRecord(value);
   return typeof value === 'string';
-}
-
-/*** Narrows serializable values to records before validating their declared properties. */
-function isDataContractRecord(
-  value: DataContractValue,
-): value is Readonly<Record<string, DataContractValue>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/*** Narrows serializable values to lists before validating their declared items. */
-function isDataContractList(value: DataContractValue): value is readonly DataContractValue[] {
-  return Array.isArray(value);
 }

@@ -7,6 +7,8 @@ import type {
 } from '@ankhorage/contracts/data';
 import { isDataSchema } from '@ankhorage/contracts/data';
 
+import { isDataContractList, isDataContractRecord } from './dataContractGuards.js';
+import { findFlowOwnerEntry } from './findFlowOwnerEntry.js';
 import { matchesFlowSchema } from './matchesFlowSchema.js';
 import type {
   FlowApiOperationBindings,
@@ -27,13 +29,8 @@ export function resolveFlowApiOperation(
   descriptor: FlowApiOperationDescriptor,
   bindings: FlowApiOperationBindings,
 ): DataSourceDiagnosticResult<ResolvedFlowApiOperation> {
-  const entry = entries.get(descriptor.source.handle);
-  if (
-    entry === undefined ||
-    descriptor.id !== descriptor.source.handle ||
-    JSON.stringify(descriptor) !== JSON.stringify(entry.descriptor)
-  )
-    return notFound('operation');
+  const entry = findFlowOwnerEntry(entries, descriptor);
+  if (entry === undefined) return notFound('operation');
   const parameters = resolveFlowParameters(bindings, entry);
   const { body } = bindings;
   const resolvedBody = resolveFlowBody(body, entry);
@@ -140,16 +137,4 @@ function findFlowProperty(
   );
   const value: unknown = descriptor?.value;
   return isDataSchema(value) ? value : undefined;
-}
-
-/** Narrows serializable values to object records without exposing runtime objects. */
-function isDataContractRecord(
-  value: DataContractValue,
-): value is Readonly<Record<string, DataContractValue>> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/** Narrows serializable values to serializable lists before recursively resolving members. */
-function isDataContractList(value: DataContractValue): value is readonly DataContractValue[] {
-  return Array.isArray(value);
 }
