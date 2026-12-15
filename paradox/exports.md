@@ -70,7 +70,7 @@ Source: `src/rest/index.ts:121:1`
 
 Kind: `function`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:113:1`
+Source: `src/discovery/index.ts:114:1`
 
 Creates the ordered, deduplicated URLs probed during OpenAPI discovery.
 
@@ -123,13 +123,13 @@ Source: `src/packageInfo.ts:20:1`
 
 Kind: `value`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:25:14`
+Source: `src/discovery/index.ts:26:14`
 
 ## discoverOpenApi
 
 Kind: `function`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:123:1`
+Source: `src/discovery/index.ts:124:1`
 
 Discovers and imports an OpenAPI document while preserving the requested service boundary.
 
@@ -143,7 +143,7 @@ Discovers and imports an OpenAPI document while preserving the requested service
 
 Kind: `type`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:62:1`
+Source: `src/discovery/index.ts:63:1`
 
 ### Members
 
@@ -163,7 +163,7 @@ Source: `src/discovery/index.ts:62:1`
 
 Kind: `unknown`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:74:1`
+Source: `src/discovery/index.ts:75:1`
 
 ## EndpointTestCredential
 
@@ -293,13 +293,13 @@ Source: `src/test-runner/types.ts:68:1`
 
 Kind: `unknown`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:43:1`
+Source: `src/discovery/index.ts:44:1`
 
 ## ExternalApiFetchInit
 
 Kind: `type`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:32:1`
+Source: `src/discovery/index.ts:33:1`
 
 ### Members
 
@@ -313,7 +313,7 @@ Source: `src/discovery/index.ts:32:1`
 
 Kind: `type`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:38:1`
+Source: `src/discovery/index.ts:39:1`
 
 ### Members
 
@@ -497,7 +497,7 @@ Source: `src/flow/types.ts:104:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | artifact | property | `{ readonly kind: "artifact"; }` | yes |  |
-| response | property | `{ readonly status?: number; readonly schema?: DataSchema; } \| undefined` | no |  |
+| response | property | `{ readonly schema?: DataSchema; readonly status?: number; } \| undefined` | no |  |
 
 ## FlowApiOperationSource
 
@@ -639,9 +639,9 @@ Source: `src/graphql/types.ts:45:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| mutationType | property | `{ readonly name?: string \| null; } \| null \| undefined` | no |  |
-| queryType | property | `{ readonly name?: string \| null; } \| null \| undefined` | no |  |
-| subscriptionType | property | `{ readonly name?: string \| null; } \| null \| undefined` | no |  |
+| mutationType | property | `{ readonly name?: null \| string; } \| null \| undefined` | no |  |
+| queryType | property | `{ readonly name?: null \| string; } \| null \| undefined` | no |  |
+| subscriptionType | property | `{ readonly name?: null \| string; } \| null \| undefined` | no |  |
 | types | property | `readonly GraphQlIntrospectionType[] \| null \| undefined` | no |  |
 
 ## GraphQlIntrospectionType
@@ -718,7 +718,7 @@ Source: `src/openapi/index.ts:18:1`
 
 Kind: `function`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:155:1`
+Source: `src/discovery/index.ts:156:1`
 
 Introspects a GraphQL endpoint and normalizes its schema into the canonical API definition.
 
@@ -732,7 +732,7 @@ Introspects a GraphQL endpoint and normalizes its schema into the canonical API 
 
 Kind: `type`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:88:1`
+Source: `src/discovery/index.ts:89:1`
 
 ### Members
 
@@ -752,7 +752,7 @@ Source: `src/discovery/index.ts:88:1`
 
 Kind: `unknown`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:100:1`
+Source: `src/discovery/index.ts:101:1`
 
 ## isManualRestMethod
 
@@ -882,8 +882,8 @@ intentionally absent: they must be stored by their application owner, not mixed 
 
 ### Signatures
 
-- `(wire: ZefixCompanyShort | ZefixCompanyFull) => ZefixCompanyResult | undefined`
-  - wire: `ZefixCompanyShort | ZefixCompanyFull`
+- `(wire: ZefixCompanyFull | ZefixCompanyShort) => ZefixCompanyResult | undefined`
+  - wire: `ZefixCompanyFull | ZefixCompanyShort`
   - returns: `ZefixCompanyResult | undefined`
 
 ## normalizeGraphQlApi
@@ -1014,7 +1014,7 @@ Source: `src/openapi/types.ts:66:1`
 
 Kind: `type`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:56:1`
+Source: `src/discovery/index.ts:57:1`
 
 ### Members
 
@@ -1028,7 +1028,7 @@ Source: `src/discovery/index.ts:56:1`
 
 Kind: `unknown`
 Module: `src/discovery/index.ts`
-Source: `src/discovery/index.ts:48:1`
+Source: `src/discovery/index.ts:49:1`
 
 ## OpenApiDocumentObject
 
@@ -1041,7 +1041,7 @@ Source: `src/openapi/types.ts:71:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | components | property | `OpenApiComponentsObject \| undefined` | no |  |
-| info | property | `{ readonly title?: string; readonly version?: string; readonly description?: string; } \| undefined` | no |  |
+| info | property | `{ readonly description?: string; readonly title?: string; readonly version?: string; } \| undefined` | no |  |
 | openapi | property | `string \| undefined` | no |  |
 | paths | property | `Readonly<Record<string, OpenApiPathItemObject>> \| undefined` | no |  |
 | servers | property | `readonly OpenApiServerObject[] \| undefined` | no |  |
@@ -1287,8 +1287,8 @@ Security tests: `verifyZefixAuthenticationAsync.test.ts#performs one protected r
 
 ### Signatures
 
-- `(input: { readonly username?: string; readonly password?: string; readonly fetch?: typeof globalThis.fetch; }) => Promise<ZefixAuthenticationStatus>`
-  - input: `{ readonly username?: string; readonly password?: string; readonly fetch?: typeof globalThis.fetch; }`
+- `(input: { readonly fetch?: typeof globalThis.fetch; readonly password?: string; readonly username?: string; }) => Promise<ZefixAuthenticationStatus>`
+  - input: `{ readonly fetch?: typeof globalThis.fetch; readonly password?: string; readonly username?: string; }`
   - returns: `Promise<ZefixAuthenticationStatus>`
 
 ## ZefixAddress
@@ -1389,7 +1389,7 @@ Source: `src/features/zefix/mapZefixCompanyResult.ts:39:1`
 | --- | --- | --- | --- | --- |
 | company | property | `ZefixCompanyResultCompany` | yes |  |
 | provider | property | `"zefix"` | yes |  |
-| wire | property | `ZefixCompanyShort \| ZefixCompanyFull` | yes |  |
+| wire | property | `ZefixCompanyFull \| ZefixCompanyShort` | yes |  |
 
 ## ZefixCompanyResultCompany
 

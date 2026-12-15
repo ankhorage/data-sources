@@ -37,6 +37,11 @@ graph TD
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts --> module_src_test_runner_index_ts
   module_src_flow_createFlowApiOperationHandle_ts["src/flow/createFlowApiOperationHandle.ts"]
   package__ankhorage_data_sources -.-> module_src_flow_createFlowApiOperationHandle_ts
+  module_src_flow_dataContractGuards_ts["src/flow/dataContractGuards.ts"]
+  package__ankhorage_data_sources -.-> module_src_flow_dataContractGuards_ts
+  module_src_flow_findFlowOwnerEntry_ts["src/flow/findFlowOwnerEntry.ts"]
+  package__ankhorage_data_sources -.-> module_src_flow_findFlowOwnerEntry_ts
+  module_src_flow_findFlowOwnerEntry_ts --> module_src_flow_types_ts
   module_src_flow_index_ts["src/flow/index.ts"]
   package__ankhorage_data_sources -.-> module_src_flow_index_ts
   module_src_flow_index_ts --> module_src_flow_createFlowApiOperationHandle_ts
@@ -49,8 +54,11 @@ graph TD
   module_src_flow_index_ts --> module_src_flow_types_ts
   module_src_flow_matchesFlowSchema_ts["src/flow/matchesFlowSchema.ts"]
   package__ankhorage_data_sources -.-> module_src_flow_matchesFlowSchema_ts
+  module_src_flow_matchesFlowSchema_ts --> module_src_flow_dataContractGuards_ts
   module_src_flow_projectFlowApiOperationResult_ts["src/flow/projectFlowApiOperationResult.ts"]
   package__ankhorage_data_sources -.-> module_src_flow_projectFlowApiOperationResult_ts
+  module_src_flow_projectFlowApiOperationResult_ts --> module_src_flow_dataContractGuards_ts
+  module_src_flow_projectFlowApiOperationResult_ts --> module_src_flow_findFlowOwnerEntry_ts
   module_src_flow_projectFlowApiOperationResult_ts --> module_src_flow_matchesFlowSchema_ts
   module_src_flow_projectFlowApiOperationResult_ts --> module_src_flow_types_ts
   module_src_flow_projectFlowOperationOutput_ts["src/flow/projectFlowOperationOutput.ts"]
@@ -64,6 +72,8 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_flow_redactFlowDiagnostics_ts
   module_src_flow_resolveFlowApiOperation_ts["src/flow/resolveFlowApiOperation.ts"]
   package__ankhorage_data_sources -.-> module_src_flow_resolveFlowApiOperation_ts
+  module_src_flow_resolveFlowApiOperation_ts --> module_src_flow_dataContractGuards_ts
+  module_src_flow_resolveFlowApiOperation_ts --> module_src_flow_findFlowOwnerEntry_ts
   module_src_flow_resolveFlowApiOperation_ts --> module_src_flow_matchesFlowSchema_ts
   module_src_flow_resolveFlowApiOperation_ts --> module_src_flow_types_ts
   module_src_flow_schema_ts["src/flow/schema.ts"]

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.4.0",
+      "value": "v2.4.1",
       "color": "cb3837"
     },
     {
@@ -36,14 +36,14 @@
     {
       "id": "eslint",
       "label": "eslint",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "prettier",
       "label": "prettier",
-      "value": "checked",
-      "color": "0a7f3f"
+      "value": "configured",
+      "color": "2563eb"
     },
     {
       "id": "build",
@@ -372,6 +372,25 @@
       ]
     },
     {
+      "path": "src/flow/dataContractGuards.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isDataContractList",
+        "isDataContractRecord"
+      ]
+    },
+    {
+      "path": "src/flow/findFlowOwnerEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/flow/types.ts"
+      ],
+      "exports": [
+        "findFlowOwnerEntry"
+      ]
+    },
+    {
       "path": "src/flow/index.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -406,7 +425,9 @@
     {
       "path": "src/flow/matchesFlowSchema.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/flow/dataContractGuards.ts"
+      ],
       "exports": [
         "matchesFlowSchema"
       ]
@@ -415,6 +436,8 @@
       "path": "src/flow/projectFlowApiOperationResult.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/flow/dataContractGuards.ts",
+        "src/flow/findFlowOwnerEntry.ts",
         "src/flow/matchesFlowSchema.ts",
         "src/flow/types.ts"
       ],
@@ -455,6 +478,8 @@
       "path": "src/flow/resolveFlowApiOperation.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/flow/dataContractGuards.ts",
+        "src/flow/findFlowOwnerEntry.ts",
         "src/flow/matchesFlowSchema.ts",
         "src/flow/types.ts"
       ],
@@ -1239,7 +1264,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -1383,7 +1408,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 25,
+        "line": 26,
         "column": 14
       },
       "exportPaths": [
@@ -1405,7 +1430,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 123,
+        "line": 124,
         "column": 1
       },
       "exportPaths": [
@@ -1444,7 +1469,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       },
       "exportPaths": [
@@ -1532,7 +1557,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 74,
+        "line": 75,
         "column": 1
       },
       "exportPaths": [
@@ -2001,7 +2026,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -2023,7 +2048,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -2067,7 +2092,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -2659,7 +2684,7 @@
         {
           "name": "response",
           "kind": "property",
-          "type": "{ readonly status?: number; readonly schema?: DataSchema; } | undefined",
+          "type": "{ readonly schema?: DataSchema; readonly status?: number; } | undefined",
           "required": false,
           "description": null
         }
@@ -3119,21 +3144,21 @@
         {
           "name": "mutationType",
           "kind": "property",
-          "type": "{ readonly name?: string | null; } | null | undefined",
+          "type": "{ readonly name?: null | string; } | null | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "queryType",
           "kind": "property",
-          "type": "{ readonly name?: string | null; } | null | undefined",
+          "type": "{ readonly name?: null | string; } | null | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "subscriptionType",
           "kind": "property",
-          "type": "{ readonly name?: string | null; } | null | undefined",
+          "type": "{ readonly name?: null | string; } | null | undefined",
           "required": false,
           "description": null
         },
@@ -3428,7 +3453,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       },
       "exportPaths": [
@@ -3467,7 +3492,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 88,
+        "line": 89,
         "column": 1
       },
       "exportPaths": [
@@ -3555,7 +3580,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 100,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -4018,11 +4043,11 @@
       ],
       "signatures": [
         {
-          "label": "(wire: ZefixCompanyShort | ZefixCompanyFull) => ZefixCompanyResult | undefined",
+          "label": "(wire: ZefixCompanyFull | ZefixCompanyShort) => ZefixCompanyResult | undefined",
           "parameters": [
             {
               "name": "wire",
-              "type": "ZefixCompanyShort | ZefixCompanyFull",
+              "type": "ZefixCompanyFull | ZefixCompanyShort",
               "required": true,
               "description": null
             }
@@ -4441,7 +4466,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 56,
+        "line": 57,
         "column": 1
       },
       "exportPaths": [
@@ -4487,7 +4512,7 @@
       "modulePath": "src/discovery/index.ts",
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 48,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -4532,7 +4557,7 @@
         {
           "name": "info",
           "kind": "property",
-          "type": "{ readonly title?: string; readonly version?: string; readonly description?: string; } | undefined",
+          "type": "{ readonly description?: string; readonly title?: string; readonly version?: string; } | undefined",
           "required": false,
           "description": null
         },
@@ -5415,11 +5440,11 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(input: { readonly username?: string; readonly password?: string; readonly fetch?: typeof globalThis.fetch; }) => Promise<ZefixAuthenticationStatus>",
+          "label": "(input: { readonly fetch?: typeof globalThis.fetch; readonly password?: string; readonly username?: string; }) => Promise<ZefixAuthenticationStatus>",
           "parameters": [
             {
               "name": "input",
-              "type": "{ readonly username?: string; readonly password?: string; readonly fetch?: typeof globalThis.fetch; }",
+              "type": "{ readonly fetch?: typeof globalThis.fetch; readonly password?: string; readonly username?: string; }",
               "required": true,
               "description": null
             }
@@ -5866,7 +5891,7 @@
         {
           "name": "wire",
           "kind": "property",
-          "type": "ZefixCompanyShort | ZefixCompanyFull",
+          "type": "ZefixCompanyFull | ZefixCompanyShort",
           "required": true,
           "description": null
         }
@@ -6991,7 +7016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -7002,7 +7027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 123,
+        "line": 124,
         "column": 1
       }
     },
@@ -7013,7 +7038,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 155,
+        "line": 156,
         "column": 1
       }
     },
@@ -7024,7 +7049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 204,
+        "line": 205,
         "column": 1
       }
     },
@@ -7035,7 +7060,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 229,
+        "line": 230,
         "column": 1
       }
     },
@@ -7046,7 +7071,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 270,
+        "line": 271,
         "column": 1
       }
     },
@@ -7057,7 +7082,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 296,
+        "line": 297,
         "column": 1
       }
     },
@@ -7068,7 +7093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 306,
+        "line": 307,
         "column": 1
       }
     },
@@ -7079,7 +7104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 314,
+        "line": 315,
         "column": 1
       }
     },
@@ -7090,7 +7115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/discovery/index.ts",
-        "line": 327,
+        "line": 328,
         "column": 1
       }
     },
@@ -7225,6 +7250,39 @@
       "sourceLocation": {
         "filePath": "src/flow/createFlowApiOperationHandle.ts",
         "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataContractRecord",
+      "description": "Narrows serializable values to object records without exposing runtime objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/flow/dataContractGuards.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDataContractList",
+      "description": "Narrows serializable values to serializable lists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/flow/dataContractGuards.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "findFlowOwnerEntry",
+      "description": "Returns the owner entry only when the presented descriptor is exactly the registered one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/flow/findFlowOwnerEntry.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -7369,7 +7427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 8,
+        "line": 10,
         "column": 1
       }
     },
@@ -7380,7 +7438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 23,
+        "line": 25,
         "column": 1
       }
     },
@@ -7391,7 +7449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 28,
+        "line": 30,
         "column": 1
       }
     },
@@ -7402,7 +7460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 34,
+        "line": 36,
         "column": 1
       }
     },
@@ -7413,7 +7471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 41,
+        "line": 43,
         "column": 1
       }
     },
@@ -7424,7 +7482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 47,
+        "line": 49,
         "column": 1
       }
     },
@@ -7435,7 +7493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 57,
+        "line": 59,
         "column": 1
       }
     },
@@ -7446,7 +7504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 67,
+        "line": 69,
         "column": 1
       }
     },
@@ -7457,29 +7515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 72,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractRecord",
-      "description": "Narrows serializable values to records before validating their declared properties.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 83,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractList",
-      "description": "Narrows serializable values to lists before validating their declared items.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/flow/matchesFlowSchema.ts",
-        "line": 90,
+        "line": 74,
         "column": 1
       }
     },
@@ -7490,7 +7526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 19,
+        "line": 21,
         "column": 1
       }
     },
@@ -7501,7 +7537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 45,
+        "line": 42,
         "column": 1
       }
     },
@@ -7512,7 +7548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 80,
+        "line": 77,
         "column": 1
       }
     },
@@ -7523,7 +7559,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 89,
+        "line": 86,
         "column": 1
       }
     },
@@ -7534,29 +7570,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 100,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractRecord",
-      "description": "Narrows serializable values to records before replacing their provider-owned field identities.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 114,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractList",
-      "description": "Narrows serializable values to lists before projecting each declared result item.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/flow/projectFlowApiOperationResult.ts",
-        "line": 121,
+        "line": 97,
         "column": 1
       }
     },
@@ -7622,7 +7636,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 25,
+        "line": 27,
         "column": 1
       }
     },
@@ -7633,7 +7647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 53,
+        "line": 50,
         "column": 1
       }
     },
@@ -7644,7 +7658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 81,
+        "line": 78,
         "column": 1
       }
     },
@@ -7655,7 +7669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 93,
+        "line": 90,
         "column": 1
       }
     },
@@ -7666,7 +7680,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 107,
+        "line": 104,
         "column": 1
       }
     },
@@ -7677,29 +7691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 133,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractRecord",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 146,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractList",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/flow/resolveFlowApiOperation.ts",
-        "line": 153,
+        "line": 130,
         "column": 1
       }
     },
@@ -9206,6 +9198,11 @@
         "sourcePath": "src/discovery/scopeOpenApiDocument.ts"
       },
       {
+        "fromPath": "src/flow/findFlowOwnerEntry.ts",
+        "toPath": "src/flow/types.ts",
+        "sourcePath": "src/flow/findFlowOwnerEntry.ts"
+      },
+      {
         "fromPath": "src/flow/index.ts",
         "toPath": "src/flow/createFlowApiOperationHandle.ts",
         "sourcePath": "src/flow/index.ts"
@@ -9246,6 +9243,21 @@
         "sourcePath": "src/flow/index.ts"
       },
       {
+        "fromPath": "src/flow/matchesFlowSchema.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/flow/matchesFlowSchema.ts"
+      },
+      {
+        "fromPath": "src/flow/projectFlowApiOperationResult.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/flow/projectFlowApiOperationResult.ts"
+      },
+      {
+        "fromPath": "src/flow/projectFlowApiOperationResult.ts",
+        "toPath": "src/flow/findFlowOwnerEntry.ts",
+        "sourcePath": "src/flow/projectFlowApiOperationResult.ts"
+      },
+      {
         "fromPath": "src/flow/projectFlowApiOperationResult.ts",
         "toPath": "src/flow/matchesFlowSchema.ts",
         "sourcePath": "src/flow/projectFlowApiOperationResult.ts"
@@ -9269,6 +9281,16 @@
         "fromPath": "src/flow/projectFlowTransport.ts",
         "toPath": "src/flow/types.ts",
         "sourcePath": "src/flow/projectFlowTransport.ts"
+      },
+      {
+        "fromPath": "src/flow/resolveFlowApiOperation.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/flow/resolveFlowApiOperation.ts"
+      },
+      {
+        "fromPath": "src/flow/resolveFlowApiOperation.ts",
+        "toPath": "src/flow/findFlowOwnerEntry.ts",
+        "sourcePath": "src/flow/resolveFlowApiOperation.ts"
       },
       {
         "fromPath": "src/flow/resolveFlowApiOperation.ts",
@@ -9931,6 +9953,12 @@
       },
       {
         "fromSymbol": "projectFlowApiOperationResult",
+        "toSymbol": "findFlowOwnerEntry",
+        "callExpression": "findFlowOwnerEntry",
+        "sourcePath": "src/flow/projectFlowApiOperationResult.ts"
+      },
+      {
+        "fromSymbol": "projectFlowApiOperationResult",
         "toSymbol": "resultNotFound",
         "callExpression": "resultNotFound",
         "sourcePath": "src/flow/projectFlowApiOperationResult.ts"
@@ -10006,6 +10034,12 @@
         "toSymbol": "isFlowHttpMethod",
         "callExpression": "isFlowHttpMethod",
         "sourcePath": "src/flow/projectFlowTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveFlowApiOperation",
+        "toSymbol": "findFlowOwnerEntry",
+        "callExpression": "findFlowOwnerEntry",
+        "sourcePath": "src/flow/resolveFlowApiOperation.ts"
       },
       {
         "fromSymbol": "resolveFlowApiOperation",

@@ -197,7 +197,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 113,
+      "line": 114,
       "column": 1
     },
     "exportPaths": [
@@ -341,7 +341,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 25,
+      "line": 26,
       "column": 14
     },
     "exportPaths": [
@@ -363,7 +363,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 123,
+      "line": 124,
       "column": 1
     },
     "exportPaths": [
@@ -402,7 +402,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 62,
+      "line": 63,
       "column": 1
     },
     "exportPaths": [
@@ -490,7 +490,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 74,
+      "line": 75,
       "column": 1
     },
     "exportPaths": [
@@ -959,7 +959,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 43,
+      "line": 44,
       "column": 1
     },
     "exportPaths": [
@@ -981,7 +981,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 32,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -1025,7 +1025,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 38,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -1617,7 +1617,7 @@
       {
         "name": "response",
         "kind": "property",
-        "type": "{ readonly status?: number; readonly schema?: DataSchema; } | undefined",
+        "type": "{ readonly schema?: DataSchema; readonly status?: number; } | undefined",
         "required": false,
         "description": null
       }
@@ -2077,21 +2077,21 @@
       {
         "name": "mutationType",
         "kind": "property",
-        "type": "{ readonly name?: string | null; } | null | undefined",
+        "type": "{ readonly name?: null | string; } | null | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "queryType",
         "kind": "property",
-        "type": "{ readonly name?: string | null; } | null | undefined",
+        "type": "{ readonly name?: null | string; } | null | undefined",
         "required": false,
         "description": null
       },
       {
         "name": "subscriptionType",
         "kind": "property",
-        "type": "{ readonly name?: string | null; } | null | undefined",
+        "type": "{ readonly name?: null | string; } | null | undefined",
         "required": false,
         "description": null
       },
@@ -2386,7 +2386,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 155,
+      "line": 156,
       "column": 1
     },
     "exportPaths": [
@@ -2425,7 +2425,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 88,
+      "line": 89,
       "column": 1
     },
     "exportPaths": [
@@ -2513,7 +2513,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 100,
+      "line": 101,
       "column": 1
     },
     "exportPaths": [
@@ -2976,11 +2976,11 @@
     ],
     "signatures": [
       {
-        "label": "(wire: ZefixCompanyShort | ZefixCompanyFull) => ZefixCompanyResult | undefined",
+        "label": "(wire: ZefixCompanyFull | ZefixCompanyShort) => ZefixCompanyResult | undefined",
         "parameters": [
           {
             "name": "wire",
-            "type": "ZefixCompanyShort | ZefixCompanyFull",
+            "type": "ZefixCompanyFull | ZefixCompanyShort",
             "required": true,
             "description": null
           }
@@ -3399,7 +3399,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 56,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
@@ -3445,7 +3445,7 @@
     "modulePath": "src/discovery/index.ts",
     "sourceLocation": {
       "filePath": "src/discovery/index.ts",
-      "line": 48,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -3490,7 +3490,7 @@
       {
         "name": "info",
         "kind": "property",
-        "type": "{ readonly title?: string; readonly version?: string; readonly description?: string; } | undefined",
+        "type": "{ readonly description?: string; readonly title?: string; readonly version?: string; } | undefined",
         "required": false,
         "description": null
       },
@@ -4373,11 +4373,11 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(input: { readonly username?: string; readonly password?: string; readonly fetch?: typeof globalThis.fetch; }) => Promise<ZefixAuthenticationStatus>",
+        "label": "(input: { readonly fetch?: typeof globalThis.fetch; readonly password?: string; readonly username?: string; }) => Promise<ZefixAuthenticationStatus>",
         "parameters": [
           {
             "name": "input",
-            "type": "{ readonly username?: string; readonly password?: string; readonly fetch?: typeof globalThis.fetch; }",
+            "type": "{ readonly fetch?: typeof globalThis.fetch; readonly password?: string; readonly username?: string; }",
             "required": true,
             "description": null
           }
@@ -4824,7 +4824,7 @@
       {
         "name": "wire",
         "kind": "property",
-        "type": "ZefixCompanyShort | ZefixCompanyFull",
+        "type": "ZefixCompanyFull | ZefixCompanyShort",
         "required": true,
         "description": null
       }
