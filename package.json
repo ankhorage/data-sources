@@ -150,7 +150,7 @@
     "@ankhorage/contracts": "^29.1.0"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.13",
+    "@ankhorage/ankh": "^0.13.14",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/devtools": "^3.3.0",
     "@ankhorage/paradox": "^0.6.1",
