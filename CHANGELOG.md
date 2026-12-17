@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.5.3
+
+### Patch Changes
+
+- cae1dfa: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.5.2
 
 ### Patch Changes
