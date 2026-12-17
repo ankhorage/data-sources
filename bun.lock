@@ -8,7 +8,7 @@
         "@ankhorage/contracts": "^29.8.0",
       },
       "devDependencies": {
-        "@ankhorage/ankh": "^0.13.21",
+        "@ankhorage/ankh": "^0.13.22",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/devtools": "^3.4.5",
         "@ankhorage/paradox": "^0.7.8",
@@ -37,7 +37,7 @@
 
     "@ankhorage/contracts": ["@ankhorage/contracts@29.8.0", "", { "dependencies": { "@ankhorage/color-theory": "^0.4.0", "@ankhorage/structure": "^0.3.0", "@ankhorage/utility": "^1.14.0" } }, "sha512-86T/NwHIMP1n7cHFNpmj2oh6n87YcB9wQFYSo5ehNqcqM5subNpVnLw6ZUsqAx8/ZPSlS7hah60vAHdpoFKqmQ=="],
 
-    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.5.4", "", { "dependencies": { "@ankhorage/contracts": "^29.7.0" } }, "sha512-h3Qo5nIiPSEWKXaPRYicIBfhPtZX1n2TwSVieNkLGFn8iCxC4gkzlp6dCl4zuSnlv3je78HhhhxmroGTxSqecA=="],
+    "@ankhorage/data-sources": ["@ankhorage/data-sources@2.5.5", "", { "dependencies": { "@ankhorage/contracts": "^29.8.0" } }, "sha512-Gd8OXYrlOwMT/Tr2z2ptIbyGgtOD/QlMuuo1IM7LUZdu5lDMMSYMKs4v99na8FfPQMl5ji8pZY/uxKr8sQSunw=="],
 
     "@ankhorage/db-fs": ["@ankhorage/db-fs@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^28.7.1", "@ankhorage/utility": "^1.14.0" } }, "sha512-vu1r7wLbWHBINXkDjA1i9lrJ/HPcelo0f3QvU53fwslfWeTy1DmXmZuqgisIlTAsMC209Nicx5XCnwCay6P7vw=="],
 
