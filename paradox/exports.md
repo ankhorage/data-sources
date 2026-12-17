@@ -87,7 +87,7 @@ Kind: `function`
 Module: `src/features/zefix/createZefixPublicRestApi.ts`
 Source: `src/features/zefix/createZefixPublicRestApi.ts:12:1`
 
-Create the portable Zefix PublicREST descriptor for company search and UID lookup.
+Create the portable Zefix PublicREST descriptor for company search, UID lookup, and legal forms.
 
 The descriptor holds only the Basic credential reference. A trusted host must resolve that
 reference before the existing endpoint executor sends a request; credentials never belong in
@@ -886,6 +886,23 @@ intentionally absent: they must be stored by their application owner, not mixed 
   - wire: `ZefixCompanyFull | ZefixCompanyShort`
   - returns: `ZefixCompanyResult | undefined`
 
+## mapZefixLegalFormResult
+
+Kind: `function`
+Module: `src/features/zefix/mapZefixLegalFormResult.ts`
+Source: `src/features/zefix/mapZefixLegalFormResult.ts:9:1`
+
+Map one Zefix legal-form DTO into a portable, provenance-preserving acquisition result.
+
+The provider wire DTO remains available separately. The curated projection requires Zefix's
+public legal-form UID and retains only labels that the provider supplied.
+
+### Signatures
+
+- `(wire: ZefixLegalForm) => ZefixLegalFormResult | undefined`
+  - wire: `ZefixLegalForm`
+  - returns: `ZefixLegalFormResult | undefined`
+
 ## normalizeGraphQlApi
 
 Kind: `function`
@@ -1512,6 +1529,35 @@ Source: `src/types/zefix.ts:64:1`
 | name | property | `ZefixDFIEString \| undefined` | no |  |
 | shortName | property | `ZefixDFIEString \| undefined` | no |  |
 | uid | property | `string \| undefined` | no |  |
+
+## ZefixLegalFormResult
+
+Kind: `type`
+Module: `src/features/zefix/mapZefixLegalFormResult.ts`
+Source: `src/features/zefix/mapZefixLegalFormResult.ts:24:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| legalForm | property | `ZefixLegalFormResultLegalForm` | yes |  |
+| provider | property | `"zefix"` | yes |  |
+| wire | property | `ZefixLegalForm` | yes |  |
+
+## ZefixLegalFormResultLegalForm
+
+Kind: `type`
+Module: `src/features/zefix/mapZefixLegalFormResult.ts`
+Source: `src/features/zefix/mapZefixLegalFormResult.ts:32:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| name | property | `ZefixDFIEString \| undefined` | no |  |
+| shortName | property | `ZefixDFIEString \| undefined` | no |  |
+| uid | property | `string` | yes |  |
 
 ## ZefixMutationType
 

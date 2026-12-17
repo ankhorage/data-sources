@@ -1,5 +1,15 @@
 # @ankhorage/data-sources
 
+## 2.5.0
+
+### Minor Changes
+
+- 8644289: Expose the Zefix read-only legal-form endpoint and its typed acquisition projection.
+
+### Patch Changes
+
+- 038d467: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.4.5
 
 ### Patch Changes

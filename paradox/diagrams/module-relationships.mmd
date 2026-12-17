@@ -8,6 +8,7 @@ graph LR
   module_src_discovery_scopeOpenApiDocument_ts["src/discovery/scopeOpenApiDocument.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
   module_src_features_zefix_mapZefixCompanyResult_ts["src/features/zefix/mapZefixCompanyResult.ts"]
+  module_src_features_zefix_mapZefixLegalFormResult_ts["src/features/zefix/mapZefixLegalFormResult.ts"]
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts["src/features/zefix/verifyZefixAuthenticationAsync.ts"]
   module_src_flow_createFlowApiOperationHandle_ts["src/flow/createFlowApiOperationHandle.ts"]
   module_src_flow_dataContractGuards_ts["src/flow/dataContractGuards.ts"]
@@ -51,6 +52,7 @@ graph LR
   module_src_discovery_scopeOpenApiDocument_ts --> module_src_openapi_index_ts
   module_src_features_zefix_createZefixPublicRestApi_ts --> module_src_rest_index_ts
   module_src_features_zefix_mapZefixCompanyResult_ts --> module_src_types_zefix_ts
+  module_src_features_zefix_mapZefixLegalFormResult_ts --> module_src_types_zefix_ts
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts --> module_src_rest_index_ts
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts --> module_src_test_runner_index_ts
   module_src_flow_findFlowOwnerEntry_ts --> module_src_flow_types_ts

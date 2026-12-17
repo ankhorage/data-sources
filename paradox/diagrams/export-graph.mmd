@@ -8,6 +8,7 @@ graph LR
   module_src_discovery_scopeOpenApiDocument_ts["src/discovery/scopeOpenApiDocument.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
   module_src_features_zefix_mapZefixCompanyResult_ts["src/features/zefix/mapZefixCompanyResult.ts"]
+  module_src_features_zefix_mapZefixLegalFormResult_ts["src/features/zefix/mapZefixLegalFormResult.ts"]
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts["src/features/zefix/verifyZefixAuthenticationAsync.ts"]
   module_src_flow_createFlowApiOperationHandle_ts["src/flow/createFlowApiOperationHandle.ts"]
   module_src_flow_dataContractGuards_ts["src/flow/dataContractGuards.ts"]
@@ -226,6 +227,10 @@ graph LR
   export_mapZefixCompanyResult -.-> export_ZefixCompanyFull
   export_mapZefixCompanyResult -.-> export_ZefixCompanyResult
   export_mapZefixCompanyResult -.-> export_ZefixCompanyShort
+  export_mapZefixLegalFormResult["mapZefixLegalFormResult"]
+  module_src_features_zefix_mapZefixLegalFormResult_ts --> export_mapZefixLegalFormResult
+  export_mapZefixLegalFormResult -.-> export_ZefixLegalForm
+  export_mapZefixLegalFormResult -.-> export_ZefixLegalFormResult
   export_normalizeGraphQlApi["normalizeGraphQlApi"]
   module_src_graphql_index_ts --> export_normalizeGraphQlApi
   export_normalizeGraphQlApi -.-> export_GraphQlApiDefinition
@@ -362,6 +367,13 @@ graph LR
   export_ZefixLegalForm["ZefixLegalForm"]
   module_src_types_zefix_ts --> export_ZefixLegalForm
   export_ZefixLegalForm -.-> export_ZefixDFIEString
+  export_ZefixLegalFormResult["ZefixLegalFormResult"]
+  module_src_features_zefix_mapZefixLegalFormResult_ts --> export_ZefixLegalFormResult
+  export_ZefixLegalFormResult -.-> export_ZefixLegalForm
+  export_ZefixLegalFormResult -.-> export_ZefixLegalFormResultLegalForm
+  export_ZefixLegalFormResultLegalForm["ZefixLegalFormResultLegalForm"]
+  module_src_features_zefix_mapZefixLegalFormResult_ts --> export_ZefixLegalFormResultLegalForm
+  export_ZefixLegalFormResultLegalForm -.-> export_ZefixDFIEString
   export_ZefixMutationType["ZefixMutationType"]
   module_src_types_zefix_ts --> export_ZefixMutationType
   export_ZefixOperation["ZefixOperation"]
