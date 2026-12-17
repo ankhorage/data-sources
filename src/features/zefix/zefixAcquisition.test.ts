@@ -4,9 +4,10 @@ import {
   buildEndpointTestRequest,
   createZefixPublicRestApi,
   mapZefixCompanyResult,
+  mapZefixLegalFormResult,
   testEndpoint,
 } from '../../index.js';
-import type { ZefixCompanyFull, ZefixCompanyShort } from '../../types/zefix.js';
+import type { ZefixCompanyFull, ZefixCompanyShort, ZefixLegalForm } from '../../types/zefix.js';
 
 const SEARCH_COMPANY = {
   uid: 'CHE123456789',
@@ -23,7 +24,14 @@ const UID_COMPANY = {
   purpose: 'Documented company purpose',
 } satisfies ZefixCompanyFull;
 
-describe('Zefix Acquisition executor boundary', () => {
+const LEGAL_FORM = {
+  id: 2,
+  uid: '0101',
+  name: { de: 'Aktiengesellschaft', en: 'Company limited by shares' },
+  shortName: { de: 'AG', fr: 'SA' },
+} satisfies ZefixLegalForm;
+
+describe('Zefix Acquisition request construction', () => {
   it('builds a company search request through the existing executor', async () => {
     const result = await buildEndpointTestRequest({
       api: createZefixPublicRestApi(),
@@ -43,7 +51,47 @@ describe('Zefix Acquisition executor boundary', () => {
       },
     });
   });
+});
 
+describe('Zefix legal-form acquisition', () => {
+  it('preserves both supported legal-form search parameters', async () => {
+    const result = await buildEndpointTestRequest({
+      api: createZefixPublicRestApi(),
+      endpointId: 'company-search',
+      operationId: 'company.search',
+      values: { legalFormId: 2, legalFormUid: '0101', name: 'Example' },
+      credentialResolver: () => ({ headers: { authorization: 'Basic trusted-host-only' } }),
+      dryRun: true,
+    });
+
+    expect(result).toMatchObject({
+      ok: true,
+      request: { body: '{"name":"Example","legalFormId":2,"legalFormUid":"0101"}' },
+    });
+  });
+
+  it('executes legal-form listing through the existing executor with an injected local response', async () => {
+    const result = await testEndpoint({
+      api: createZefixPublicRestApi(),
+      endpointId: 'legal-forms',
+      operationId: 'legal-form.list',
+      values: {},
+      credentialResolver: () => ({ headers: { authorization: 'Basic trusted-host-only' } }),
+      fetch: (url) => {
+        expect(url).toBe('https://www.zefix.admin.ch/ZefixPublicREST/api/v1/legalForm');
+        return Promise.resolve({
+          status: 200,
+          text: () => Promise.resolve(JSON.stringify([LEGAL_FORM])),
+        });
+      },
+    });
+
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.data).toEqual([LEGAL_FORM]);
+  });
+});
+
+describe('Zefix company UID executor boundary', () => {
   it('executes UID lookup through the existing executor with an injected local response', async () => {
     const result = await testEndpoint({
       api: createZefixPublicRestApi(),
@@ -130,5 +178,31 @@ describe('Zefix company result mapper', () => {
       .map(mapZefixCompanyResult)
       .filter((result) => result !== undefined);
     expect(results).toEqual([]);
+  });
+});
+
+describe('Zefix legal-form result mapper', () => {
+  it('preserves the filter identifiers and supplied localized labels separately from the wire DTO', () => {
+    const result = mapZefixLegalFormResult(LEGAL_FORM);
+    expect(result).toEqual({
+      provider: 'zefix',
+      wire: LEGAL_FORM,
+      legalForm: {
+        id: 2,
+        uid: '0101',
+        name: { de: 'Aktiengesellschaft', en: 'Company limited by shares' },
+        shortName: { de: 'AG', fr: 'SA' },
+      },
+    });
+    expect(JSON.parse(JSON.stringify(result))).toEqual(result);
+  });
+
+  it('does not invent localized labels and rejects records without a public UID', () => {
+    expect(mapZefixLegalFormResult({ uid: '0102' })).toEqual({
+      provider: 'zefix',
+      wire: { uid: '0102' },
+      legalForm: { uid: '0102' },
+    });
+    expect(mapZefixLegalFormResult({ name: { de: 'Missing UID' } })).toBeUndefined();
   });
 });

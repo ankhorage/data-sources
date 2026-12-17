@@ -5,6 +5,11 @@ export {
   type ZefixCompanyResult,
   type ZefixCompanyResultCompany,
 } from '../features/zefix/mapZefixCompanyResult.js';
+export {
+  mapZefixLegalFormResult,
+  type ZefixLegalFormResult,
+  type ZefixLegalFormResultLegalForm,
+} from '../features/zefix/mapZefixLegalFormResult.js';
 export { verifyZefixAuthenticationAsync } from '../features/zefix/verifyZefixAuthenticationAsync.js';
 export * from '../graphql/index.js';
 export * from '../openapi/index.js';
