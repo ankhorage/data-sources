@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant participant_createLindasZefixCompanyDiscoveryRequest as createLindasZefixCompanyDiscoveryRequest
+  participant participant_createLindasZefixOpenDataApi as createLindasZefixOpenDataApi
+  participant participant_discoveryQuery as discoveryQuery
+  participant participant_municipalityValues as municipalityValues
+  participant participant_nonNegativeInteger as nonNegativeInteger
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant participant_positiveInteger as positiveInteger
+  participant_createLindasZefixCompanyDiscoveryRequest->>participant_positiveInteger: positiveInteger()
+  participant_positiveInteger-->>participant_createLindasZefixCompanyDiscoveryRequest: return
+  participant_createLindasZefixCompanyDiscoveryRequest->>participant_nonNegativeInteger: nonNegativeInteger()
+  participant_nonNegativeInteger-->>participant_createLindasZefixCompanyDiscoveryRequest: return
+  participant_createLindasZefixCompanyDiscoveryRequest->>participant_createLindasZefixOpenDataApi: createLindasZefixOpenDataApi()
+  participant_createLindasZefixOpenDataApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createLindasZefixOpenDataApi: return
+  participant_createLindasZefixOpenDataApi-->>participant_createLindasZefixCompanyDiscoveryRequest: return
+  participant_createLindasZefixCompanyDiscoveryRequest->>participant_discoveryQuery: discoveryQuery()
+  participant_discoveryQuery->>participant_municipalityValues: municipalityValues()
+  participant_municipalityValues-->>participant_discoveryQuery: return
+  participant_discoveryQuery-->>participant_createLindasZefixCompanyDiscoveryRequest: return

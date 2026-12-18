@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.6.0
+
+### Minor Changes
+
+- 6b97a62: Add read-only LINDAS Zefix Open Data company discovery by canton and municipality through predefined bounded queries.
+
 ## 2.5.10
 
 ### Patch Changes

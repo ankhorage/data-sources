@@ -149,6 +149,74 @@
     "structuredRows": []
   },
   {
+    "name": "createLindasZefixCompanyDiscoveryRequest",
+    "title": null,
+    "description": "Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.\n\nLINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query\nselects only published Zefix identifiers and master data, remains read-only, and intentionally has\nno company-name predicate or arbitrary-SPARQL input.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "LindasZefixCompanyDiscoveryInput",
+      "LindasZefixCompanyDiscoveryRequest"
+    ],
+    "signatures": [
+      {
+        "label": "(input: LindasZefixCompanyDiscoveryInput) => LindasZefixCompanyDiscoveryRequest",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "LindasZefixCompanyDiscoveryInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "LindasZefixCompanyDiscoveryRequest",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createLindasZefixOpenDataApi",
+    "title": null,
+    "description": "Creates the public, read-only LINDAS descriptor for predefined Zefix discovery queries.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/zefix/createLindasZefixOpenDataApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/zefix/createLindasZefixOpenDataApi.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createManualRestApi",
     "title": null,
     "description": null,
@@ -2666,6 +2734,108 @@
       }
     ],
     "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "LindasZefixCompanyDiscoveryInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/lindasZefix.ts",
+    "sourceLocation": {
+      "filePath": "src/types/lindasZefix.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cantonId",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "limit",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "municipalityId",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "offset",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "LindasZefixCompanyDiscoveryRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/lindasZefix.ts",
+    "sourceLocation": {
+      "filePath": "src/types/lindasZefix.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "api",
+        "kind": "property",
+        "type": "ExternalRestApiDefinition",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "endpointId",
+        "kind": "property",
+        "type": "\"company-discovery\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operationId",
+        "kind": "property",
+        "type": "\"company.discover\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "{ readonly query: string; }",
+        "required": true,
+        "description": null
+      }
+    ],
     "structuredRows": []
   },
   {

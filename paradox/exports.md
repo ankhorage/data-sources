@@ -54,6 +54,37 @@ Source: `src/graphql/index.ts:59:1`
 - `() => GraphQlIntrospectionRequest`
   - returns: `GraphQlIntrospectionRequest`
 
+## createLindasZefixCompanyDiscoveryRequest
+
+Kind: `function`
+Module: `src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts`
+Source: `src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts:15:1`
+
+Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.
+
+LINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query
+selects only published Zefix identifiers and master data, remains read-only, and intentionally has
+no company-name predicate or arbitrary-SPARQL input.
+
+### Signatures
+
+- `(input: LindasZefixCompanyDiscoveryInput) => LindasZefixCompanyDiscoveryRequest`
+  - input: `LindasZefixCompanyDiscoveryInput`
+  - returns: `LindasZefixCompanyDiscoveryRequest`
+
+## createLindasZefixOpenDataApi
+
+Kind: `function`
+Module: `src/features/zefix/createLindasZefixOpenDataApi.ts`
+Source: `src/features/zefix/createLindasZefixOpenDataApi.ts:6:1`
+
+Creates the public, read-only LINDAS descriptor for predefined Zefix discovery queries.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createManualRestApi
 
 Kind: `function`
@@ -801,6 +832,36 @@ Source: `src/packageInfo.ts:36:1`
 - `(kind: string) => boolean`
   - kind: `string`
   - returns: `boolean`
+
+## LindasZefixCompanyDiscoveryInput
+
+Kind: `type`
+Module: `src/types/lindasZefix.ts`
+Source: `src/types/lindasZefix.ts:4:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cantonId | property | `number` | yes |  |
+| limit | property | `number` | yes |  |
+| municipalityId | property | `number \| undefined` | no |  |
+| offset | property | `number \| undefined` | no |  |
+
+## LindasZefixCompanyDiscoveryRequest
+
+Kind: `type`
+Module: `src/types/lindasZefix.ts`
+Source: `src/types/lindasZefix.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ExternalRestApiDefinition` | yes |  |
+| endpointId | property | `"company-discovery"` | yes |  |
+| operationId | property | `"company.discover"` | yes |  |
+| values | property | `{ readonly query: string; }` | yes |  |
 
 ## ManualRestApiDefinition
 

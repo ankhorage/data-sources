@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createLindasZefixOpenDataApi as createLindasZefixOpenDataApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createLindasZefixOpenDataApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createLindasZefixOpenDataApi: return

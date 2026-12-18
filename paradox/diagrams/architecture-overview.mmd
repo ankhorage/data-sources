@@ -25,6 +25,13 @@ graph TD
   module_src_discovery_scopeOpenApiDocument_ts["src/discovery/scopeOpenApiDocument.ts"]
   package__ankhorage_data_sources -.-> module_src_discovery_scopeOpenApiDocument_ts
   module_src_discovery_scopeOpenApiDocument_ts --> module_src_openapi_index_ts
+  module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts
+  module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_features_zefix_createLindasZefixOpenDataApi_ts
+  module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_types_lindasZefix_ts
+  module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_zefix_createLindasZefixOpenDataApi_ts
+  module_src_features_zefix_createLindasZefixOpenDataApi_ts --> module_src_rest_index_ts
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
   package__ankhorage_data_sources -.-> module_src_features_zefix_createZefixPublicRestApi_ts
   module_src_features_zefix_createZefixPublicRestApi_ts --> module_src_rest_index_ts
@@ -140,5 +147,7 @@ graph TD
   module_src_test_runner_serialization_ts --> module_src_test_runner_types_ts
   module_src_test_runner_types_ts["src/test-runner/types.ts"]
   package__ankhorage_data_sources -.-> module_src_test_runner_types_ts
+  module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
+  package__ankhorage_data_sources -.-> module_src_types_lindasZefix_ts
   module_src_types_zefix_ts["src/types/zefix.ts"]
   package__ankhorage_data_sources -.-> module_src_types_zefix_ts
