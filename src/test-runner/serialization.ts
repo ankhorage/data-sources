@@ -76,7 +76,12 @@ export function createHttpBody(
     const value = readValue(values, parameter.name) ?? parameter.default;
     return value === undefined ? [] : [[parameter.name, value] as const];
   });
-  return entries.length === 0 ? undefined : JSON.stringify(Object.fromEntries(entries));
+  if (entries.length === 0) return undefined;
+  return operation.request?.contentType?.startsWith('application/x-www-form-urlencoded') === true
+    ? new URLSearchParams(
+        entries.map(([name, value]) => [name, serializeEndpointUrlValue(value)]),
+      ).toString()
+    : JSON.stringify(Object.fromEntries(entries));
 }
 
 export function appendQuery(url: string, query: EndpointTestInputValues): string {
