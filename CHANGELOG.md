@@ -1,5 +1,12 @@
 # @ankhorage/data-sources
 
+## 2.5.10
+
+### Patch Changes
+
+- bbfec07: Update dependencies: `@ankhorage/contracts`.
+- 2f30edf: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.5.9
 
 ### Patch Changes
