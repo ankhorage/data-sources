@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.6.8
+
+### Patch Changes
+
+- 45004db: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.6.7
 
 ### Patch Changes
