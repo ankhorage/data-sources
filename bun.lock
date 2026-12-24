@@ -8,7 +8,7 @@
         "@ankhorage/contracts": "^30.3.0",
       },
       "devDependencies": {
-        "@ankhorage/ankh": "^0.13.48",
+        "@ankhorage/ankh": "^0.13.49",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/devtools": "^3.4.29",
         "@ankhorage/paradox": "^0.7.8",
