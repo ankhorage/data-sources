@@ -11,6 +11,17 @@ graph LR
   module_src_features_geodata_createZurichHydrometricStationsApi_ts["src/features/geodata/createZurichHydrometricStationsApi.ts"]
   module_src_features_geodata_mapGeoAdminFeature_ts["src/features/geodata/mapGeoAdminFeature.ts"]
   module_src_features_geodata_mapZurichHydrometricStation_ts["src/features/geodata/mapZurichHydrometricStation.ts"]
+  module_src_features_meteoswiss_constants_meteoSwiss_ts["src/features/meteoswiss/constants/meteoSwiss.ts"]
+  module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts["src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"]
+  module_src_features_meteoswiss_createMeteoSwissStacApi_ts["src/features/meteoswiss/createMeteoSwissStacApi.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts["src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts["src/features/meteoswiss/mapMeteoSwissRadarResult.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts["src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts["src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts["src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"]
+  module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
+  module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
+  module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
   module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
@@ -49,6 +60,7 @@ graph LR
   module_src_test_runner_types_ts["src/test-runner/types.ts"]
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
+  module_src_types_meteoSwiss_ts["src/types/meteoSwiss.ts"]
   module_src_types_zefix_ts["src/types/zefix.ts"]
   export_buildEndpointTestRequest["buildEndpointTestRequest"]
   module_src_test_runner_index_ts --> export_buildEndpointTestRequest
@@ -77,6 +89,11 @@ graph LR
   export_createManualRestApi["createManualRestApi"]
   module_src_rest_index_ts --> export_createManualRestApi
   export_createManualRestApi -.-> export_ManualRestApiDefinition
+  export_createMeteoSwissSmnFileRequest["createMeteoSwissSmnFileRequest"]
+  module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts --> export_createMeteoSwissSmnFileRequest
+  export_createMeteoSwissSmnFileRequest -.-> export_MeteoSwissAsset
+  export_createMeteoSwissStacApi["createMeteoSwissStacApi"]
+  module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> export_createMeteoSwissStacApi
   export_createOpenApiDiscoveryCandidates["createOpenApiDiscoveryCandidates"]
   module_src_discovery_index_ts --> export_createOpenApiDiscoveryCandidates
   export_createZefixPublicRestApi["createZefixPublicRestApi"]
@@ -259,6 +276,24 @@ graph LR
   export_mapGeoAdminFeature["mapGeoAdminFeature"]
   module_src_features_geodata_mapGeoAdminFeature_ts --> export_mapGeoAdminFeature
   export_mapGeoAdminFeature -.-> export_GeoAdminFeatureResult
+  export_mapMeteoSwissParametersCsv["mapMeteoSwissParametersCsv"]
+  module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> export_mapMeteoSwissParametersCsv
+  export_mapMeteoSwissParametersCsv -.-> export_MeteoSwissParameter
+  export_mapMeteoSwissRadarResult["mapMeteoSwissRadarResult"]
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> export_mapMeteoSwissRadarResult
+  export_mapMeteoSwissRadarResult -.-> export_MeteoSwissRadarResult
+  export_mapMeteoSwissSmnMetadataResult["mapMeteoSwissSmnMetadataResult"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts --> export_mapMeteoSwissSmnMetadataResult
+  export_mapMeteoSwissSmnMetadataResult -.-> export_MeteoSwissAsset
+  export_mapMeteoSwissSmnMetadataResult -.-> export_MeteoSwissSource
+  export_mapMeteoSwissSmnReadingsCsv["mapMeteoSwissSmnReadingsCsv"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts --> export_mapMeteoSwissSmnReadingsCsv
+  export_mapMeteoSwissSmnReadingsCsv -.-> export_MeteoSwissAsset
+  export_mapMeteoSwissSmnReadingsCsv -.-> export_MeteoSwissParameter
+  export_mapMeteoSwissSmnReadingsCsv -.-> export_MeteoSwissSmnReadingsResult
+  export_mapMeteoSwissSmnStationsResult["mapMeteoSwissSmnStationsResult"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> export_mapMeteoSwissSmnStationsResult
+  export_mapMeteoSwissSmnStationsResult -.-> export_MeteoSwissSmnStationsResult
   export_mapZefixCompanyResult["mapZefixCompanyResult"]
   module_src_features_zefix_mapZefixCompanyResult_ts --> export_mapZefixCompanyResult
   export_mapZefixCompanyResult -.-> export_ZefixCompanyFull
@@ -272,6 +307,40 @@ graph LR
   module_src_features_geodata_mapZurichHydrometricStation_ts --> export_mapZurichHydrometricStation
   export_mapZurichHydrometricStation -.-> export_ZurichHydrometricStation
   export_mapZurichHydrometricStation -.-> export_ZurichHydrometricStationFeature
+  export_MeteoSwissAsset["MeteoSwissAsset"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissAsset
+  export_MeteoSwissFile["MeteoSwissFile"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissFile
+  export_MeteoSwissParameter["MeteoSwissParameter"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissParameter
+  export_MeteoSwissRadarAsset["MeteoSwissRadarAsset"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarAsset
+  export_MeteoSwissRadarDay["MeteoSwissRadarDay"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarDay
+  export_MeteoSwissRadarDay -.-> export_MeteoSwissRadarAsset
+  export_MeteoSwissRadarResult["MeteoSwissRadarResult"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarResult
+  export_MeteoSwissRadarResult -.-> export_MeteoSwissRadarDay
+  export_MeteoSwissRadarResult -.-> export_MeteoSwissSource
+  export_MeteoSwissSmnReading["MeteoSwissSmnReading"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissSmnReading
+  export_MeteoSwissSmnReading -.-> export_MeteoSwissValue
+  export_MeteoSwissSmnReadingsResult["MeteoSwissSmnReadingsResult"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissSmnReadingsResult
+  export_MeteoSwissSmnReadingsResult -.-> export_MeteoSwissFile
+  export_MeteoSwissSmnReadingsResult -.-> export_MeteoSwissSmnReading
+  export_MeteoSwissSmnReadingsResult -.-> export_MeteoSwissSource
+  export_MeteoSwissSmnStation["MeteoSwissSmnStation"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissSmnStation
+  export_MeteoSwissSmnStation -.-> export_MeteoSwissAsset
+  export_MeteoSwissSmnStationsResult["MeteoSwissSmnStationsResult"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissSmnStationsResult
+  export_MeteoSwissSmnStationsResult -.-> export_MeteoSwissSmnStation
+  export_MeteoSwissSmnStationsResult -.-> export_MeteoSwissSource
+  export_MeteoSwissSource["MeteoSwissSource"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissSource
+  export_MeteoSwissValue["MeteoSwissValue"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissValue
   export_normalizeGraphQlApi["normalizeGraphQlApi"]
   module_src_graphql_index_ts --> export_normalizeGraphQlApi
   export_normalizeGraphQlApi -.-> export_GraphQlApiDefinition

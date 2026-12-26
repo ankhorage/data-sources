@@ -11,6 +11,17 @@ graph LR
   module_src_features_geodata_createZurichHydrometricStationsApi_ts["src/features/geodata/createZurichHydrometricStationsApi.ts"]
   module_src_features_geodata_mapGeoAdminFeature_ts["src/features/geodata/mapGeoAdminFeature.ts"]
   module_src_features_geodata_mapZurichHydrometricStation_ts["src/features/geodata/mapZurichHydrometricStation.ts"]
+  module_src_features_meteoswiss_constants_meteoSwiss_ts["src/features/meteoswiss/constants/meteoSwiss.ts"]
+  module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts["src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"]
+  module_src_features_meteoswiss_createMeteoSwissStacApi_ts["src/features/meteoswiss/createMeteoSwissStacApi.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts["src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts["src/features/meteoswiss/mapMeteoSwissRadarResult.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts["src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts["src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"]
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts["src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"]
+  module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
+  module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
+  module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
   module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
@@ -49,6 +60,7 @@ graph LR
   module_src_test_runner_types_ts["src/test-runner/types.ts"]
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
+  module_src_types_meteoSwiss_ts["src/types/meteoSwiss.ts"]
   module_src_types_zefix_ts["src/types/zefix.ts"]
   module_src_ankh_provider_ts --> module_src_capabilities_index_ts
   module_src_ankh_provider_ts --> module_src_packageInfo_ts
@@ -64,6 +76,34 @@ graph LR
   module_src_features_geodata_createZurichHydrometricStationsApi_ts --> module_src_rest_index_ts
   module_src_features_geodata_mapGeoAdminFeature_ts --> module_src_types_geodata_ts
   module_src_features_geodata_mapZurichHydrometricStation_ts --> module_src_types_geodata_ts
+  module_src_features_meteoswiss_constants_meteoSwiss_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts --> module_src_rest_index_ts
+  module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_rest_index_ts
+  module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts
+  module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> module_src_features_meteoswiss_utils_readStacAssets_ts
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> module_src_features_meteoswiss_utils_readStacPage_ts
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts --> module_src_features_meteoswiss_utils_readStacAssets_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts --> module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_features_meteoswiss_utils_readStacAssets_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_features_meteoswiss_utils_readStacPage_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_utils_readStacPage_ts --> module_src_flow_dataContractGuards_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_features_zefix_createLindasZefixOpenDataApi_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_types_lindasZefix_ts
   module_src_features_zefix_createLindasZefixOpenDataApi_ts --> module_src_rest_index_ts

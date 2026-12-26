@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createMeteoSwissStacApi as createMeteoSwissStacApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createMeteoSwissStacApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createMeteoSwissStacApi: return

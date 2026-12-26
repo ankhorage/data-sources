@@ -1,5 +1,13 @@
 # @ankhorage/data-sources
 
+## 2.8.0
+
+### Minor Changes
+
+- 30ffc52: Add credential-free MeteoSwiss data sources: SwissMetNet station discovery, station CSV retrieval
+  and mapping with observed times, source units and distinct missing, invalid and stale states, and
+  radar precipitation HDF5 asset discovery. Radar raster retrieval and decoding are not included.
+
 ## 2.7.0
 
 ### Minor Changes

@@ -1,0 +1,14 @@
+sequenceDiagram
+  participant participant_isGranularity as isGranularity
+  participant participant_mapMeteoSwissSmnReadingsCsv as mapMeteoSwissSmnReadingsCsv
+  participant participant_parseMeteoSwissCsv as parseMeteoSwissCsv
+  participant participant_readHeader as readHeader
+  participant participant_toStaleBefore as toStaleBefore
+  participant_mapMeteoSwissSmnReadingsCsv->>participant_isGranularity: isGranularity()
+  participant_isGranularity-->>participant_mapMeteoSwissSmnReadingsCsv: return
+  participant_mapMeteoSwissSmnReadingsCsv->>participant_parseMeteoSwissCsv: parseMeteoSwissCsv()
+  participant_parseMeteoSwissCsv-->>participant_mapMeteoSwissSmnReadingsCsv: return
+  participant_mapMeteoSwissSmnReadingsCsv->>participant_toStaleBefore: toStaleBefore()
+  participant_toStaleBefore-->>participant_mapMeteoSwissSmnReadingsCsv: return
+  participant_mapMeteoSwissSmnReadingsCsv->>participant_readHeader: readHeader()
+  participant_readHeader-->>participant_mapMeteoSwissSmnReadingsCsv: return

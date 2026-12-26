@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/data-sources",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Headless toolkit for importing, normalizing, and executing canonical Ankhorage API and data-source configs.",
   "keywords": [
     "ankhorage",
