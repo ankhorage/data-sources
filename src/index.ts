@@ -1,4 +1,12 @@
 export * from './discovery/index.js';
+export { createOpenDataSwissCkanApi } from './features/openDataSwiss/createOpenDataSwissCkanApi.js';
+export {
+  mapOpenDataSwissDatasetResult,
+  type OpenDataSwissDatasetResult,
+  type OpenDataSwissDatasetResultDataset,
+  type OpenDataSwissDatasetResultDistribution,
+  type OpenDataSwissDatasetResultTemporal,
+} from './features/openDataSwiss/mapOpenDataSwissDatasetResult.js';
 export { createLindasZefixCompanyDiscoveryRequest } from './features/zefix/createLindasZefixCompanyDiscoveryRequest.js';
 export { createLindasZefixOpenDataApi } from './features/zefix/createLindasZefixOpenDataApi.js';
 export { createZefixPublicRestApi } from './features/zefix/createZefixPublicRestApi.js';
@@ -20,4 +28,5 @@ export * from './packageInfo.js';
 export * from './rest/index.js';
 export * from './test-runner/index.js';
 export type * from './types/lindasZefix.js';
+export type * from './types/openDataSwiss.js';
 export type * from './types/zefix.js';
