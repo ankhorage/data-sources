@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createZurichHydrometricStationsApi as createZurichHydrometricStationsApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createZurichHydrometricStationsApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createZurichHydrometricStationsApi: return
