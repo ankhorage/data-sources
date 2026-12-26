@@ -1,4 +1,11 @@
 export * from '../discovery/index.js';
+export { createMeteoSwissSmnFileRequest } from '../features/meteoswiss/createMeteoSwissSmnFileRequest.js';
+export { createMeteoSwissStacApi } from '../features/meteoswiss/createMeteoSwissStacApi.js';
+export { mapMeteoSwissParametersCsv } from '../features/meteoswiss/mapMeteoSwissParametersCsv.js';
+export { mapMeteoSwissRadarResult } from '../features/meteoswiss/mapMeteoSwissRadarResult.js';
+export { mapMeteoSwissSmnMetadataResult } from '../features/meteoswiss/mapMeteoSwissSmnMetadataResult.js';
+export { mapMeteoSwissSmnReadingsCsv } from '../features/meteoswiss/mapMeteoSwissSmnReadingsCsv.js';
+export { mapMeteoSwissSmnStationsResult } from '../features/meteoswiss/mapMeteoSwissSmnStationsResult.js';
 export { createLindasZefixCompanyDiscoveryRequest } from '../features/zefix/createLindasZefixCompanyDiscoveryRequest.js';
 export { createLindasZefixOpenDataApi } from '../features/zefix/createLindasZefixOpenDataApi.js';
 export { createZefixPublicRestApi } from '../features/zefix/createZefixPublicRestApi.js';
@@ -19,4 +26,5 @@ export * from '../packageInfo.js';
 export * from '../rest/index.js';
 export * from '../test-runner/index.js';
 export type * from '../types/lindasZefix.js';
+export type * from '../types/meteoSwiss.js';
 export type * from '../types/zefix.js';
