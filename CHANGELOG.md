@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.12.1
+
+### Patch Changes
+
+- 17ea1e4: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.12.0
 
 ### Minor Changes
