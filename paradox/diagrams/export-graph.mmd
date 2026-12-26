@@ -6,6 +6,24 @@ graph LR
   module_src_discovery_index_ts["src/discovery/index.ts"]
   module_src_discovery_openapiDiscoveryPlan_ts["src/discovery/openapiDiscoveryPlan.ts"]
   module_src_discovery_scopeOpenApiDocument_ts["src/discovery/scopeOpenApiDocument.ts"]
+  module_src_features_bafu_constants_bafu_ts["src/features/bafu/constants/bafu.ts"]
+  module_src_features_bafu_constants_operations_ts["src/features/bafu/constants/operations.ts"]
+  module_src_features_bafu_createBafuHistoricalObservationsRequest_ts["src/features/bafu/createBafuHistoricalObservationsRequest.ts"]
+  module_src_features_bafu_createBafuHydrologyApi_ts["src/features/bafu/createBafuHydrologyApi.ts"]
+  module_src_features_bafu_createBafuLiveObservationsRequest_ts["src/features/bafu/createBafuLiveObservationsRequest.ts"]
+  module_src_features_bafu_createBafuStationMetadataRequest_ts["src/features/bafu/createBafuStationMetadataRequest.ts"]
+  module_src_features_bafu_mapBafuHistoricalObservationsResult_ts["src/features/bafu/mapBafuHistoricalObservationsResult.ts"]
+  module_src_features_bafu_mapBafuLiveObservationsResult_ts["src/features/bafu/mapBafuLiveObservationsResult.ts"]
+  module_src_features_bafu_mapBafuStationMetadataResult_ts["src/features/bafu/mapBafuStationMetadataResult.ts"]
+  module_src_features_bafu_utils_assertBafuStationNo_ts["src/features/bafu/utils/assertBafuStationNo.ts"]
+  module_src_features_bafu_utils_createBafuDiagnostic_ts["src/features/bafu/utils/createBafuDiagnostic.ts"]
+  module_src_features_bafu_utils_createBafuHistoricalDocument_ts["src/features/bafu/utils/createBafuHistoricalDocument.ts"]
+  module_src_features_bafu_utils_createBafuObservationsResult_ts["src/features/bafu/utils/createBafuObservationsResult.ts"]
+  module_src_features_bafu_utils_createBafuSeriesVariables_ts["src/features/bafu/utils/createBafuSeriesVariables.ts"]
+  module_src_features_bafu_utils_mapBafuObservation_ts["src/features/bafu/utils/mapBafuObservation.ts"]
+  module_src_features_bafu_utils_parseBafuTimestamp_ts["src/features/bafu/utils/parseBafuTimestamp.ts"]
+  module_src_features_bafu_utils_readBafuTable_ts["src/features/bafu/utils/readBafuTable.ts"]
+  module_src_features_bafu_utils_readBafuUnit_ts["src/features/bafu/utils/readBafuUnit.ts"]
   module_src_features_datalakes_constants_datalakes_ts["src/features/datalakes/constants/datalakes.ts"]
   module_src_features_datalakes_createDatalakesApi_ts["src/features/datalakes/createDatalakesApi.ts"]
   module_src_features_datalakes_mapDatalakesDatasetResult_ts["src/features/datalakes/mapDatalakesDatasetResult.ts"]
@@ -68,16 +86,67 @@ graph LR
   module_src_test_runner_result_ts["src/test-runner/result.ts"]
   module_src_test_runner_serialization_ts["src/test-runner/serialization.ts"]
   module_src_test_runner_types_ts["src/test-runner/types.ts"]
+  module_src_types_bafu_ts["src/types/bafu.ts"]
   module_src_types_datalakes_ts["src/types/datalakes.ts"]
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
   module_src_types_meteoSwiss_ts["src/types/meteoSwiss.ts"]
   module_src_types_openDataSwiss_ts["src/types/openDataSwiss.ts"]
   module_src_types_zefix_ts["src/types/zefix.ts"]
+  export_BafuAggregation["BafuAggregation"]
+  module_src_types_bafu_ts --> export_BafuAggregation
+  export_BafuHistoricalObservationsInput["BafuHistoricalObservationsInput"]
+  module_src_types_bafu_ts --> export_BafuHistoricalObservationsInput
+  export_BafuHistoricalObservationsInput -.-> export_BafuAggregation
+  export_BafuHistoricalObservationsInput -.-> export_BafuParameter
+  export_BafuLiveObservation["BafuLiveObservation"]
+  module_src_types_bafu_ts --> export_BafuLiveObservation
+  export_BafuLiveObservation -.-> export_BafuParameter
+  export_BafuLiveObservation -.-> export_BafuUnit
+  export_BafuLiveObservationsInput["BafuLiveObservationsInput"]
+  module_src_types_bafu_ts --> export_BafuLiveObservationsInput
+  export_BafuObservation["BafuObservation"]
+  module_src_types_bafu_ts --> export_BafuObservation
+  export_BafuObservation -.-> export_BafuParameter
+  export_BafuObservation -.-> export_BafuUnit
+  export_BafuObservationsResult["BafuObservationsResult"]
+  module_src_types_bafu_ts --> export_BafuObservationsResult
+  export_BafuObservationsResult -.-> export_BafuParameter
+  export_BafuObservationsResult -.-> export_BafuSource
+  export_BafuParameter["BafuParameter"]
+  module_src_types_bafu_ts --> export_BafuParameter
+  export_BafuRequest["BafuRequest"]
+  module_src_types_bafu_ts --> export_BafuRequest
+  export_BafuSource["BafuSource"]
+  module_src_types_bafu_ts --> export_BafuSource
+  export_BafuStation["BafuStation"]
+  module_src_types_bafu_ts --> export_BafuStation
+  export_BafuStationMetadataInput["BafuStationMetadataInput"]
+  module_src_types_bafu_ts --> export_BafuStationMetadataInput
+  export_BafuStationsResult["BafuStationsResult"]
+  module_src_types_bafu_ts --> export_BafuStationsResult
+  export_BafuStationsResult -.-> export_BafuSource
+  export_BafuStationsResult -.-> export_BafuStation
+  export_BafuUnit["BafuUnit"]
+  module_src_types_bafu_ts --> export_BafuUnit
   export_buildEndpointTestRequest["buildEndpointTestRequest"]
   module_src_test_runner_index_ts --> export_buildEndpointTestRequest
   export_buildEndpointTestRequest -.-> export_EndpointTestInput
   export_buildEndpointTestRequest -.-> export_EndpointTestResult
+  export_createBafuHistoricalObservationsRequest["createBafuHistoricalObservationsRequest"]
+  module_src_features_bafu_createBafuHistoricalObservationsRequest_ts --> export_createBafuHistoricalObservationsRequest
+  export_createBafuHistoricalObservationsRequest -.-> export_BafuHistoricalObservationsInput
+  export_createBafuHistoricalObservationsRequest -.-> export_BafuRequest
+  export_createBafuHydrologyApi["createBafuHydrologyApi"]
+  module_src_features_bafu_createBafuHydrologyApi_ts --> export_createBafuHydrologyApi
+  export_createBafuLiveObservationsRequest["createBafuLiveObservationsRequest"]
+  module_src_features_bafu_createBafuLiveObservationsRequest_ts --> export_createBafuLiveObservationsRequest
+  export_createBafuLiveObservationsRequest -.-> export_BafuLiveObservationsInput
+  export_createBafuLiveObservationsRequest -.-> export_BafuRequest
+  export_createBafuStationMetadataRequest["createBafuStationMetadataRequest"]
+  module_src_features_bafu_createBafuStationMetadataRequest_ts --> export_createBafuStationMetadataRequest
+  export_createBafuStationMetadataRequest -.-> export_BafuRequest
+  export_createBafuStationMetadataRequest -.-> export_BafuStationMetadataInput
   export_createDatalakesApi["createDatalakesApi"]
   module_src_features_datalakes_createDatalakesApi_ts --> export_createDatalakesApi
   export_createFlowApiOperationOwner["createFlowApiOperationOwner"]
@@ -365,6 +434,17 @@ graph LR
   module_src_rest_index_ts --> export_ManualRestMethod
   export_ManualRestOperationDefinition["ManualRestOperationDefinition"]
   module_src_rest_index_ts --> export_ManualRestOperationDefinition
+  export_mapBafuHistoricalObservationsResult["mapBafuHistoricalObservationsResult"]
+  module_src_features_bafu_mapBafuHistoricalObservationsResult_ts --> export_mapBafuHistoricalObservationsResult
+  export_mapBafuHistoricalObservationsResult -.-> export_BafuObservation
+  export_mapBafuHistoricalObservationsResult -.-> export_BafuObservationsResult
+  export_mapBafuLiveObservationsResult["mapBafuLiveObservationsResult"]
+  module_src_features_bafu_mapBafuLiveObservationsResult_ts --> export_mapBafuLiveObservationsResult
+  export_mapBafuLiveObservationsResult -.-> export_BafuLiveObservation
+  export_mapBafuLiveObservationsResult -.-> export_BafuObservationsResult
+  export_mapBafuStationMetadataResult["mapBafuStationMetadataResult"]
+  module_src_features_bafu_mapBafuStationMetadataResult_ts --> export_mapBafuStationMetadataResult
+  export_mapBafuStationMetadataResult -.-> export_BafuStationsResult
   export_mapDatalakesDatasetResult["mapDatalakesDatasetResult"]
   module_src_features_datalakes_mapDatalakesDatasetResult_ts --> export_mapDatalakesDatasetResult
   export_mapDatalakesDatasetResult -.-> export_DatalakesDataset

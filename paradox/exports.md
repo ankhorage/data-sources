@@ -1,5 +1,185 @@
 # Public API
 
+## BafuAggregation
+
+Kind: `unknown`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:7:1`
+
+## BafuHistoricalObservationsInput
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| aggregation | property | `BafuAggregation` | yes |  |
+| from | property | `string` | yes |  |
+| parameters | property | `readonly BafuParameter[] \| undefined` | no |  |
+| stationNo | property | `string` | yes |  |
+| to | property | `string` | yes |  |
+
+## BafuLiveObservation
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:89:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| parameter | property | `BafuParameter` | yes |  |
+| stale | property | `boolean` | yes |  |
+| stationNo | property | `string` | yes |  |
+| timestamp | property | `string` | yes |  |
+| unit | property | `BafuUnit \| undefined` | no |  |
+| validationStatus | property | `"unknown" \| "final" \| "provisional" \| "validated"` | yes |  |
+| value | property | `number \| null` | yes |  |
+| valueState | property | `"invalid" \| "measured" \| "missing"` | yes |  |
+
+## BafuLiveObservationsInput
+
+Kind: `unknown`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:35:1`
+
+## BafuObservation
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:76:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| parameter | property | `BafuParameter` | yes |  |
+| stationNo | property | `string` | yes |  |
+| timestamp | property | `string` | yes |  |
+| unit | property | `BafuUnit \| undefined` | no |  |
+| validationStatus | property | `"unknown" \| "final" \| "provisional" \| "validated"` | yes |  |
+| value | property | `number \| null` | yes |  |
+| valueState | property | `"invalid" \| "measured" \| "missing"` | yes |  |
+
+## BafuObservationsResult
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:98:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| missingParameters | property | `readonly BafuParameter[]` | yes |  |
+| observations | property | `readonly TObservation[]` | yes |  |
+| source | property | `BafuSource` | yes |  |
+
+## BafuParameter
+
+Kind: `unknown`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:4:1`
+
+## BafuRequest
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:37:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ExternalGraphQlApiDefinition` | yes |  |
+| endpointId | property | `"graphql"` | yes |  |
+| operationId | property | `string` | yes |  |
+| values | property | `{ readonly variables: Readonly<Record<string, DataContractValue>>; }` | yes |  |
+
+## BafuSource
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:44:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| author | property | `string` | yes |  |
+| licence | property | `string` | yes |  |
+| provider | property | `"bafu"` | yes |  |
+| title | property | `string` | yes |  |
+| url | property | `string` | yes |  |
+
+## BafuStation
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:52:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| adminLevel | property | `string \| undefined` | no |  |
+| adminName | property | `string \| undefined` | no |  |
+| catchmentName | property | `string \| undefined` | no |  |
+| coverageFrom | property | `string \| undefined` | no |  |
+| coverageTo | property | `string \| undefined` | no |  |
+| elevation | property | `number \| undefined` | no |  |
+| latitude | property | `number \| undefined` | no |  |
+| localX | property | `number \| undefined` | no |  |
+| localY | property | `number \| undefined` | no |  |
+| longitude | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| riverName | property | `string \| undefined` | no |  |
+| siteName | property | `string \| undefined` | no |  |
+| stationNo | property | `string` | yes |  |
+| status | property | `string \| undefined` | no |  |
+
+## BafuStationMetadataInput
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:20:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| stationNos | property | `readonly string[] \| undefined` | no |  |
+
+## BafuStationsResult
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:93:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| source | property | `BafuSource` | yes |  |
+| stations | property | `readonly BafuStation[]` | yes |  |
+
+## BafuUnit
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:71:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string \| undefined` | no |  |
+| symbol | property | `string` | yes |  |
+
 ## buildEndpointTestRequest
 
 Kind: `function`
@@ -11,6 +191,67 @@ Source: `src/test-runner/index.ts:65:1`
 - `(input: EndpointTestInput) => Promise<EndpointTestResult>`
   - input: `EndpointTestInput`
   - returns: `Promise<EndpointTestResult>`
+
+## createBafuHistoricalObservationsRequest
+
+Kind: `function`
+Module: `src/features/bafu/createBafuHistoricalObservationsRequest.ts`
+Source: `src/features/bafu/createBafuHistoricalObservationsRequest.ts:13:1`
+
+Creates a bounded historical time-series request for one station and aggregation.
+
+The window is half-open (`from` inclusive, `to` exclusive) and limited so the response stays
+below the provider row cap. Split longer periods into consecutive windows.
+
+### Signatures
+
+- `(input: BafuHistoricalObservationsInput) => BafuRequest`
+  - input: `BafuHistoricalObservationsInput`
+  - returns: `BafuRequest`
+
+## createBafuHydrologyApi
+
+Kind: `function`
+Module: `src/features/bafu/createBafuHydrologyApi.ts`
+Source: `src/features/bafu/createBafuHydrologyApi.ts:12:1`
+
+Creates the public, read-only, credential-free BAFU hydrological observations data source.
+
+### Signatures
+
+- `() => ExternalGraphQlApiDefinition`
+  - returns: `ExternalGraphQlApiDefinition`
+
+## createBafuLiveObservationsRequest
+
+Kind: `function`
+Module: `src/features/bafu/createBafuLiveObservationsRequest.ts`
+Source: `src/features/bafu/createBafuLiveObservationsRequest.ts:13:1`
+
+Creates a request for provisional live observations of one station within at most 12 hours.
+
+Units are looked up in the 10-minute series from one day before the window, because that series
+trails the live feed.
+
+### Signatures
+
+- `(input: BafuLiveObservationsInput) => BafuRequest`
+  - input: `BafuLiveObservationsInput`
+  - returns: `BafuRequest`
+
+## createBafuStationMetadataRequest
+
+Kind: `function`
+Module: `src/features/bafu/createBafuStationMetadataRequest.ts`
+Source: `src/features/bafu/createBafuStationMetadataRequest.ts:7:1`
+
+Creates a station-metadata request for all or selected stations.
+
+### Signatures
+
+- `(input?: BafuStationMetadataInput) => BafuRequest`
+  - input: `BafuStationMetadataInput` (optional)
+  - returns: `BafuRequest`
 
 ## createDatalakesApi
 
@@ -1483,6 +1724,52 @@ Source: `src/rest/index.ts:24:1`
 | path | property | `string \| undefined` | no |  |
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
+
+## mapBafuHistoricalObservationsResult
+
+Kind: `function`
+Module: `src/features/bafu/mapBafuHistoricalObservationsResult.ts`
+Source: `src/features/bafu/mapBafuHistoricalObservationsResult.ts:17:1`
+
+Maps a historical response, preserving units, timestamps and validation status.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined, options: MapBafuHistoricalOptions) => DataSourceDiagnosticResult<BafuObservationsResult<BafuObservation>>`
+  - options: `MapBafuHistoricalOptions`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `DataSourceDiagnosticResult<BafuObservationsResult<BafuObservation>>`
+
+## mapBafuLiveObservationsResult
+
+Kind: `function`
+Module: `src/features/bafu/mapBafuLiveObservationsResult.ts`
+Source: `src/features/bafu/mapBafuLiveObservationsResult.ts:21:1`
+
+Maps a live response. Values are uncorrected and therefore provisional.
+
+A value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined, options: MapBafuLiveOptions) => DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>`
+  - options: `MapBafuLiveOptions`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>`
+
+## mapBafuStationMetadataResult
+
+Kind: `function`
+Module: `src/features/bafu/mapBafuStationMetadataResult.ts`
+Source: `src/features/bafu/mapBafuStationMetadataResult.ts:11:1`
+
+Maps a station-metadata response into stations with stable numbers and source attribution.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => DataSourceDiagnosticResult<BafuStationsResult>`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `DataSourceDiagnosticResult<BafuStationsResult>`
 
 ## mapDatalakesDatasetResult
 

@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.11.0
+
+### Minor Changes
+
+- 969b97b: Add the public, read-only BAFU hydrological observations data source: station metadata, bounded historical time series and provisional live water level, discharge and temperature requests with result mapping and source attribution.
+
 ## 2.10.0
 
 ### Minor Changes

@@ -1,5 +1,680 @@
 [
   {
+    "name": "BafuAggregation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuHistoricalObservationsInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 25,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuAggregation",
+      "BafuParameter"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "aggregation",
+        "kind": "property",
+        "type": "BafuAggregation",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "from",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "readonly BafuParameter[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "stationNo",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "to",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuLiveObservation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 89,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuParameter",
+      "BafuUnit"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "parameter",
+        "kind": "property",
+        "type": "BafuParameter",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stale",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stationNo",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timestamp",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "BafuUnit | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "validationStatus",
+        "kind": "property",
+        "type": "\"unknown\" | \"final\" | \"provisional\" | \"validated\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "number | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "valueState",
+        "kind": "property",
+        "type": "\"invalid\" | \"measured\" | \"missing\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuLiveObservationsInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 35,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuObservation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 76,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuParameter",
+      "BafuUnit"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "parameter",
+        "kind": "property",
+        "type": "BafuParameter",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stationNo",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timestamp",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "BafuUnit | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "validationStatus",
+        "kind": "property",
+        "type": "\"unknown\" | \"final\" | \"provisional\" | \"validated\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "number | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "valueState",
+        "kind": "property",
+        "type": "\"invalid\" | \"measured\" | \"missing\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuObservationsResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 98,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuParameter",
+      "BafuSource"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "missingParameters",
+        "kind": "property",
+        "type": "readonly BafuParameter[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observations",
+        "kind": "property",
+        "type": "readonly TObservation[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "BafuSource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "api",
+        "kind": "property",
+        "type": "ExternalGraphQlApiDefinition",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "endpointId",
+        "kind": "property",
+        "type": "\"graphql\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "{ readonly variables: Readonly<Record<string, DataContractValue>>; }",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuSource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 44,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "author",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "licence",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"bafu\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuStation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "adminLevel",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "adminName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "catchmentName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "coverageFrom",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "coverageTo",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "elevation",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "localX",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "localY",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "riverName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "siteName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "stationNo",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuStationMetadataInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "stationNos",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuStationsResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 93,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuSource",
+      "BafuStation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "BafuSource",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stations",
+        "kind": "property",
+        "type": "readonly BafuStation[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuUnit",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafu.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafu.ts",
+      "line": 71,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "symbol",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "buildEndpointTestRequest",
     "title": null,
     "description": null,
@@ -32,6 +707,152 @@
           }
         ],
         "returnType": "Promise<EndpointTestResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuHistoricalObservationsRequest",
+    "title": null,
+    "description": "Creates a bounded historical time-series request for one station and aggregation.\n\nThe window is half-open (`from` inclusive, `to` exclusive) and limited so the response stays\nbelow the provider row cap. Split longer periods into consecutive windows.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/createBafuHistoricalObservationsRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/createBafuHistoricalObservationsRequest.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuHistoricalObservationsInput",
+      "BafuRequest"
+    ],
+    "signatures": [
+      {
+        "label": "(input: BafuHistoricalObservationsInput) => BafuRequest",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuHistoricalObservationsInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "BafuRequest",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuHydrologyApi",
+    "title": null,
+    "description": "Creates the public, read-only, credential-free BAFU hydrological observations data source.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/createBafuHydrologyApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/createBafuHydrologyApi.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalGraphQlApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalGraphQlApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuLiveObservationsRequest",
+    "title": null,
+    "description": "Creates a request for provisional live observations of one station within at most 12 hours.\n\nUnits are looked up in the 10-minute series from one day before the window, because that series\ntrails the live feed.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/createBafuLiveObservationsRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/createBafuLiveObservationsRequest.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuLiveObservationsInput",
+      "BafuRequest"
+    ],
+    "signatures": [
+      {
+        "label": "(input: BafuLiveObservationsInput) => BafuRequest",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuLiveObservationsInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "BafuRequest",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuStationMetadataRequest",
+    "title": null,
+    "description": "Creates a station-metadata request for all or selected stations.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/createBafuStationMetadataRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/createBafuStationMetadataRequest.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuRequest",
+      "BafuStationMetadataInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input?: BafuStationMetadataInput) => BafuRequest",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuStationMetadataInput",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "BafuRequest",
         "returnDescription": null
       }
     ],
@@ -5024,6 +5845,134 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "mapBafuHistoricalObservationsResult",
+    "title": null,
+    "description": "Maps a historical response, preserving units, timestamps and validation status.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuObservation",
+      "BafuObservationsResult"
+    ],
+    "signatures": [
+      {
+        "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined, options: MapBafuHistoricalOptions) => DataSourceDiagnosticResult<BafuObservationsResult<BafuObservation>>",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "MapBafuHistoricalOptions",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "response",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DataSourceDiagnosticResult<BafuObservationsResult<BafuObservation>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapBafuLiveObservationsResult",
+    "title": null,
+    "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/mapBafuLiveObservationsResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/mapBafuLiveObservationsResult.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuLiveObservation",
+      "BafuObservationsResult"
+    ],
+    "signatures": [
+      {
+        "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined, options: MapBafuLiveOptions) => DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "MapBafuLiveOptions",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "response",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapBafuStationMetadataResult",
+    "title": null,
+    "description": "Maps a station-metadata response into stations with stable numbers and source attribution.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/bafu/mapBafuStationMetadataResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/bafu/mapBafuStationMetadataResult.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuStationsResult"
+    ],
+    "signatures": [
+      {
+        "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => DataSourceDiagnosticResult<BafuStationsResult>",
+        "parameters": [
+          {
+            "name": "response",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DataSourceDiagnosticResult<BafuStationsResult>",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {
