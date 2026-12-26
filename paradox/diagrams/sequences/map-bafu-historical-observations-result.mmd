@@ -1,0 +1,19 @@
+sequenceDiagram
+  participant participant_createBafuDiagnostic as createBafuDiagnostic
+  participant participant_createBafuObservationsResult as createBafuObservationsResult
+  participant participant_isDataContractList as isDataContractList
+  participant participant_mapBafuHistoricalObservationsResult as mapBafuHistoricalObservationsResult
+  participant participant_readBafuTable as readBafuTable
+  participant participant_readPath as readPath
+  participant_mapBafuHistoricalObservationsResult->>participant_readBafuTable: readBafuTable()
+  participant_readBafuTable->>participant_readPath: readPath()
+  participant_readPath-->>participant_readBafuTable: return
+  participant_readBafuTable->>participant_isDataContractList: isDataContractList()
+  participant_isDataContractList-->>participant_readBafuTable: return
+  participant_readBafuTable->>participant_createBafuDiagnostic: createBafuDiagnostic()
+  participant_createBafuDiagnostic-->>participant_readBafuTable: return
+  participant_readBafuTable-->>participant_mapBafuHistoricalObservationsResult: return
+  participant_mapBafuHistoricalObservationsResult->>participant_createBafuObservationsResult: createBafuObservationsResult()
+  participant_createBafuObservationsResult->>participant_createBafuDiagnostic: createBafuDiagnostic()
+  participant_createBafuDiagnostic-->>participant_createBafuObservationsResult: return
+  participant_createBafuObservationsResult-->>participant_mapBafuHistoricalObservationsResult: return

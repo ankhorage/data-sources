@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_mapMeteoSwissParametersCsv as mapMeteoSwissParametersCsv
+  participant participant_parseMeteoSwissCsv as parseMeteoSwissCsv
+  participant_mapMeteoSwissParametersCsv->>participant_parseMeteoSwissCsv: parseMeteoSwissCsv()
+  participant_parseMeteoSwissCsv-->>participant_mapMeteoSwissParametersCsv: return

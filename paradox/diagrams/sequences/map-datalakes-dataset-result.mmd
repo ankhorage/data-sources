@@ -1,0 +1,23 @@
+sequenceDiagram
+  participant participant_deriveDatalakesFreshness as deriveDatalakesFreshness
+  participant participant_mapDatalakesDatasetResult as mapDatalakesDatasetResult
+  participant participant_toAccess as toAccess
+  participant participant_toAttribution as toAttribution
+  participant participant_toDataKind as toDataKind
+  participant participant_toDatalakesValue as toDatalakesValue
+  participant participant_toExtent as toExtent
+  participant participant_toNumber as toNumber
+  participant_mapDatalakesDatasetResult->>participant_toDataKind: toDataKind()
+  participant_toDataKind-->>participant_mapDatalakesDatasetResult: return
+  participant_mapDatalakesDatasetResult->>participant_toAttribution: toAttribution()
+  participant_toAttribution-->>participant_mapDatalakesDatasetResult: return
+  participant_mapDatalakesDatasetResult->>participant_deriveDatalakesFreshness: deriveDatalakesFreshness()
+  participant_deriveDatalakesFreshness-->>participant_mapDatalakesDatasetResult: return
+  participant_mapDatalakesDatasetResult->>participant_toAccess: toAccess()
+  participant_toAccess-->>participant_mapDatalakesDatasetResult: return
+  participant_mapDatalakesDatasetResult->>participant_toExtent: toExtent()
+  participant_toExtent->>participant_toNumber: toNumber()
+  participant_toNumber->>participant_toDatalakesValue: toDatalakesValue()
+  participant_toDatalakesValue-->>participant_toNumber: return
+  participant_toNumber-->>participant_toExtent: return
+  participant_toExtent-->>participant_mapDatalakesDatasetResult: return

@@ -1,0 +1,20 @@
+sequenceDiagram
+  participant participant_createBafuHydrologyApi as createBafuHydrologyApi
+  participant participant_createBafuStationMetadataRequest as createBafuStationMetadataRequest
+  participant participant_normalizeGraphQlApi as normalizeGraphQlApi
+  participant participant_normalizeGraphQlIntrospectionOperations as normalizeGraphQlIntrospectionOperations
+  participant participant_normalizeGraphQlIntrospectionSchemas as normalizeGraphQlIntrospectionSchemas
+  participant participant_normalizeRootOperations as normalizeRootOperations
+  participant participant_queryOperation as queryOperation
+  participant_createBafuStationMetadataRequest->>participant_createBafuHydrologyApi: createBafuHydrologyApi()
+  participant_createBafuHydrologyApi->>participant_normalizeGraphQlApi: normalizeGraphQlApi()
+  participant_normalizeGraphQlApi->>participant_normalizeGraphQlIntrospectionSchemas: normalizeGraphQlIntrospectionSchemas()
+  participant_normalizeGraphQlIntrospectionSchemas-->>participant_normalizeGraphQlApi: return
+  participant_normalizeGraphQlApi->>participant_normalizeGraphQlIntrospectionOperations: normalizeGraphQlIntrospectionOperations()
+  participant_normalizeGraphQlIntrospectionOperations->>participant_normalizeRootOperations: normalizeRootOperations()
+  participant_normalizeRootOperations-->>participant_normalizeGraphQlIntrospectionOperations: return
+  participant_normalizeGraphQlIntrospectionOperations-->>participant_normalizeGraphQlApi: return
+  participant_normalizeGraphQlApi-->>participant_createBafuHydrologyApi: return
+  participant_createBafuHydrologyApi->>participant_queryOperation: queryOperation()
+  participant_queryOperation-->>participant_createBafuHydrologyApi: return
+  participant_createBafuHydrologyApi-->>participant_createBafuStationMetadataRequest: return

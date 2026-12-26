@@ -1,5 +1,185 @@
 # Public API
 
+## BafuAggregation
+
+Kind: `unknown`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:7:1`
+
+## BafuHistoricalObservationsInput
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| aggregation | property | `BafuAggregation` | yes |  |
+| from | property | `string` | yes |  |
+| parameters | property | `readonly BafuParameter[] \| undefined` | no |  |
+| stationNo | property | `string` | yes |  |
+| to | property | `string` | yes |  |
+
+## BafuLiveObservation
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:89:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| parameter | property | `BafuParameter` | yes |  |
+| stale | property | `boolean` | yes |  |
+| stationNo | property | `string` | yes |  |
+| timestamp | property | `string` | yes |  |
+| unit | property | `BafuUnit \| undefined` | no |  |
+| validationStatus | property | `"unknown" \| "final" \| "provisional" \| "validated"` | yes |  |
+| value | property | `number \| null` | yes |  |
+| valueState | property | `"invalid" \| "measured" \| "missing"` | yes |  |
+
+## BafuLiveObservationsInput
+
+Kind: `unknown`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:35:1`
+
+## BafuObservation
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:76:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| parameter | property | `BafuParameter` | yes |  |
+| stationNo | property | `string` | yes |  |
+| timestamp | property | `string` | yes |  |
+| unit | property | `BafuUnit \| undefined` | no |  |
+| validationStatus | property | `"unknown" \| "final" \| "provisional" \| "validated"` | yes |  |
+| value | property | `number \| null` | yes |  |
+| valueState | property | `"invalid" \| "measured" \| "missing"` | yes |  |
+
+## BafuObservationsResult
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:98:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| missingParameters | property | `readonly BafuParameter[]` | yes |  |
+| observations | property | `readonly TObservation[]` | yes |  |
+| source | property | `BafuSource` | yes |  |
+
+## BafuParameter
+
+Kind: `unknown`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:4:1`
+
+## BafuRequest
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:37:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ExternalGraphQlApiDefinition` | yes |  |
+| endpointId | property | `"graphql"` | yes |  |
+| operationId | property | `string` | yes |  |
+| values | property | `{ readonly variables: Readonly<Record<string, DataContractValue>>; }` | yes |  |
+
+## BafuSource
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:44:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| author | property | `string` | yes |  |
+| licence | property | `string` | yes |  |
+| provider | property | `"bafu"` | yes |  |
+| title | property | `string` | yes |  |
+| url | property | `string` | yes |  |
+
+## BafuStation
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:52:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| adminLevel | property | `string \| undefined` | no |  |
+| adminName | property | `string \| undefined` | no |  |
+| catchmentName | property | `string \| undefined` | no |  |
+| coverageFrom | property | `string \| undefined` | no |  |
+| coverageTo | property | `string \| undefined` | no |  |
+| elevation | property | `number \| undefined` | no |  |
+| latitude | property | `number \| undefined` | no |  |
+| localX | property | `number \| undefined` | no |  |
+| localY | property | `number \| undefined` | no |  |
+| longitude | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| riverName | property | `string \| undefined` | no |  |
+| siteName | property | `string \| undefined` | no |  |
+| stationNo | property | `string` | yes |  |
+| status | property | `string \| undefined` | no |  |
+
+## BafuStationMetadataInput
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:20:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| stationNos | property | `readonly string[] \| undefined` | no |  |
+
+## BafuStationsResult
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:93:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| source | property | `BafuSource` | yes |  |
+| stations | property | `readonly BafuStation[]` | yes |  |
+
+## BafuUnit
+
+Kind: `type`
+Module: `src/types/bafu.ts`
+Source: `src/types/bafu.ts:71:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string \| undefined` | no |  |
+| symbol | property | `string` | yes |  |
+
 ## buildEndpointTestRequest
 
 Kind: `function`
@@ -11,6 +191,87 @@ Source: `src/test-runner/index.ts:65:1`
 - `(input: EndpointTestInput) => Promise<EndpointTestResult>`
   - input: `EndpointTestInput`
   - returns: `Promise<EndpointTestResult>`
+
+## createBafuHistoricalObservationsRequest
+
+Kind: `function`
+Module: `src/features/bafu/createBafuHistoricalObservationsRequest.ts`
+Source: `src/features/bafu/createBafuHistoricalObservationsRequest.ts:13:1`
+
+Creates a bounded historical time-series request for one station and aggregation.
+
+The window is half-open (`from` inclusive, `to` exclusive) and limited so the response stays
+below the provider row cap. Split longer periods into consecutive windows.
+
+### Signatures
+
+- `(input: BafuHistoricalObservationsInput) => BafuRequest`
+  - input: `BafuHistoricalObservationsInput`
+  - returns: `BafuRequest`
+
+## createBafuHydrologyApi
+
+Kind: `function`
+Module: `src/features/bafu/createBafuHydrologyApi.ts`
+Source: `src/features/bafu/createBafuHydrologyApi.ts:12:1`
+
+Creates the public, read-only, credential-free BAFU hydrological observations data source.
+
+### Signatures
+
+- `() => ExternalGraphQlApiDefinition`
+  - returns: `ExternalGraphQlApiDefinition`
+
+## createBafuLiveObservationsRequest
+
+Kind: `function`
+Module: `src/features/bafu/createBafuLiveObservationsRequest.ts`
+Source: `src/features/bafu/createBafuLiveObservationsRequest.ts:13:1`
+
+Creates a request for provisional live observations of one station within at most 12 hours.
+
+Units are looked up in the 10-minute series from one day before the window, because that series
+trails the live feed.
+
+### Signatures
+
+- `(input: BafuLiveObservationsInput) => BafuRequest`
+  - input: `BafuLiveObservationsInput`
+  - returns: `BafuRequest`
+
+## createBafuStationMetadataRequest
+
+Kind: `function`
+Module: `src/features/bafu/createBafuStationMetadataRequest.ts`
+Source: `src/features/bafu/createBafuStationMetadataRequest.ts:7:1`
+
+Creates a station-metadata request for all or selected stations.
+
+### Signatures
+
+- `(input?: BafuStationMetadataInput) => BafuRequest`
+  - input: `BafuStationMetadataInput` (optional)
+  - returns: `BafuRequest`
+
+## createDatalakesApi
+
+Kind: `function`
+Module: `src/features/datalakes/createDatalakesApi.ts`
+Source: `src/features/datalakes/createDatalakesApi.ts:17:1`
+
+Create the portable, read-only Eawag Datalakes descriptor for dataset discovery and downloads.
+
+Public datasets need no credential. Embargoed downloads require a provider password or API key
+and are deliberately not described here. Licenses and citations apply per dataset.
+
+The published documentation names the file-list filter `dataset_id`, but the service ignores it
+and returns every file; the descriptor uses the `datasets_id` filter that the service and the
+official Datalakes web application apply.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
 
 ## createFlowApiOperationOwner
 
@@ -30,6 +291,39 @@ Security tests: `index.test.ts#never persists or diagnoses unclassified source i
 - `(options: FlowApiOperationOwnerOptions) => FlowApiOperationOwner`
   - options: `FlowApiOperationOwnerOptions`
   - returns: `FlowApiOperationOwner`
+
+## createGeoAdminRestApi
+
+Kind: `function`
+Module: `src/features/geodata/createGeoAdminRestApi.ts`
+Source: `src/features/geodata/createGeoAdminRestApi.ts:11:1`
+
+Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.
+
+Feature operations default to GeoJSON in EPSG:4326. The provider limits these services to
+interactive use: one query at a time, never a sweep over bounding boxes to export a layer.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
+## createGeoAdminWmsApi
+
+Kind: `function`
+Module: `src/features/geodata/createGeoAdminWmsApi.ts`
+Source: `src/features/geodata/createGeoAdminWmsApi.ts:12:1`
+
+Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.
+
+WMS output is visual map context, never measurement data. Responses are XML or binary images, so
+a host loads a `map.get` image from the built request URL instead of reading it as a data payload.
+In WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
 
 ## createGraphQlApi
 
@@ -97,6 +391,44 @@ Source: `src/rest/index.ts:121:1`
   - definition: `ManualRestApiDefinition`
   - returns: `DataSourceDiagnosticResult<ExternalRestApiDefinition>`
 
+## createMeteoSwissSmnFileRequest
+
+Kind: `function`
+Module: `src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts`
+Source: `src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts:18:1`
+
+Create the request that retrieves one discovered SwissMetNet CSV asset through the existing
+endpoint executor. The response text is available as `response.bodyText`.
+
+MeteoSwiss encodes CSV files as Windows-1252, so the injected fetch must decode the body with
+that encoding to preserve units and station metadata.
+
+Only SwissMetNet CSV assets are accepted: the executor reads text and cannot retrieve binary
+radar HDF5 files without corrupting them.
+
+### Signatures
+
+- `(asset: MeteoSwissAsset) => { readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }`
+  - asset: `MeteoSwissAsset`
+  - returns: `{ readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }`
+
+## createMeteoSwissStacApi
+
+Kind: `function`
+Module: `src/features/meteoswiss/createMeteoSwissStacApi.ts`
+Source: `src/features/meteoswiss/createMeteoSwissStacApi.ts:18:1`
+
+Create the portable, credential-free MeteoSwiss STAC descriptor for SwissMetNet station and
+radar precipitation asset discovery.
+
+Every operation accepts an optional `if-none-match` value. The existing executor reports the
+resulting `304 Not Modified` as an `http-error` diagnostic with response status 304.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createOpenApiDiscoveryCandidates
 
 Kind: `function`
@@ -111,6 +443,22 @@ Creates the ordered, deduplicated URLs probed during OpenAPI discovery.
   - conventionalPaths: `readonly string[]` (optional)
   - rawUrl: `string`
   - returns: `readonly string[]`
+
+## createOpenDataSwissCkanApi
+
+Kind: `function`
+Module: `src/features/openDataSwiss/createOpenDataSwissCkanApi.ts`
+Source: `src/features/openDataSwiss/createOpenDataSwissCkanApi.ts:11:1`
+
+Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.
+
+The descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are
+anonymous reads, so no credential reference is attached and no metadata write action exists.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
 
 ## createZefixPublicRestApi
 
@@ -129,11 +477,404 @@ this API definition or in a client bundle.
 - `() => ExternalRestApiDefinition`
   - returns: `ExternalRestApiDefinition`
 
+## createZurichHydrometricStationsApi
+
+Kind: `function`
+Module: `src/features/geodata/createZurichHydrometricStationsApi.ts`
+Source: `src/features/geodata/createZurichHydrometricStationsApi.ts:12:1`
+
+Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.
+
+The WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to
+EPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95
+geometry.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## DATA_SOURCES_PACKAGE_NAME
 
 Kind: `value`
 Module: `src/packageInfo.ts`
 Source: `src/packageInfo.ts:8:14`
+
+## DatalakesAttribution
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:150:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| citation | property | `string \| undefined` | no |  |
+| datasetUrl | property | `string` | yes |  |
+| datasource | property | `string \| undefined` | no |  |
+| organisation | property | `DatalakesOrganisation \| undefined` | no |  |
+| sourceUrl | property | `string \| undefined` | no |  |
+
+## DatalakesDataKind
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:143:1`
+
+## DatalakesDataset
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:11:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| citation | property | `string \| null \| undefined` | no |  |
+| datasource | property | `string \| undefined` | no |  |
+| datasourcelink | property | `string \| null \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| embargo | property | `number \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| lakes_id | property | `number \| null \| undefined` | no |  |
+| latitude | property | `string \| null \| undefined` | no |  |
+| licenses_id | property | `number \| null \| undefined` | no |  |
+| liveconnect | property | `string \| null \| undefined` | no |  |
+| longitude | property | `string \| null \| undefined` | no |  |
+| maxdatetime | property | `string \| null \| undefined` | no |  |
+| maxdepth | property | `string \| null \| undefined` | no |  |
+| mindatetime | property | `string \| null \| undefined` | no |  |
+| mindepth | property | `string \| null \| undefined` | no |  |
+| monitor | property | `number \| null \| undefined` | no |  |
+| organisations_id | property | `number \| null \| undefined` | no |  |
+| origin | property | `string \| undefined` | no |  |
+| title | property | `string \| undefined` | no |  |
+
+## DatalakesDatasetParameter
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string \| undefined` | no |  |
+| datasets_id | property | `number \| undefined` | no |  |
+| detail | property | `string \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| link | property | `number \| null \| undefined` | no |  |
+| parameters_id | property | `number \| undefined` | no |  |
+| parseparameter | property | `string \| undefined` | no |  |
+| sensors_id | property | `number \| null \| undefined` | no |  |
+| unit | property | `string \| null \| undefined` | no |  |
+
+## DatalakesDatasetResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:176:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| provider | property | `"datalakes"` | yes |  |
+| wire | property | `DatalakesDataset` | yes |  |
+
+## DatalakesDatasetSummary
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:158:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| access | property | `"unknown" \| "open" \| "restricted"` | yes |  |
+| attribution | property | `DatalakesAttribution` | yes |  |
+| dataKind | property | `DatalakesDataKind` | yes |  |
+| depthRangeMeters | property | `{ readonly max: number; readonly min: number; } \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| freshness | property | `DatalakesFreshness` | yes |  |
+| id | property | `number` | yes |  |
+| lake | property | `DatalakesLake \| undefined` | no |  |
+| license | property | `DatalakesLicense \| undefined` | no |  |
+| live | property | `boolean` | yes |  |
+| maxAgeSeconds | property | `number \| undefined` | no |  |
+| position | property | `{ readonly latitude: number; readonly longitude: number; } \| undefined` | no |  |
+| timeSpan | property | `DatalakesTimeSpan` | yes |  |
+| title | property | `string` | yes |  |
+
+## DatalakesDownload
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:112:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `Readonly<Record<string, DatalakesWireValue>>` | yes |  |
+| dataset | property | `{ readonly file_id: number; readonly id: number; readonly end?: null \| string; readonly start?: null \| string; readonly title?: string; }` | yes |  |
+| format_version | property | `number \| undefined` | no |  |
+| parameters | property | `Readonly<Record<string, DatalakesDownloadParameter>>` | yes |  |
+| time_encoding | property | `string \| undefined` | no |  |
+
+## DatalakesDownloadParameter
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:103:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| description | property | `string \| null \| undefined` | no |  |
+| is_time | property | `boolean \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| netcdf_name | property | `string \| undefined` | no |  |
+| unit | property | `string \| null \| undefined` | no |  |
+
+## DatalakesFile
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:55:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| datasets_id | property | `number \| undefined` | no |  |
+| filelineage | property | `number \| null \| undefined` | no |  |
+| filelink | property | `string \| undefined` | no |  |
+| filetype | property | `string \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| latitude | property | `string \| null \| undefined` | no |  |
+| longitude | property | `string \| null \| undefined` | no |  |
+| maxdatetime | property | `string \| null \| undefined` | no |  |
+| maxdepth | property | `string \| null \| undefined` | no |  |
+| mindatetime | property | `string \| null \| undefined` | no |  |
+| mindepth | property | `string \| null \| undefined` | no |  |
+
+## DatalakesFreshness
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:141:1`
+
+## DatalakesLake
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:76:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesLatestValue
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:127:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| time | property | `string \| null \| undefined` | no |  |
+| value | property | `string \| number \| null \| undefined` | no |  |
+
+## DatalakesLatestValueResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:225:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| freshness | property | `DatalakesFreshness` | yes |  |
+| observedAt | property | `string \| undefined` | no |  |
+| provider | property | `"datalakes"` | yes |  |
+| value | property | `DatalakesValue` | yes |  |
+| variable | property | `DatalakesVariable` | yes |  |
+| wire | property | `DatalakesLatestValue` | yes |  |
+
+## DatalakesLicense
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:70:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| link | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesObservationResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:214:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| fileId | property | `number` | yes |  |
+| freshness | property | `DatalakesFreshness` | yes |  |
+| provider | property | `"datalakes"` | yes |  |
+| series | property | `readonly DatalakesObservationSeries[]` | yes |  |
+| timeEncoding | property | `string \| undefined` | no |  |
+| timeSpan | property | `DatalakesTimeSpan` | yes |  |
+| wire | property | `DatalakesDownload` | yes |  |
+
+## DatalakesObservationSeries
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:204:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string` | yes |  |
+| isTime | property | `boolean` | yes |  |
+| name | property | `string \| undefined` | no |  |
+| sourceName | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+| values | property | `DatalakesValueSeries` | yes |  |
+| variable | property | `DatalakesVariable \| undefined` | no |  |
+
+## DatalakesOrganisation
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:81:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| link | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesParameter
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:87:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cfname | property | `string \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesSensor
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:93:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accuracy | property | `string \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| manufacturer | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesTimeSpan
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:145:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end | property | `string \| undefined` | no |  |
+| start | property | `string \| undefined` | no |  |
+
+## DatalakesValue
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:133:1`
+
+## DatalakesValueSeries
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:138:1`
+
+## DatalakesVariable
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:182:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string` | yes |  |
+| datasetId | property | `number` | yes |  |
+| detail | property | `string \| undefined` | no |  |
+| id | property | `number` | yes |  |
+| name | property | `string \| undefined` | no |  |
+| parameterId | property | `number \| undefined` | no |  |
+| qualifiesVariableId | property | `number \| undefined` | no |  |
+| role | property | `"quality-flag" \| "time" \| "value"` | yes |  |
+| sensor | property | `DatalakesSensor \| undefined` | no |  |
+| sourceName | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+
+## DatalakesVariableResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:198:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| provider | property | `"datalakes"` | yes |  |
+| variable | property | `DatalakesVariable` | yes |  |
+| wire | property | `DatalakesDatasetParameter` | yes |  |
+
+## DatalakesWireValue
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:101:1`
 
 ## DataSourcesPackageInfo
 
@@ -542,6 +1283,61 @@ Source: `src/flow/types.ts:29:1`
 | --- | --- | --- | --- | --- |
 | handle | property | `string` | yes |  |
 
+## GeoAdminFeature
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:7:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| featureId | property | `string \| number \| undefined` | no |  |
+| geometry | property | `import("@ankhorage/contracts/dist/serializable").SerializableValue \| undefined` | no |  |
+| layerBodId | property | `string \| undefined` | no |  |
+| layerName | property | `string \| undefined` | no |  |
+| properties | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>> \| undefined` | no |  |
+
+## GeoAdminFeatureResult
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `string \| undefined` | no |  |
+| crs | property | `"EPSG:2056" \| "EPSG:3857" \| "EPSG:4326" \| "EPSG:21781"` | yes |  |
+| dataStatus | property | `string \| undefined` | no |  |
+| featureId | property | `string \| number` | yes |  |
+| geometry | property | `import("@ankhorage/contracts/dist/serializable").SerializableValue \| undefined` | no |  |
+| layerId | property | `string` | yes |  |
+| provider | property | `"geo.admin.ch"` | yes |  |
+| termsUrl | property | `string` | yes |  |
+| wire | property | `GeoAdminFeature` | yes |  |
+
+## GeoAdminLayerMetadata
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attributes | property | `{ readonly dataOwner?: string; readonly dataStatus?: string; } \| undefined` | no |  |
+| layerBodId | property | `string` | yes |  |
+
+## GeoAdminSpatialReference
+
+Kind: `unknown`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:4:1`
+
 ## getDataSourceKind
 
 Kind: `function`
@@ -929,6 +1725,235 @@ Source: `src/rest/index.ts:24:1`
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
 
+## mapBafuHistoricalObservationsResult
+
+Kind: `function`
+Module: `src/features/bafu/mapBafuHistoricalObservationsResult.ts`
+Source: `src/features/bafu/mapBafuHistoricalObservationsResult.ts:17:1`
+
+Maps a historical response, preserving units, timestamps and validation status.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined, options: MapBafuHistoricalOptions) => DataSourceDiagnosticResult<BafuObservationsResult<BafuObservation>>`
+  - options: `MapBafuHistoricalOptions`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `DataSourceDiagnosticResult<BafuObservationsResult<BafuObservation>>`
+
+## mapBafuLiveObservationsResult
+
+Kind: `function`
+Module: `src/features/bafu/mapBafuLiveObservationsResult.ts`
+Source: `src/features/bafu/mapBafuLiveObservationsResult.ts:21:1`
+
+Maps a live response. Values are uncorrected and therefore provisional.
+
+A value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined, options: MapBafuLiveOptions) => DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>`
+  - options: `MapBafuLiveOptions`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>`
+
+## mapBafuStationMetadataResult
+
+Kind: `function`
+Module: `src/features/bafu/mapBafuStationMetadataResult.ts`
+Source: `src/features/bafu/mapBafuStationMetadataResult.ts:11:1`
+
+Maps a station-metadata response into stations with stable numbers and source attribution.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => DataSourceDiagnosticResult<BafuStationsResult>`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `DataSourceDiagnosticResult<BafuStationsResult>`
+
+## mapDatalakesDatasetResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesDatasetResult.ts`
+Source: `src/features/datalakes/mapDatalakesDatasetResult.ts:22:1`
+
+Map one Datalakes dataset into a portable result with source, license and time provenance.
+
+`asOf` is the caller's ISO 8601 evaluation time for freshness. Selection-table records are
+optional; an unresolved reference is omitted instead of being guessed.
+
+### Signatures
+
+- `(wire: DatalakesDataset, context: DatalakesDatasetContext) => DatalakesDatasetResult | undefined`
+  - context: `DatalakesDatasetContext`
+  - wire: `DatalakesDataset`
+  - returns: `DatalakesDatasetResult | undefined`
+
+## mapDatalakesLatestValueResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesLatestValueResult.ts`
+Source: `src/features/datalakes/mapDatalakesLatestValueResult.ts:16:1`
+
+Map a Datalakes latest-value response, adding the unit and attribution it does not carry itself.
+
+Returns `undefined` when the variable belongs to a different dataset than the supplied metadata.
+
+### Signatures
+
+- `(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }) => DatalakesLatestValueResult | undefined`
+  - input: `{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }`
+  - returns: `DatalakesLatestValueResult | undefined`
+
+## mapDatalakesObservationResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesObservationResult.ts`
+Source: `src/features/datalakes/mapDatalakesObservationResult.ts:19:1`
+
+Map one Datalakes JSON file download into series that keep the dataset's attribution.
+
+Source timestamps and units are unchanged. Returns `undefined` when the download belongs to a
+different dataset than the supplied metadata.
+
+### Signatures
+
+- `(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }) => DatalakesObservationResult | undefined`
+  - input: `{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }`
+  - returns: `DatalakesObservationResult | undefined`
+
+## mapDatalakesVariableResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesVariableResult.ts`
+Source: `src/features/datalakes/mapDatalakesVariableResult.ts:18:1`
+
+Map one Datalakes dataset parameter into a variable with its unit, sensor and quality relation.
+
+### Signatures
+
+- `(wire: DatalakesDatasetParameter, context?: DatalakesVariableContext) => DatalakesVariableResult | undefined`
+  - context: `DatalakesVariableContext` (optional)
+  - wire: `DatalakesDatasetParameter`
+  - returns: `DatalakesVariableResult | undefined`
+
+## mapGeoAdminFeature
+
+Kind: `function`
+Module: `src/features/geodata/mapGeoAdminFeature.ts`
+Source: `src/features/geodata/mapGeoAdminFeature.ts:14:1`
+
+Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.
+
+`spatialReference` must be the `sr` value of the request, because the feature does not state it.
+Returns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.
+
+### Signatures
+
+- `(input: MapGeoAdminFeatureInput) => GeoAdminFeatureResult | undefined`
+  - input: `MapGeoAdminFeatureInput`
+  - returns: `GeoAdminFeatureResult | undefined`
+
+## mapMeteoSwissParametersCsv
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissParametersCsv.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissParametersCsv.ts:11:1`
+
+Map the published parameter dictionary, using its English descriptions and source units.
+
+Returns `undefined` for a file that is not the dictionary. Throws when the file was not decoded
+as Windows-1252, because that would silently corrupt units.
+
+### Signatures
+
+- `(csv: string) => readonly MeteoSwissParameter[] | undefined`
+  - csv: `string`
+  - returns: `readonly MeteoSwissParameter[] | undefined`
+
+## mapMeteoSwissRadarResult
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissRadarResult.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissRadarResult.ts:20:1`
+
+Map one radar precipitation day, or a page of days, into its published HDF5 files.
+
+Product, UTC product time, accumulation, and CombiPrecip quality come from the documented file
+names. Raster values and the metadata inside each HDF5 file are not read.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => MeteoSwissRadarResult | undefined`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `MeteoSwissRadarResult | undefined`
+
+## mapMeteoSwissSmnMetadataResult
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts:12:1`
+
+Map the SwissMetNet STAC collection into its station, parameter, and data-inventory files.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => { readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `{ readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined`
+
+## mapMeteoSwissSmnReadingsCsv
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts:21:1`
+
+Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.
+
+Empty fields are `missing`, which MeteoSwiss also uses for parameters a station does not
+measure. The files publish no per-value quality flag, so none is derived. Returns `undefined`
+when the file or its asset is not a SwissMetNet station data file.
+
+Staleness is evaluated only with `freshness`, against the published reference time.
+
+### Signatures
+
+- `(input: { readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }) => MeteoSwissSmnReadingsResult | undefined`
+  - input: `{ readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }`
+  - returns: `MeteoSwissSmnReadingsResult | undefined`
+
+## mapMeteoSwissSmnStationsResult
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts:13:1`
+
+Map one SwissMetNet station item, or a page of items, into stations and their discovered files.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => MeteoSwissSmnStationsResult | undefined`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `MeteoSwissSmnStationsResult | undefined`
+
+## mapOpenDataSwissDatasetResult
+
+Kind: `function`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:18:1`
+
+Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.
+
+Returns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so
+an unknown byte size never reads as zero. Timestamps stay as published, without conversion or a
+freshness judgement. The result describes a dataset; it contains no measurements.
+
+### Signatures
+
+- `(wire: OpenDataSwissDataset) => OpenDataSwissDatasetResult | undefined`
+  - wire: `OpenDataSwissDataset`
+  - returns: `OpenDataSwissDatasetResult | undefined`
+
 ## mapZefixCompanyResult
 
 Kind: `function`
@@ -963,6 +1988,215 @@ public legal-form UID and retains only labels that the provider supplied.
 - `(wire: ZefixLegalForm) => ZefixLegalFormResult | undefined`
   - wire: `ZefixLegalForm`
   - returns: `ZefixLegalFormResult | undefined`
+
+## mapZurichHydrometricStation
+
+Kind: `function`
+Module: `src/features/geodata/mapZurichHydrometricStation.ts`
+Source: `src/features/geodata/mapZurichHydrometricStation.ts:16:1`
+
+Map one Canton of Zurich GeoJSON station record into portable station metadata.
+
+`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values
+stay absent and are never turned into zero. Returns `undefined` without a source station code.
+
+### Signatures
+
+- `(wire: ZurichHydrometricStationFeature, crs: string) => ZurichHydrometricStation | undefined`
+  - crs: `string`
+  - wire: `ZurichHydrometricStationFeature`
+  - returns: `ZurichHydrometricStation | undefined`
+
+## MeteoSwissAsset
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| checksum | property | `string \| undefined` | no |  |
+| created | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| mediaType | property | `string \| undefined` | no |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissFile
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:22:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| checksum | property | `string \| undefined` | no |  |
+| created | property | `string \| undefined` | no |  |
+| etag | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| lastModified | property | `string \| undefined` | no |  |
+| mediaType | property | `string \| undefined` | no |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissParameter
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:48:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataType | property | `string \| undefined` | no |  |
+| decimals | property | `number \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| granularity | property | `string \| undefined` | no |  |
+| group | property | `string \| undefined` | no |  |
+| parameterId | property | `string` | yes |  |
+| unit | property | `string \| undefined` | no |  |
+
+## MeteoSwissRadarAsset
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:90:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accumulationMinutes | property | `number \| undefined` | no |  |
+| checksum | property | `string \| undefined` | no |  |
+| created | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| mediaType | property | `string \| undefined` | no |  |
+| product | property | `"unknown" \| "combiprecip" \| "precip" \| "precip-side-view"` | yes |  |
+| productTime | property | `string \| undefined` | no |  |
+| qualityCode | property | `number \| undefined` | no |  |
+| unit | property | `"mm" \| "mm/h" \| undefined` | no |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissRadarDay
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:100:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assets | property | `readonly MeteoSwissRadarAsset[]` | yes |  |
+| expires | property | `string \| undefined` | no |  |
+| itemId | property | `string` | yes |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissRadarResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:109:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| days | property | `readonly MeteoSwissRadarDay[]` | yes |  |
+| nextCursor | property | `string \| undefined` | no |  |
+| rejectedItemCount | property | `number` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+
+## MeteoSwissSmnReading
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:69:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| freshness | property | `"unknown" \| "current" \| "stale"` | yes |  |
+| referenceTime | property | `string` | yes |  |
+| stationAbbreviation | property | `string` | yes |  |
+| values | property | `readonly MeteoSwissValue[]` | yes |  |
+
+## MeteoSwissSmnReadingsResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:78:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| file | property | `MeteoSwissFile` | yes |  |
+| granularity | property | `"t" \| "d" \| "h" \| "m" \| "y"` | yes |  |
+| readings | property | `readonly MeteoSwissSmnReading[]` | yes |  |
+| referenceTimeMarks | property | `"interval-end" \| "interval-start"` | yes |  |
+| rejectedLines | property | `readonly number[]` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+
+## MeteoSwissSmnStation
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:27:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assets | property | `readonly MeteoSwissAsset[]` | yes |  |
+| latitude | property | `number` | yes |  |
+| longitude | property | `number` | yes |  |
+| name | property | `string \| undefined` | no |  |
+| stationId | property | `string` | yes |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissSmnStationsResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:38:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| nextCursor | property | `string \| undefined` | no |  |
+| rejectedItemCount | property | `number` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+| stations | property | `readonly MeteoSwissSmnStation[]` | yes |  |
+
+## MeteoSwissSource
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `"Source: MeteoSwiss"` | yes |  |
+| license | property | `"CC-BY-4.0"` | yes |  |
+| provider | property | `"meteoswiss"` | yes |  |
+| termsUrl | property | `string` | yes |  |
+
+## MeteoSwissValue
+
+Kind: `unknown`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:59:1`
 
 ## normalizeGraphQlApi
 
@@ -1274,6 +2508,217 @@ Source: `src/openapi/types.ts:5:1`
 | --- | --- | --- | --- | --- |
 | description | property | `string \| undefined` | no |  |
 | url | property | `string` | yes |  |
+
+## OpenDataSwissActionResponse
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:81:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| error | property | `{ readonly __type?: string; readonly message?: string; } \| undefined` | no |  |
+| result | property | `Result \| undefined` | no |  |
+| success | property | `boolean` | yes |  |
+
+## OpenDataSwissDataset
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:61:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accrual_periodicity | property | `string \| null \| undefined` | no |  |
+| description | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| identifier | property | `string \| null \| undefined` | no |  |
+| issued | property | `string \| null \| undefined` | no |  |
+| metadata_modified | property | `string \| null \| undefined` | no |  |
+| modified | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| organization | property | `OpenDataSwissOrganization \| null \| undefined` | no |  |
+| publisher | property | `OpenDataSwissPublisher \| null \| undefined` | no |  |
+| resources | property | `readonly OpenDataSwissResource[] \| undefined` | no |  |
+| temporals | property | `readonly OpenDataSwissTemporal[] \| null \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissDatasetResult
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:141:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `OpenDataSwissDatasetResultDataset` | yes |  |
+| provider | property | `"opendata-swiss"` | yes |  |
+| wire | property | `OpenDataSwissDataset` | yes |  |
+
+## OpenDataSwissDatasetResultDataset
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:149:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accrualPeriodicity | property | `string \| undefined` | no |  |
+| catalogModified | property | `string \| undefined` | no |  |
+| catalogUrl | property | `string \| undefined` | no |  |
+| description | property | `OpenDataSwissText \| undefined` | no |  |
+| distributions | property | `readonly OpenDataSwissDatasetResultDistribution[]` | yes |  |
+| id | property | `string` | yes |  |
+| identifier | property | `string \| undefined` | no |  |
+| issued | property | `string \| undefined` | no |  |
+| landingPage | property | `string \| undefined` | no |  |
+| modified | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| organization | property | `OpenDataSwissOrganization \| undefined` | no |  |
+| publisher | property | `OpenDataSwissPublisher \| undefined` | no |  |
+| temporalCoverage | property | `readonly OpenDataSwissDatasetResultTemporal[] \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| undefined` | no |  |
+
+## OpenDataSwissDatasetResultDistribution
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:169:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessUrl | property | `string \| undefined` | no |  |
+| byteSize | property | `number \| undefined` | no |  |
+| downloadUrl | property | `string \| undefined` | no |  |
+| format | property | `string \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| identifier | property | `string \| undefined` | no |  |
+| issued | property | `string \| undefined` | no |  |
+| license | property | `string \| undefined` | no |  |
+| mediaType | property | `string \| undefined` | no |  |
+| modified | property | `string \| undefined` | no |  |
+| rights | property | `string \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| undefined` | no |  |
+
+## OpenDataSwissDatasetResultTemporal
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:184:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end | property | `string \| undefined` | no |  |
+| start | property | `string \| undefined` | no |  |
+
+## OpenDataSwissLocalizedText
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:12:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| de | property | `string \| undefined` | no |  |
+| en | property | `string \| undefined` | no |  |
+| fr | property | `string \| undefined` | no |  |
+| it | property | `string \| undefined` | no |  |
+
+## OpenDataSwissOrganization
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| null \| undefined` | no |  |
+
+## OpenDataSwissPackageSearchResponse
+
+Kind: `unknown`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:88:1`
+
+## OpenDataSwissPackageShowResponse
+
+Kind: `unknown`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:94:1`
+
+## OpenDataSwissPublisher
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissResource
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:42:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| byte_size | property | `string \| number \| null \| undefined` | no |  |
+| download_url | property | `string \| null \| undefined` | no |  |
+| format | property | `string \| null \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| identifier | property | `string \| null \| undefined` | no |  |
+| issued | property | `string \| null \| undefined` | no |  |
+| license | property | `string \| null \| undefined` | no |  |
+| media_type | property | `string \| null \| undefined` | no |  |
+| modified | property | `string \| null \| undefined` | no |  |
+| rights | property | `string \| null \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissTemporal
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:36:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end_date | property | `string \| null \| undefined` | no |  |
+| start_date | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissText
+
+Kind: `unknown`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:20:1`
 
 ## ResolvedFlowApiOperation
 
@@ -1756,3 +3201,72 @@ Source: `src/types/zefix.ts:106:1`
 | --- | --- | --- | --- | --- |
 | companyShort | property | `ZefixCompanyShort \| undefined` | no |  |
 | sogcPublication | property | `ZefixSogcPublication \| undefined` | no |  |
+
+## ZurichHydrometricParameter
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:50:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `"n" \| "t" \| "w"` | yes |  |
+| name | property | `string` | yes |  |
+| periodicity | property | `number \| undefined` | no |  |
+| publicationUrl | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+| validFrom | property | `string \| undefined` | no |  |
+| validTo | property | `string \| undefined` | no |  |
+
+## ZurichHydrometricPosition
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:63:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| crs | property | `string` | yes |  |
+| x | property | `number` | yes |  |
+| y | property | `number` | yes |  |
+
+## ZurichHydrometricStation
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:70:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `string` | yes |  |
+| lv95 | property | `ZurichHydrometricPosition \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| operator | property | `string \| undefined` | no |  |
+| parameters | property | `readonly ZurichHydrometricParameter[]` | yes |  |
+| position | property | `ZurichHydrometricPosition \| undefined` | no |  |
+| provider | property | `"canton-zurich"` | yes |  |
+| recordType | property | `"station-metadata"` | yes |  |
+| stationId | property | `string` | yes |  |
+| status | property | `string \| undefined` | no |  |
+| termsUrl | property | `string` | yes |  |
+| waterBody | property | `string \| undefined` | no |  |
+| wire | property | `ZurichHydrometricStationFeature` | yes |  |
+
+## ZurichHydrometricStationFeature
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| geometry | property | `{ readonly coordinates: readonly number[]; readonly type: string; } \| null \| undefined` | no |  |
+| properties | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>>` | yes |  |

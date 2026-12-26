@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant participant_isDataContractRecord as isDataContractRecord
+  participant participant_mapMeteoSwissSmnMetadataResult as mapMeteoSwissSmnMetadataResult
+  participant participant_readStacAssets as readStacAssets
+  participant_mapMeteoSwissSmnMetadataResult->>participant_isDataContractRecord: isDataContractRecord()
+  participant_isDataContractRecord-->>participant_mapMeteoSwissSmnMetadataResult: return
+  participant_mapMeteoSwissSmnMetadataResult->>participant_readStacAssets: readStacAssets()
+  participant_readStacAssets->>participant_isDataContractRecord: isDataContractRecord()
+  participant_isDataContractRecord-->>participant_readStacAssets: return
+  participant_readStacAssets-->>participant_mapMeteoSwissSmnMetadataResult: return
