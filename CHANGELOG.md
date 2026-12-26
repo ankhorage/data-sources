@@ -1,5 +1,25 @@
 # @ankhorage/data-sources
 
+## 2.9.0
+
+### Minor Changes
+
+- 7ec38fd: Add read-only opendata.swiss dataset discovery: a credential-free CKAN `package_search`/`package_show` descriptor and a provenance-preserving dataset mapper with publisher, per-distribution terms of use, formats, and links.
+
+## 2.8.0
+
+### Minor Changes
+
+- 30ffc52: Add credential-free MeteoSwiss data sources: SwissMetNet station discovery, station CSV retrieval
+  and mapping with observed times, source units and distinct missing, invalid and stale states, and
+  radar precipitation HDF5 asset discovery. Radar raster retrieval and decoding are not included.
+
+## 2.7.0
+
+### Minor Changes
+
+- 16c8bf7: Add read-only descriptors for geo.admin.ch REST feature discovery and WMS layers and for Canton of Zurich hydrometric station metadata, with mappers that keep source identifiers, CRS, units, and attribution.
+
 ## 2.6.22
 
 ### Patch Changes

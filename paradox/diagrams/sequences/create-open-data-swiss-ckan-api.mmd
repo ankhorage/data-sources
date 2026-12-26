@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createOpenDataSwissCkanApi as createOpenDataSwissCkanApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createOpenDataSwissCkanApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createOpenDataSwissCkanApi: return
