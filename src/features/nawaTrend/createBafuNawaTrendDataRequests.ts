@@ -3,9 +3,6 @@ import type { BafuNawaTrendDataInput, BafuNawaTrendRequest } from '../../types/b
 import { createBafuNawaTrendApi } from './createBafuNawaTrendApi.js';
 import { createNawaTrendListFilter } from './utils/createNawaTrendListFilter.js';
 
-const DAY_MILLISECONDS = 86_400_000;
-const UTC_TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
-
 /***
  * Creates consecutive, bounded measurement requests covering sampling end timestamps in
  * `[from, to)`. Run them sequentially with the generic endpoint executor and concatenate the rows.
@@ -67,3 +64,6 @@ function utcMilliseconds(value: string, name: string): number {
 function utcTimestamp(milliseconds: number): string {
   return new Date(milliseconds).toISOString().replace('.000Z', 'Z');
 }
+
+const DAY_MILLISECONDS = 86_400_000;
+const UTC_TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;

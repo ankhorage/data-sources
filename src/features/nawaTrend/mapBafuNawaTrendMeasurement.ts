@@ -6,8 +6,6 @@ import type {
 
 import { NAWA_TREND_ATTRIBUTION } from './constants/nawaTrend.js';
 
-const NUMBER_PATTERN = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
-
 /***
  * Maps one measurement row into a result that keeps the raw row and its attribution.
  *
@@ -37,3 +35,5 @@ function readValue(raw: null | string): BafuNawaTrendValue {
   if (qualifier === '>') return { status: 'above-limit', limit: value };
   return value === 0 ? { status: 'reported-zero' } : { status: 'numeric', value };
 }
+
+const NUMBER_PATTERN = /^-?\d+(\.\d+)?([eE][+-]?\d+)?$/;
