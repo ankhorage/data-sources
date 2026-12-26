@@ -31,6 +31,39 @@ Security tests: `index.test.ts#never persists or diagnoses unclassified source i
   - options: `FlowApiOperationOwnerOptions`
   - returns: `FlowApiOperationOwner`
 
+## createGeoAdminRestApi
+
+Kind: `function`
+Module: `src/features/geodata/createGeoAdminRestApi.ts`
+Source: `src/features/geodata/createGeoAdminRestApi.ts:11:1`
+
+Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.
+
+Feature operations default to GeoJSON in EPSG:4326. The provider limits these services to
+interactive use: one query at a time, never a sweep over bounding boxes to export a layer.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
+## createGeoAdminWmsApi
+
+Kind: `function`
+Module: `src/features/geodata/createGeoAdminWmsApi.ts`
+Source: `src/features/geodata/createGeoAdminWmsApi.ts:12:1`
+
+Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.
+
+WMS output is visual map context, never measurement data. Responses are XML or binary images, so
+a host loads a `map.get` image from the built request URL instead of reading it as a data payload.
+In WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createGraphQlApi
 
 Kind: `function`
@@ -123,6 +156,23 @@ Create the portable Zefix PublicREST descriptor for company search, UID lookup, 
 The descriptor holds only the Basic credential reference. A trusted host must resolve that
 reference before the existing endpoint executor sends a request; credentials never belong in
 this API definition or in a client bundle.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
+## createZurichHydrometricStationsApi
+
+Kind: `function`
+Module: `src/features/geodata/createZurichHydrometricStationsApi.ts`
+Source: `src/features/geodata/createZurichHydrometricStationsApi.ts:12:1`
+
+Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.
+
+The WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to
+EPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95
+geometry.
 
 ### Signatures
 
@@ -542,6 +592,61 @@ Source: `src/flow/types.ts:29:1`
 | --- | --- | --- | --- | --- |
 | handle | property | `string` | yes |  |
 
+## GeoAdminFeature
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:7:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| featureId | property | `string \| number \| undefined` | no |  |
+| geometry | property | `import("@ankhorage/contracts/dist/serializable").SerializableValue \| undefined` | no |  |
+| layerBodId | property | `string \| undefined` | no |  |
+| layerName | property | `string \| undefined` | no |  |
+| properties | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>> \| undefined` | no |  |
+
+## GeoAdminFeatureResult
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `string \| undefined` | no |  |
+| crs | property | `"EPSG:2056" \| "EPSG:3857" \| "EPSG:4326" \| "EPSG:21781"` | yes |  |
+| dataStatus | property | `string \| undefined` | no |  |
+| featureId | property | `string \| number` | yes |  |
+| geometry | property | `import("@ankhorage/contracts/dist/serializable").SerializableValue \| undefined` | no |  |
+| layerId | property | `string` | yes |  |
+| provider | property | `"geo.admin.ch"` | yes |  |
+| termsUrl | property | `string` | yes |  |
+| wire | property | `GeoAdminFeature` | yes |  |
+
+## GeoAdminLayerMetadata
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attributes | property | `{ readonly dataOwner?: string; readonly dataStatus?: string; } \| undefined` | no |  |
+| layerBodId | property | `string` | yes |  |
+
+## GeoAdminSpatialReference
+
+Kind: `unknown`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:4:1`
+
 ## getDataSourceKind
 
 Kind: `function`
@@ -929,6 +1034,23 @@ Source: `src/rest/index.ts:24:1`
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
 
+## mapGeoAdminFeature
+
+Kind: `function`
+Module: `src/features/geodata/mapGeoAdminFeature.ts`
+Source: `src/features/geodata/mapGeoAdminFeature.ts:14:1`
+
+Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.
+
+`spatialReference` must be the `sr` value of the request, because the feature does not state it.
+Returns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.
+
+### Signatures
+
+- `(input: MapGeoAdminFeatureInput) => GeoAdminFeatureResult | undefined`
+  - input: `MapGeoAdminFeatureInput`
+  - returns: `GeoAdminFeatureResult | undefined`
+
 ## mapZefixCompanyResult
 
 Kind: `function`
@@ -963,6 +1085,24 @@ public legal-form UID and retains only labels that the provider supplied.
 - `(wire: ZefixLegalForm) => ZefixLegalFormResult | undefined`
   - wire: `ZefixLegalForm`
   - returns: `ZefixLegalFormResult | undefined`
+
+## mapZurichHydrometricStation
+
+Kind: `function`
+Module: `src/features/geodata/mapZurichHydrometricStation.ts`
+Source: `src/features/geodata/mapZurichHydrometricStation.ts:16:1`
+
+Map one Canton of Zurich GeoJSON station record into portable station metadata.
+
+`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values
+stay absent and are never turned into zero. Returns `undefined` without a source station code.
+
+### Signatures
+
+- `(wire: ZurichHydrometricStationFeature, crs: string) => ZurichHydrometricStation | undefined`
+  - crs: `string`
+  - wire: `ZurichHydrometricStationFeature`
+  - returns: `ZurichHydrometricStation | undefined`
 
 ## normalizeGraphQlApi
 
@@ -1756,3 +1896,72 @@ Source: `src/types/zefix.ts:106:1`
 | --- | --- | --- | --- | --- |
 | companyShort | property | `ZefixCompanyShort \| undefined` | no |  |
 | sogcPublication | property | `ZefixSogcPublication \| undefined` | no |  |
+
+## ZurichHydrometricParameter
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:50:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `"n" \| "t" \| "w"` | yes |  |
+| name | property | `string` | yes |  |
+| periodicity | property | `number \| undefined` | no |  |
+| publicationUrl | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+| validFrom | property | `string \| undefined` | no |  |
+| validTo | property | `string \| undefined` | no |  |
+
+## ZurichHydrometricPosition
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:63:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| crs | property | `string` | yes |  |
+| x | property | `number` | yes |  |
+| y | property | `number` | yes |  |
+
+## ZurichHydrometricStation
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:70:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `string` | yes |  |
+| lv95 | property | `ZurichHydrometricPosition \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| operator | property | `string \| undefined` | no |  |
+| parameters | property | `readonly ZurichHydrometricParameter[]` | yes |  |
+| position | property | `ZurichHydrometricPosition \| undefined` | no |  |
+| provider | property | `"canton-zurich"` | yes |  |
+| recordType | property | `"station-metadata"` | yes |  |
+| stationId | property | `string` | yes |  |
+| status | property | `string \| undefined` | no |  |
+| termsUrl | property | `string` | yes |  |
+| waterBody | property | `string \| undefined` | no |  |
+| wire | property | `ZurichHydrometricStationFeature` | yes |  |
+
+## ZurichHydrometricStationFeature
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| geometry | property | `{ readonly coordinates: readonly number[]; readonly type: string; } \| null \| undefined` | no |  |
+| properties | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>>` | yes |  |
