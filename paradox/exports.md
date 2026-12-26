@@ -31,6 +31,39 @@ Security tests: `index.test.ts#never persists or diagnoses unclassified source i
   - options: `FlowApiOperationOwnerOptions`
   - returns: `FlowApiOperationOwner`
 
+## createGeoAdminRestApi
+
+Kind: `function`
+Module: `src/features/geodata/createGeoAdminRestApi.ts`
+Source: `src/features/geodata/createGeoAdminRestApi.ts:11:1`
+
+Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.
+
+Feature operations default to GeoJSON in EPSG:4326. The provider limits these services to
+interactive use: one query at a time, never a sweep over bounding boxes to export a layer.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
+## createGeoAdminWmsApi
+
+Kind: `function`
+Module: `src/features/geodata/createGeoAdminWmsApi.ts`
+Source: `src/features/geodata/createGeoAdminWmsApi.ts:12:1`
+
+Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.
+
+WMS output is visual map context, never measurement data. Responses are XML or binary images, so
+a host loads a `map.get` image from the built request URL instead of reading it as a data payload.
+In WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createGraphQlApi
 
 Kind: `function`
@@ -97,6 +130,44 @@ Source: `src/rest/index.ts:121:1`
   - definition: `ManualRestApiDefinition`
   - returns: `DataSourceDiagnosticResult<ExternalRestApiDefinition>`
 
+## createMeteoSwissSmnFileRequest
+
+Kind: `function`
+Module: `src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts`
+Source: `src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts:18:1`
+
+Create the request that retrieves one discovered SwissMetNet CSV asset through the existing
+endpoint executor. The response text is available as `response.bodyText`.
+
+MeteoSwiss encodes CSV files as Windows-1252, so the injected fetch must decode the body with
+that encoding to preserve units and station metadata.
+
+Only SwissMetNet CSV assets are accepted: the executor reads text and cannot retrieve binary
+radar HDF5 files without corrupting them.
+
+### Signatures
+
+- `(asset: MeteoSwissAsset) => { readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }`
+  - asset: `MeteoSwissAsset`
+  - returns: `{ readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }`
+
+## createMeteoSwissStacApi
+
+Kind: `function`
+Module: `src/features/meteoswiss/createMeteoSwissStacApi.ts`
+Source: `src/features/meteoswiss/createMeteoSwissStacApi.ts:18:1`
+
+Create the portable, credential-free MeteoSwiss STAC descriptor for SwissMetNet station and
+radar precipitation asset discovery.
+
+Every operation accepts an optional `if-none-match` value. The existing executor reports the
+resulting `304 Not Modified` as an `http-error` diagnostic with response status 304.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createOpenApiDiscoveryCandidates
 
 Kind: `function`
@@ -123,6 +194,23 @@ Create the portable Zefix PublicREST descriptor for company search, UID lookup, 
 The descriptor holds only the Basic credential reference. A trusted host must resolve that
 reference before the existing endpoint executor sends a request; credentials never belong in
 this API definition or in a client bundle.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
+## createZurichHydrometricStationsApi
+
+Kind: `function`
+Module: `src/features/geodata/createZurichHydrometricStationsApi.ts`
+Source: `src/features/geodata/createZurichHydrometricStationsApi.ts:12:1`
+
+Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.
+
+The WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to
+EPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95
+geometry.
 
 ### Signatures
 
@@ -542,6 +630,61 @@ Source: `src/flow/types.ts:29:1`
 | --- | --- | --- | --- | --- |
 | handle | property | `string` | yes |  |
 
+## GeoAdminFeature
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:7:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| featureId | property | `string \| number \| undefined` | no |  |
+| geometry | property | `import("@ankhorage/contracts/dist/serializable").SerializableValue \| undefined` | no |  |
+| layerBodId | property | `string \| undefined` | no |  |
+| layerName | property | `string \| undefined` | no |  |
+| properties | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>> \| undefined` | no |  |
+
+## GeoAdminFeatureResult
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:25:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `string \| undefined` | no |  |
+| crs | property | `"EPSG:2056" \| "EPSG:3857" \| "EPSG:4326" \| "EPSG:21781"` | yes |  |
+| dataStatus | property | `string \| undefined` | no |  |
+| featureId | property | `string \| number` | yes |  |
+| geometry | property | `import("@ankhorage/contracts/dist/serializable").SerializableValue \| undefined` | no |  |
+| layerId | property | `string` | yes |  |
+| provider | property | `"geo.admin.ch"` | yes |  |
+| termsUrl | property | `string` | yes |  |
+| wire | property | `GeoAdminFeature` | yes |  |
+
+## GeoAdminLayerMetadata
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:16:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attributes | property | `{ readonly dataOwner?: string; readonly dataStatus?: string; } \| undefined` | no |  |
+| layerBodId | property | `string` | yes |  |
+
+## GeoAdminSpatialReference
+
+Kind: `unknown`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:4:1`
+
 ## getDataSourceKind
 
 Kind: `function`
@@ -929,6 +1072,105 @@ Source: `src/rest/index.ts:24:1`
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
 
+## mapGeoAdminFeature
+
+Kind: `function`
+Module: `src/features/geodata/mapGeoAdminFeature.ts`
+Source: `src/features/geodata/mapGeoAdminFeature.ts:14:1`
+
+Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.
+
+`spatialReference` must be the `sr` value of the request, because the feature does not state it.
+Returns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.
+
+### Signatures
+
+- `(input: MapGeoAdminFeatureInput) => GeoAdminFeatureResult | undefined`
+  - input: `MapGeoAdminFeatureInput`
+  - returns: `GeoAdminFeatureResult | undefined`
+
+## mapMeteoSwissParametersCsv
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissParametersCsv.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissParametersCsv.ts:11:1`
+
+Map the published parameter dictionary, using its English descriptions and source units.
+
+Returns `undefined` for a file that is not the dictionary. Throws when the file was not decoded
+as Windows-1252, because that would silently corrupt units.
+
+### Signatures
+
+- `(csv: string) => readonly MeteoSwissParameter[] | undefined`
+  - csv: `string`
+  - returns: `readonly MeteoSwissParameter[] | undefined`
+
+## mapMeteoSwissRadarResult
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissRadarResult.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissRadarResult.ts:20:1`
+
+Map one radar precipitation day, or a page of days, into its published HDF5 files.
+
+Product, UTC product time, accumulation, and CombiPrecip quality come from the documented file
+names. Raster values and the metadata inside each HDF5 file are not read.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => MeteoSwissRadarResult | undefined`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `MeteoSwissRadarResult | undefined`
+
+## mapMeteoSwissSmnMetadataResult
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts:12:1`
+
+Map the SwissMetNet STAC collection into its station, parameter, and data-inventory files.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => { readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `{ readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined`
+
+## mapMeteoSwissSmnReadingsCsv
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts:21:1`
+
+Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.
+
+Empty fields are `missing`, which MeteoSwiss also uses for parameters a station does not
+measure. The files publish no per-value quality flag, so none is derived. Returns `undefined`
+when the file or its asset is not a SwissMetNet station data file.
+
+Staleness is evaluated only with `freshness`, against the published reference time.
+
+### Signatures
+
+- `(input: { readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }) => MeteoSwissSmnReadingsResult | undefined`
+  - input: `{ readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }`
+  - returns: `MeteoSwissSmnReadingsResult | undefined`
+
+## mapMeteoSwissSmnStationsResult
+
+Kind: `function`
+Module: `src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts:13:1`
+
+Map one SwissMetNet station item, or a page of items, into stations and their discovered files.
+
+### Signatures
+
+- `(response: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => MeteoSwissSmnStationsResult | undefined`
+  - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - returns: `MeteoSwissSmnStationsResult | undefined`
+
 ## mapZefixCompanyResult
 
 Kind: `function`
@@ -963,6 +1205,215 @@ public legal-form UID and retains only labels that the provider supplied.
 - `(wire: ZefixLegalForm) => ZefixLegalFormResult | undefined`
   - wire: `ZefixLegalForm`
   - returns: `ZefixLegalFormResult | undefined`
+
+## mapZurichHydrometricStation
+
+Kind: `function`
+Module: `src/features/geodata/mapZurichHydrometricStation.ts`
+Source: `src/features/geodata/mapZurichHydrometricStation.ts:16:1`
+
+Map one Canton of Zurich GeoJSON station record into portable station metadata.
+
+`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values
+stay absent and are never turned into zero. Returns `undefined` without a source station code.
+
+### Signatures
+
+- `(wire: ZurichHydrometricStationFeature, crs: string) => ZurichHydrometricStation | undefined`
+  - crs: `string`
+  - wire: `ZurichHydrometricStationFeature`
+  - returns: `ZurichHydrometricStation | undefined`
+
+## MeteoSwissAsset
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:10:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| checksum | property | `string \| undefined` | no |  |
+| created | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| mediaType | property | `string \| undefined` | no |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissFile
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:22:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| checksum | property | `string \| undefined` | no |  |
+| created | property | `string \| undefined` | no |  |
+| etag | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| lastModified | property | `string \| undefined` | no |  |
+| mediaType | property | `string \| undefined` | no |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissParameter
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:48:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataType | property | `string \| undefined` | no |  |
+| decimals | property | `number \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| granularity | property | `string \| undefined` | no |  |
+| group | property | `string \| undefined` | no |  |
+| parameterId | property | `string` | yes |  |
+| unit | property | `string \| undefined` | no |  |
+
+## MeteoSwissRadarAsset
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:90:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accumulationMinutes | property | `number \| undefined` | no |  |
+| checksum | property | `string \| undefined` | no |  |
+| created | property | `string \| undefined` | no |  |
+| href | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| mediaType | property | `string \| undefined` | no |  |
+| product | property | `"unknown" \| "combiprecip" \| "precip" \| "precip-side-view"` | yes |  |
+| productTime | property | `string \| undefined` | no |  |
+| qualityCode | property | `number \| undefined` | no |  |
+| unit | property | `"mm" \| "mm/h" \| undefined` | no |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissRadarDay
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:100:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assets | property | `readonly MeteoSwissRadarAsset[]` | yes |  |
+| expires | property | `string \| undefined` | no |  |
+| itemId | property | `string` | yes |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissRadarResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:109:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| days | property | `readonly MeteoSwissRadarDay[]` | yes |  |
+| nextCursor | property | `string \| undefined` | no |  |
+| rejectedItemCount | property | `number` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+
+## MeteoSwissSmnReading
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:69:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| freshness | property | `"unknown" \| "current" \| "stale"` | yes |  |
+| referenceTime | property | `string` | yes |  |
+| stationAbbreviation | property | `string` | yes |  |
+| values | property | `readonly MeteoSwissValue[]` | yes |  |
+
+## MeteoSwissSmnReadingsResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:78:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| file | property | `MeteoSwissFile` | yes |  |
+| granularity | property | `"t" \| "d" \| "h" \| "m" \| "y"` | yes |  |
+| readings | property | `readonly MeteoSwissSmnReading[]` | yes |  |
+| referenceTimeMarks | property | `"interval-end" \| "interval-start"` | yes |  |
+| rejectedLines | property | `readonly number[]` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+
+## MeteoSwissSmnStation
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:27:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| assets | property | `readonly MeteoSwissAsset[]` | yes |  |
+| latitude | property | `number` | yes |  |
+| longitude | property | `number` | yes |  |
+| name | property | `string \| undefined` | no |  |
+| stationId | property | `string` | yes |  |
+| updated | property | `string \| undefined` | no |  |
+
+## MeteoSwissSmnStationsResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:38:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| nextCursor | property | `string \| undefined` | no |  |
+| rejectedItemCount | property | `number` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+| stations | property | `readonly MeteoSwissSmnStation[]` | yes |  |
+
+## MeteoSwissSource
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `"Source: MeteoSwiss"` | yes |  |
+| license | property | `"CC-BY-4.0"` | yes |  |
+| provider | property | `"meteoswiss"` | yes |  |
+| termsUrl | property | `string` | yes |  |
+
+## MeteoSwissValue
+
+Kind: `unknown`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:59:1`
 
 ## normalizeGraphQlApi
 
@@ -1756,3 +2207,72 @@ Source: `src/types/zefix.ts:106:1`
 | --- | --- | --- | --- | --- |
 | companyShort | property | `ZefixCompanyShort \| undefined` | no |  |
 | sogcPublication | property | `ZefixSogcPublication \| undefined` | no |  |
+
+## ZurichHydrometricParameter
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:50:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| code | property | `"n" \| "t" \| "w"` | yes |  |
+| name | property | `string` | yes |  |
+| periodicity | property | `number \| undefined` | no |  |
+| publicationUrl | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+| validFrom | property | `string \| undefined` | no |  |
+| validTo | property | `string \| undefined` | no |  |
+
+## ZurichHydrometricPosition
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:63:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| crs | property | `string` | yes |  |
+| x | property | `number` | yes |  |
+| y | property | `number` | yes |  |
+
+## ZurichHydrometricStation
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:70:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `string` | yes |  |
+| lv95 | property | `ZurichHydrometricPosition \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| operator | property | `string \| undefined` | no |  |
+| parameters | property | `readonly ZurichHydrometricParameter[]` | yes |  |
+| position | property | `ZurichHydrometricPosition \| undefined` | no |  |
+| provider | property | `"canton-zurich"` | yes |  |
+| recordType | property | `"station-metadata"` | yes |  |
+| stationId | property | `string` | yes |  |
+| status | property | `string \| undefined` | no |  |
+| termsUrl | property | `string` | yes |  |
+| waterBody | property | `string \| undefined` | no |  |
+| wire | property | `ZurichHydrometricStationFeature` | yes |  |
+
+## ZurichHydrometricStationFeature
+
+Kind: `type`
+Module: `src/types/geodata.ts`
+Source: `src/types/geodata.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| geometry | property | `{ readonly coordinates: readonly number[]; readonly type: string; } \| null \| undefined` | no |  |
+| properties | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>>` | yes |  |

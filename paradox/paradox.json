@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.6.22",
+      "value": "v2.8.0",
       "color": "cb3837"
     },
     {
@@ -331,6 +331,186 @@
       ]
     },
     {
+      "path": "src/features/geodata/createGeoAdminRestApi.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/rest/index.ts"
+      ],
+      "exports": [
+        "createGeoAdminRestApi"
+      ]
+    },
+    {
+      "path": "src/features/geodata/createGeoAdminWmsApi.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/rest/index.ts"
+      ],
+      "exports": [
+        "createGeoAdminWmsApi"
+      ]
+    },
+    {
+      "path": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/rest/index.ts"
+      ],
+      "exports": [
+        "createZurichHydrometricStationsApi"
+      ]
+    },
+    {
+      "path": "src/features/geodata/mapGeoAdminFeature.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/geodata.ts"
+      ],
+      "exports": [
+        "mapGeoAdminFeature"
+      ]
+    },
+    {
+      "path": "src/features/geodata/mapZurichHydrometricStation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/geodata.ts"
+      ],
+      "exports": [
+        "mapZurichHydrometricStation"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/constants/meteoSwiss.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "METEOSWISS_FILE_BASE_URL",
+        "METEOSWISS_RADAR_COLLECTION_ID",
+        "METEOSWISS_SMN_COLLECTION_ID",
+        "METEOSWISS_SOURCE",
+        "METEOSWISS_STAC_BASE_URL"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/rest/index.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "createMeteoSwissSmnFileRequest"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/rest/index.ts"
+      ],
+      "exports": [
+        "createMeteoSwissStacApi"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "mapMeteoSwissParametersCsv"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/features/meteoswiss/utils/readStacAssets.ts",
+        "src/features/meteoswiss/utils/readStacPage.ts",
+        "src/flow/dataContractGuards.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "mapMeteoSwissRadarResult"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/features/meteoswiss/utils/readStacAssets.ts",
+        "src/flow/dataContractGuards.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "mapMeteoSwissSmnMetadataResult"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "mapMeteoSwissSmnReadingsCsv"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/features/meteoswiss/utils/readStacAssets.ts",
+        "src/features/meteoswiss/utils/readStacPage.ts",
+        "src/flow/dataContractGuards.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "mapMeteoSwissSmnStationsResult"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "parseMeteoSwissCsv"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/utils/readStacAssets.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/flow/dataContractGuards.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "readStacAssets"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/utils/readStacPage.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/flow/dataContractGuards.ts"
+      ],
+      "exports": [
+        "readStacPage"
+      ]
+    },
+    {
       "path": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -627,13 +807,18 @@
       "exports": [
         "buildEndpointTestRequest",
         "createFlowApiOperationOwner",
+        "createGeoAdminRestApi",
+        "createGeoAdminWmsApi",
         "createGraphQlApi",
         "createGraphQlIntrospectionRequest",
         "createLindasZefixCompanyDiscoveryRequest",
         "createLindasZefixOpenDataApi",
         "createManualRestApi",
+        "createMeteoSwissSmnFileRequest",
+        "createMeteoSwissStacApi",
         "createOpenApiDiscoveryCandidates",
         "createZefixPublicRestApi",
+        "createZurichHydrometricStationsApi",
         "DATA_SOURCES_PACKAGE_NAME",
         "DataSourcesPackageInfo",
         "DEFAULT_OPENAPI_DISCOVERY_PATHS",
@@ -669,6 +854,10 @@
         "FlowApiOperationRateLimit",
         "FlowApiOperationResult",
         "FlowApiOperationSource",
+        "GeoAdminFeature",
+        "GeoAdminFeatureResult",
+        "GeoAdminLayerMetadata",
+        "GeoAdminSpatialReference",
         "getDataSourceKind",
         "getDataSourcesPackageInfo",
         "GRAPHQL_INTROSPECTION_QUERY",
@@ -697,8 +886,27 @@
         "ManualRestEndpointDefinition",
         "ManualRestMethod",
         "ManualRestOperationDefinition",
+        "mapGeoAdminFeature",
+        "mapMeteoSwissParametersCsv",
+        "mapMeteoSwissRadarResult",
+        "mapMeteoSwissSmnMetadataResult",
+        "mapMeteoSwissSmnReadingsCsv",
+        "mapMeteoSwissSmnStationsResult",
         "mapZefixCompanyResult",
         "mapZefixLegalFormResult",
+        "mapZurichHydrometricStation",
+        "MeteoSwissAsset",
+        "MeteoSwissFile",
+        "MeteoSwissParameter",
+        "MeteoSwissRadarAsset",
+        "MeteoSwissRadarDay",
+        "MeteoSwissRadarResult",
+        "MeteoSwissSmnReading",
+        "MeteoSwissSmnReadingsResult",
+        "MeteoSwissSmnStation",
+        "MeteoSwissSmnStationsResult",
+        "MeteoSwissSource",
+        "MeteoSwissValue",
         "normalizeGraphQlApi",
         "normalizeGraphQlIntrospectionOperations",
         "normalizeGraphQlIntrospectionSchemas",
@@ -756,7 +964,11 @@
         "ZefixRestApiErrorResponse",
         "ZefixSchemas",
         "ZefixSogcPublication",
-        "ZefixSogcPublicationAndCompanyShort"
+        "ZefixSogcPublicationAndCompanyShort",
+        "ZurichHydrometricParameter",
+        "ZurichHydrometricPosition",
+        "ZurichHydrometricStation",
+        "ZurichHydrometricStationFeature"
       ]
     },
     {
@@ -865,13 +1077,18 @@
       "dependencies": [],
       "exports": [
         "buildEndpointTestRequest",
+        "createGeoAdminRestApi",
+        "createGeoAdminWmsApi",
         "createGraphQlApi",
         "createGraphQlIntrospectionRequest",
         "createLindasZefixCompanyDiscoveryRequest",
         "createLindasZefixOpenDataApi",
         "createManualRestApi",
+        "createMeteoSwissSmnFileRequest",
+        "createMeteoSwissStacApi",
         "createOpenApiDiscoveryCandidates",
         "createZefixPublicRestApi",
+        "createZurichHydrometricStationsApi",
         "DATA_SOURCES_PACKAGE_NAME",
         "DataSourcesPackageInfo",
         "DEFAULT_OPENAPI_DISCOVERY_PATHS",
@@ -893,6 +1110,10 @@
         "ExternalApiFetchInit",
         "ExternalApiFetchResponse",
         "extractRestPathParams",
+        "GeoAdminFeature",
+        "GeoAdminFeatureResult",
+        "GeoAdminLayerMetadata",
+        "GeoAdminSpatialReference",
         "getDataSourceKind",
         "getDataSourcesPackageInfo",
         "GRAPHQL_INTROSPECTION_QUERY",
@@ -921,8 +1142,27 @@
         "ManualRestEndpointDefinition",
         "ManualRestMethod",
         "ManualRestOperationDefinition",
+        "mapGeoAdminFeature",
+        "mapMeteoSwissParametersCsv",
+        "mapMeteoSwissRadarResult",
+        "mapMeteoSwissSmnMetadataResult",
+        "mapMeteoSwissSmnReadingsCsv",
+        "mapMeteoSwissSmnStationsResult",
         "mapZefixCompanyResult",
         "mapZefixLegalFormResult",
+        "mapZurichHydrometricStation",
+        "MeteoSwissAsset",
+        "MeteoSwissFile",
+        "MeteoSwissParameter",
+        "MeteoSwissRadarAsset",
+        "MeteoSwissRadarDay",
+        "MeteoSwissRadarResult",
+        "MeteoSwissSmnReading",
+        "MeteoSwissSmnReadingsResult",
+        "MeteoSwissSmnStation",
+        "MeteoSwissSmnStationsResult",
+        "MeteoSwissSource",
+        "MeteoSwissValue",
         "normalizeGraphQlApi",
         "normalizeGraphQlIntrospectionOperations",
         "normalizeGraphQlIntrospectionSchemas",
@@ -979,7 +1219,11 @@
         "ZefixRestApiErrorResponse",
         "ZefixSchemas",
         "ZefixSogcPublication",
-        "ZefixSogcPublicationAndCompanyShort"
+        "ZefixSogcPublicationAndCompanyShort",
+        "ZurichHydrometricParameter",
+        "ZurichHydrometricPosition",
+        "ZurichHydrometricStation",
+        "ZurichHydrometricStationFeature"
       ]
     },
     {
@@ -1084,12 +1328,46 @@
       ]
     },
     {
+      "path": "src/types/geodata.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "GeoAdminFeature",
+        "GeoAdminFeatureResult",
+        "GeoAdminLayerMetadata",
+        "GeoAdminSpatialReference",
+        "ZurichHydrometricParameter",
+        "ZurichHydrometricPosition",
+        "ZurichHydrometricStation",
+        "ZurichHydrometricStationFeature"
+      ]
+    },
+    {
       "path": "src/types/lindasZefix.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "LindasZefixCompanyDiscoveryInput",
         "LindasZefixCompanyDiscoveryRequest"
+      ]
+    },
+    {
+      "path": "src/types/meteoSwiss.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "MeteoSwissAsset",
+        "MeteoSwissFile",
+        "MeteoSwissParameter",
+        "MeteoSwissRadarAsset",
+        "MeteoSwissRadarDay",
+        "MeteoSwissRadarResult",
+        "MeteoSwissSmnReading",
+        "MeteoSwissSmnReadingsResult",
+        "MeteoSwissSmnStation",
+        "MeteoSwissSmnStationsResult",
+        "MeteoSwissSource",
+        "MeteoSwissValue"
       ]
     },
     {
@@ -1196,6 +1474,64 @@
             }
           ],
           "returnType": "FlowApiOperationOwner",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createGeoAdminRestApi",
+      "title": null,
+      "description": "Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.\n\nFeature operations default to GeoJSON in EPSG:4326. The provider limits these services to\ninteractive use: one query at a time, never a sweep over bounding boxes to export a layer.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/geodata/createGeoAdminRestApi.ts",
+      "sourceLocation": {
+        "filePath": "src/features/geodata/createGeoAdminRestApi.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => ExternalRestApiDefinition",
+          "parameters": [],
+          "returnType": "ExternalRestApiDefinition",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createGeoAdminWmsApi",
+      "title": null,
+      "description": "Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.\n\nWMS output is visual map context, never measurement data. Responses are XML or binary images, so\na host loads a `map.get` image from the built request URL instead of reading it as a data payload.\nIn WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/geodata/createGeoAdminWmsApi.ts",
+      "sourceLocation": {
+        "filePath": "src/features/geodata/createGeoAdminWmsApi.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => ExternalRestApiDefinition",
+          "parameters": [],
+          "returnType": "ExternalRestApiDefinition",
           "returnDescription": null
         }
       ],
@@ -1378,6 +1714,73 @@
       "structuredRows": []
     },
     {
+      "name": "createMeteoSwissSmnFileRequest",
+      "title": null,
+      "description": "Create the request that retrieves one discovered SwissMetNet CSV asset through the existing\nendpoint executor. The response text is available as `response.bodyText`.\n\nMeteoSwiss encodes CSV files as Windows-1252, so the injected fetch must decode the body with\nthat encoding to preserve units and station metadata.\n\nOnly SwissMetNet CSV assets are accepted: the executor reads text and cannot retrieve binary\nradar HDF5 files without corrupting them.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissAsset"
+      ],
+      "signatures": [
+        {
+          "label": "(asset: MeteoSwissAsset) => { readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }",
+          "parameters": [
+            {
+              "name": "asset",
+              "type": "MeteoSwissAsset",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "{ readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createMeteoSwissStacApi",
+      "title": null,
+      "description": "Create the portable, credential-free MeteoSwiss STAC descriptor for SwissMetNet station and\nradar precipitation asset discovery.\n\nEvery operation accepts an optional `if-none-match` value. The existing executor reports the\nresulting `304 Not Modified` as an `http-error` diagnostic with response status 304.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => ExternalRestApiDefinition",
+          "parameters": [],
+          "returnType": "ExternalRestApiDefinition",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "createOpenApiDiscoveryCandidates",
       "title": null,
       "description": "Creates the ordered, deduplicated URLs probed during OpenAPI discovery.",
@@ -1430,6 +1833,35 @@
       "modulePath": "src/features/zefix/createZefixPublicRestApi.ts",
       "sourceLocation": {
         "filePath": "src/features/zefix/createZefixPublicRestApi.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => ExternalRestApiDefinition",
+          "parameters": [],
+          "returnType": "ExternalRestApiDefinition",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createZurichHydrometricStationsApi",
+      "title": null,
+      "description": "Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.\n\nThe WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to\nEPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95\ngeometry.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+      "sourceLocation": {
+        "filePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
         "line": 12,
         "column": 1
       },
@@ -2846,6 +3278,211 @@
       "structuredRows": []
     },
     {
+      "name": "GeoAdminFeature",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "featureId",
+          "kind": "property",
+          "type": "string | number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "geometry",
+          "kind": "property",
+          "type": "import(\"@ankhorage/contracts/dist/serializable\").SerializableValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "layerBodId",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "layerName",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "properties",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue>> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GeoAdminFeatureResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 25,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "GeoAdminFeature"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attribution",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "crs",
+          "kind": "property",
+          "type": "\"EPSG:2056\" | \"EPSG:3857\" | \"EPSG:4326\" | \"EPSG:21781\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "dataStatus",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "featureId",
+          "kind": "property",
+          "type": "string | number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "geometry",
+          "kind": "property",
+          "type": "import(\"@ankhorage/contracts/dist/serializable\").SerializableValue | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "layerId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"geo.admin.ch\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "termsUrl",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "wire",
+          "kind": "property",
+          "type": "GeoAdminFeature",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GeoAdminLayerMetadata",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attributes",
+          "kind": "property",
+          "type": "{ readonly dataOwner?: string; readonly dataStatus?: string; } | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "layerBodId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "GeoAdminSpatialReference",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "getDataSourceKind",
       "title": null,
       "description": null,
@@ -4246,6 +4883,237 @@
       "structuredRows": []
     },
     {
+      "name": "mapGeoAdminFeature",
+      "title": null,
+      "description": "Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.\n\n`spatialReference` must be the `sr` value of the request, because the feature does not state it.\nReturns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/geodata/mapGeoAdminFeature.ts",
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapGeoAdminFeature.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "GeoAdminFeatureResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: MapGeoAdminFeatureInput) => GeoAdminFeatureResult | undefined",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "MapGeoAdminFeatureInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "GeoAdminFeatureResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapMeteoSwissParametersCsv",
+      "title": null,
+      "description": "Map the published parameter dictionary, using its English descriptions and source units.\n\nReturns `undefined` for a file that is not the dictionary. Throws when the file was not decoded\nas Windows-1252, because that would silently corrupt units.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissParameter"
+      ],
+      "signatures": [
+        {
+          "label": "(csv: string) => readonly MeteoSwissParameter[] | undefined",
+          "parameters": [
+            {
+              "name": "csv",
+              "type": "string",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "readonly MeteoSwissParameter[] | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapMeteoSwissRadarResult",
+      "title": null,
+      "description": "Map one radar precipitation day, or a page of days, into its published HDF5 files.\n\nProduct, UTC product time, accumulation, and CombiPrecip quality come from the documented file\nnames. Raster values and the metadata inside each HDF5 file are not read.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissRadarResult"
+      ],
+      "signatures": [
+        {
+          "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => MeteoSwissRadarResult | undefined",
+          "parameters": [
+            {
+              "name": "response",
+              "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "MeteoSwissRadarResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapMeteoSwissSmnMetadataResult",
+      "title": null,
+      "description": "Map the SwissMetNet STAC collection into its station, parameter, and data-inventory files.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissAsset",
+        "MeteoSwissSource"
+      ],
+      "signatures": [
+        {
+          "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => { readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined",
+          "parameters": [
+            {
+              "name": "response",
+              "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "{ readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapMeteoSwissSmnReadingsCsv",
+      "title": null,
+      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissAsset",
+        "MeteoSwissParameter",
+        "MeteoSwissSmnReadingsResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: { readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }) => MeteoSwissSmnReadingsResult | undefined",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "{ readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "MeteoSwissSmnReadingsResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapMeteoSwissSmnStationsResult",
+      "title": null,
+      "description": "Map one SwissMetNet station item, or a page of items, into stations and their discovered files.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissSmnStationsResult"
+      ],
+      "signatures": [
+        {
+          "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => MeteoSwissSmnStationsResult | undefined",
+          "parameters": [
+            {
+              "name": "response",
+              "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "MeteoSwissSmnStationsResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "mapZefixCompanyResult",
       "title": null,
       "description": "Map one Zefix company DTO into a portable, provenance-preserving acquisition result.\n\nThe returned `wire` object is the provider record and remains distinct from the curated\n`company` projection. Manual CRM contacts, activities, follow-ups, and user-entered fields are\nintentionally absent: they must be stored by their application owner, not mixed with Zefix data.",
@@ -4321,6 +5189,790 @@
           "returnDescription": null
         }
       ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapZurichHydrometricStation",
+      "title": null,
+      "description": "Map one Canton of Zurich GeoJSON station record into portable station metadata.\n\n`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values\nstay absent and are never turned into zero. Returns `undefined` without a source station code.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZurichHydrometricStation",
+        "ZurichHydrometricStationFeature"
+      ],
+      "signatures": [
+        {
+          "label": "(wire: ZurichHydrometricStationFeature, crs: string) => ZurichHydrometricStation | undefined",
+          "parameters": [
+            {
+              "name": "crs",
+              "type": "string",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "wire",
+              "type": "ZurichHydrometricStationFeature",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "ZurichHydrometricStation | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissAsset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "checksum",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "created",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "href",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mediaType",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "updated",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissFile",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "checksum",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "created",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "etag",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "href",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "lastModified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mediaType",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "updated",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissParameter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dataType",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "decimals",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "description",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "granularity",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "group",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "parameterId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarAsset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 90,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accumulationMinutes",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "checksum",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "created",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "href",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mediaType",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "product",
+          "kind": "property",
+          "type": "\"unknown\" | \"combiprecip\" | \"precip\" | \"precip-side-view\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "productTime",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "qualityCode",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "\"mm\" | \"mm/h\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "updated",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarDay",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 100,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissRadarAsset"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assets",
+          "kind": "property",
+          "type": "readonly MeteoSwissRadarAsset[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "expires",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "itemId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "updated",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 109,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissRadarDay",
+        "MeteoSwissSource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "days",
+          "kind": "property",
+          "type": "readonly MeteoSwissRadarDay[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "nextCursor",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rejectedItemCount",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "MeteoSwissSource",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissSmnReading",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 69,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "freshness",
+          "kind": "property",
+          "type": "\"unknown\" | \"current\" | \"stale\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "referenceTime",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "stationAbbreviation",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "values",
+          "kind": "property",
+          "type": "readonly MeteoSwissValue[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissSmnReadingsResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 78,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissFile",
+        "MeteoSwissSmnReading",
+        "MeteoSwissSource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "file",
+          "kind": "property",
+          "type": "MeteoSwissFile",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "granularity",
+          "kind": "property",
+          "type": "\"t\" | \"d\" | \"h\" | \"m\" | \"y\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "readings",
+          "kind": "property",
+          "type": "readonly MeteoSwissSmnReading[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "referenceTimeMarks",
+          "kind": "property",
+          "type": "\"interval-end\" | \"interval-start\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rejectedLines",
+          "kind": "property",
+          "type": "readonly number[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "MeteoSwissSource",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissSmnStation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 27,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissAsset"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "assets",
+          "kind": "property",
+          "type": "readonly MeteoSwissAsset[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "latitude",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "longitude",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "stationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "updated",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissSmnStationsResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissSmnStation",
+        "MeteoSwissSource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "nextCursor",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rejectedItemCount",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "MeteoSwissSource",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "stations",
+          "kind": "property",
+          "type": "readonly MeteoSwissSmnStation[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissSource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attribution",
+          "kind": "property",
+          "type": "\"Source: MeteoSwiss\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "license",
+          "kind": "property",
+          "type": "\"CC-BY-4.0\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"meteoswiss\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "termsUrl",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissValue",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 59,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
       "members": [],
       "structuredRows": []
     },
@@ -7315,6 +8967,277 @@
         }
       ],
       "structuredRows": []
+    },
+    {
+      "name": "ZurichHydrometricParameter",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "\"n\" | \"t\" | \"w\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "periodicity",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "publicationUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "validFrom",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "validTo",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ZurichHydrometricPosition",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 63,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "crs",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "x",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "y",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ZurichHydrometricStation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 70,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ZurichHydrometricParameter",
+        "ZurichHydrometricPosition",
+        "ZurichHydrometricStationFeature"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "attribution",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "lv95",
+          "kind": "property",
+          "type": "ZurichHydrometricPosition | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "operator",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "parameters",
+          "kind": "property",
+          "type": "readonly ZurichHydrometricParameter[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "position",
+          "kind": "property",
+          "type": "ZurichHydrometricPosition | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"canton-zurich\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "recordType",
+          "kind": "property",
+          "type": "\"station-metadata\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "stationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "termsUrl",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "waterBody",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "wire",
+          "kind": "property",
+          "type": "ZurichHydrometricStationFeature",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ZurichHydrometricStationFeature",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/geodata.ts",
+      "sourceLocation": {
+        "filePath": "src/types/geodata.ts",
+        "line": 41,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "geometry",
+          "kind": "property",
+          "type": "{ readonly coordinates: readonly number[]; readonly type: string; } | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "properties",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
     }
   ],
   "components": [],
@@ -7525,6 +9448,347 @@
       "sourceLocation": {
         "filePath": "src/discovery/scopeOpenApiDocument.ts",
         "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeoAdminRestApi",
+      "description": "Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.\n\nFeature operations default to GeoJSON in EPSG:4326. The provider limits these services to\ninteractive use: one query at a time, never a sweep over bounding boxes to export a layer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/createGeoAdminRestApi.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeoAdminWmsApi",
+      "description": "Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.\n\nWMS output is visual map context, never measurement data. Responses are XML or binary images, so\na host loads a `map.get` image from the built request URL instead of reading it as a data payload.\nIn WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/createGeoAdminWmsApi.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "createZurichHydrometricStationsApi",
+      "description": "Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.\n\nThe WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to\nEPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95\ngeometry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapGeoAdminFeature",
+      "description": "Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.\n\n`spatialReference` must be the `sr` value of the request, because the feature does not state it.\nReturns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapGeoAdminFeature.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapZurichHydrometricStation",
+      "description": "Map one Canton of Zurich GeoJSON station record into portable station metadata.\n\n`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values\nstay absent and are never turned into zero. Returns `undefined` without a source station code.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "toParameter",
+      "description": "Builds one published measuring programme, or nothing when the station does not list it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "toPosition",
+      "description": "Keeps a coordinate pair only when both values are finite numbers in a named CRS.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "line": 78,
+        "column": 1
+      }
+    },
+    {
+      "name": "text",
+      "description": "Reads a non-blank published string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "line": 91,
+        "column": 1
+      }
+    },
+    {
+      "name": "finiteNumber",
+      "description": "Reads a published finite number without coercing missing values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMeteoSwissSmnFileRequest",
+      "description": "Create the request that retrieves one discovered SwissMetNet CSV asset through the existing\nendpoint executor. The response text is available as `response.bodyText`.\n\nMeteoSwiss encodes CSV files as Windows-1252, so the injected fetch must decode the body with\nthat encoding to preserve units and station metadata.\n\nOnly SwissMetNet CSV assets are accepted: the executor reads text and cannot retrieve binary\nradar HDF5 files without corrupting them.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "createMeteoSwissStacApi",
+      "description": "Create the portable, credential-free MeteoSwiss STAC descriptor for SwissMetNet station and\nradar precipitation asset discovery.\n\nEvery operation accepts an optional `if-none-match` value. The existing executor reports the\nresulting `304 Not Modified` as an `http-error` diagnostic with response status 304.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapMeteoSwissParametersCsv",
+      "description": "Map the published parameter dictionary, using its English descriptions and source units.\n\nReturns `undefined` for a file that is not the dictionary. Throws when the file was not decoded\nas Windows-1252, because that would silently corrupt units.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapMeteoSwissRadarResult",
+      "description": "Map one radar precipitation day, or a page of days, into its published HDF5 files.\n\nProduct, UTC product time, accumulation, and CombiPrecip quality come from the documented file\nnames. Raster values and the metadata inside each HDF5 file are not read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "toRadarAsset",
+      "description": "Adds only the facts the documented radar file name encodes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "toProductTime",
+      "description": "Converts the two-digit year, day of year, and UTC clock time of a file name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapMeteoSwissSmnMetadataResult",
+      "description": "Map the SwissMetNet STAC collection into its station, parameter, and data-inventory files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapMeteoSwissSmnReadingsCsv",
+      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGranularity",
+      "description": "Narrows the granularity token of a published data file name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "toStaleBefore",
+      "description": "Converts the caller's age limit into the oldest current instant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "toFreshness",
+      "description": "Classifies one reference time against the optional age limit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "toUtcTime",
+      "description": "Parses the published `dd.mm.yyyy HH:MM` UTC timestamp and rejects impossible dates.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "toValue",
+      "description": "Keeps measured, missing, and unreadable source fields distinct.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "readHeader",
+      "description": "Reads one HTTP response header regardless of the casing the host's fetch used.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapMeteoSwissSmnStationsResult",
+      "description": "Map one SwissMetNet station item, or a page of items, into stations and their discovered files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "toStation",
+      "description": "Projects one item; an item without a point location is not a station.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseMeteoSwissCsv",
+      "description": "Splits a MeteoSwiss CSV file into rows: semicolon separated, optionally double-quoted fields.\n\nEach row keeps its one-based line number; blank lines are skipped. Quoted fields spanning\nseveral lines are not part of the published format handled here.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "splitFields",
+      "description": "Separates one line and removes the quoting of each field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "readStacAssets",
+      "description": "Reads the published files of a STAC collection or item; entries without a link are skipped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "readStacPage",
+      "description": "Reads one STAC item, or one page of items, restricted to the expected collection.\n\nReturns `undefined` when the response is neither. Items of other collections are counted as\nrejected.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/readStacPage.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "selectItems",
+      "description": "Keeps identified records of the expected collection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/readStacPage.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "readNextCursor",
+      "description": "Extracts the opaque cursor from the STAC `next` link.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/readStacPage.ts",
+        "line": 40,
         "column": 1
       }
     },
@@ -9301,6 +11565,22 @@
     },
     {
       "kind": "export",
+      "name": "createGeoAdminRestApi",
+      "sourcePath": "src/features/geodata/createGeoAdminRestApi.ts",
+      "symbolName": "createGeoAdminRestApi",
+      "description": "Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.\n\nFeature operations default to GeoJSON in EPSG:4326. The provider limits these services to\ninteractive use: one query at a time, never a sweep over bounding boxes to export a layer.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createGeoAdminWmsApi",
+      "sourcePath": "src/features/geodata/createGeoAdminWmsApi.ts",
+      "symbolName": "createGeoAdminWmsApi",
+      "description": "Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.\n\nWMS output is visual map context, never measurement data. Responses are XML or binary images, so\na host loads a `map.get` image from the built request URL instead of reading it as a data payload.\nIn WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createGraphQlApi",
       "sourcePath": "src/graphql/index.ts",
       "symbolName": "createGraphQlApi",
@@ -9341,6 +11621,22 @@
     },
     {
       "kind": "export",
+      "name": "createMeteoSwissSmnFileRequest",
+      "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+      "symbolName": "createMeteoSwissSmnFileRequest",
+      "description": "Create the request that retrieves one discovered SwissMetNet CSV asset through the existing\nendpoint executor. The response text is available as `response.bodyText`.\n\nMeteoSwiss encodes CSV files as Windows-1252, so the injected fetch must decode the body with\nthat encoding to preserve units and station metadata.\n\nOnly SwissMetNet CSV assets are accepted: the executor reads text and cannot retrieve binary\nradar HDF5 files without corrupting them.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createMeteoSwissStacApi",
+      "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+      "symbolName": "createMeteoSwissStacApi",
+      "description": "Create the portable, credential-free MeteoSwiss STAC descriptor for SwissMetNet station and\nradar precipitation asset discovery.\n\nEvery operation accepts an optional `if-none-match` value. The existing executor reports the\nresulting `304 Not Modified` as an `http-error` diagnostic with response status 304.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createOpenApiDiscoveryCandidates",
       "sourcePath": "src/discovery/index.ts",
       "symbolName": "createOpenApiDiscoveryCandidates",
@@ -9353,6 +11649,14 @@
       "sourcePath": "src/features/zefix/createZefixPublicRestApi.ts",
       "symbolName": "createZefixPublicRestApi",
       "description": "Create the portable Zefix PublicREST descriptor for company search, UID lookup, and legal forms.\n\nThe descriptor holds only the Basic credential reference. A trusted host must resolve that\nreference before the existing endpoint executor sends a request; credentials never belong in\nthis API definition or in a client bundle.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createZurichHydrometricStationsApi",
+      "sourcePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+      "symbolName": "createZurichHydrometricStationsApi",
+      "description": "Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.\n\nThe WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to\nEPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95\ngeometry.",
       "isReadme": false
     },
     {
@@ -9437,6 +11741,54 @@
     },
     {
       "kind": "export",
+      "name": "mapGeoAdminFeature",
+      "sourcePath": "src/features/geodata/mapGeoAdminFeature.ts",
+      "symbolName": "mapGeoAdminFeature",
+      "description": "Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.\n\n`spatialReference` must be the `sr` value of the request, because the feature does not state it.\nReturns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapMeteoSwissParametersCsv",
+      "sourcePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+      "symbolName": "mapMeteoSwissParametersCsv",
+      "description": "Map the published parameter dictionary, using its English descriptions and source units.\n\nReturns `undefined` for a file that is not the dictionary. Throws when the file was not decoded\nas Windows-1252, because that would silently corrupt units.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapMeteoSwissRadarResult",
+      "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+      "symbolName": "mapMeteoSwissRadarResult",
+      "description": "Map one radar precipitation day, or a page of days, into its published HDF5 files.\n\nProduct, UTC product time, accumulation, and CombiPrecip quality come from the documented file\nnames. Raster values and the metadata inside each HDF5 file are not read.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapMeteoSwissSmnMetadataResult",
+      "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+      "symbolName": "mapMeteoSwissSmnMetadataResult",
+      "description": "Map the SwissMetNet STAC collection into its station, parameter, and data-inventory files.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapMeteoSwissSmnReadingsCsv",
+      "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+      "symbolName": "mapMeteoSwissSmnReadingsCsv",
+      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapMeteoSwissSmnStationsResult",
+      "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+      "symbolName": "mapMeteoSwissSmnStationsResult",
+      "description": "Map one SwissMetNet station item, or a page of items, into stations and their discovered files.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "mapZefixCompanyResult",
       "sourcePath": "src/features/zefix/mapZefixCompanyResult.ts",
       "symbolName": "mapZefixCompanyResult",
@@ -9449,6 +11801,14 @@
       "sourcePath": "src/features/zefix/mapZefixLegalFormResult.ts",
       "symbolName": "mapZefixLegalFormResult",
       "description": "Map one Zefix legal-form DTO into a portable, provenance-preserving acquisition result.\n\nThe provider wire DTO remains available separately. The curated projection requires Zefix's\npublic legal-form UID and retains only labels that the provider supplied.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapZurichHydrometricStation",
+      "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+      "symbolName": "mapZurichHydrometricStation",
+      "description": "Map one Canton of Zurich GeoJSON station record into portable station metadata.\n\n`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values\nstay absent and are never turned into zero. Returns `undefined` without a source station code.",
       "isReadme": false
     },
     {
@@ -9575,6 +11935,66 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/geodata/createGeoAdminRestApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/geodata/createGeoAdminWmsApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/geodata/mapGeoAdminFeature.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
         "sourcePath": "src/index.ts"
       },
@@ -9635,7 +12055,17 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/types/geodata.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/lindasZefix.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/meteoSwiss.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -9870,6 +12300,66 @@
       },
       {
         "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/geodata/createGeoAdminRestApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/geodata/createGeoAdminWmsApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/geodata/mapGeoAdminFeature.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
         "toPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
         "sourcePath": "src/platform/index.ts"
       },
@@ -9925,7 +12415,17 @@
       },
       {
         "fromPath": "src/platform/index.ts",
+        "toPath": "src/types/geodata.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
         "toPath": "src/types/lindasZefix.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/types/meteoSwiss.ts",
         "sourcePath": "src/platform/index.ts"
       },
       {
@@ -9974,6 +12474,151 @@
         "sourcePath": "src/test-runner/serialization.ts"
       },
       {
+        "fromPath": "src/features/geodata/createGeoAdminRestApi.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/geodata/createGeoAdminRestApi.ts"
+      },
+      {
+        "fromPath": "src/features/geodata/createGeoAdminWmsApi.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/geodata/createGeoAdminWmsApi.ts"
+      },
+      {
+        "fromPath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/geodata/createZurichHydrometricStationsApi.ts"
+      },
+      {
+        "fromPath": "src/features/geodata/mapGeoAdminFeature.ts",
+        "toPath": "src/types/geodata.ts",
+        "sourcePath": "src/features/geodata/mapGeoAdminFeature.ts"
+      },
+      {
+        "fromPath": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "toPath": "src/types/geodata.ts",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+        "toPath": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toPath": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toPath": "src/features/meteoswiss/utils/readStacPage.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+        "toPath": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "toPath": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "toPath": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "toPath": "src/features/meteoswiss/utils/readStacPage.ts",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
         "fromPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
         "toPath": "src/types/lindasZefix.ts",
         "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
@@ -10012,6 +12657,26 @@
         "fromPath": "src/features/zefix/verifyZefixAuthenticationAsync.ts",
         "toPath": "src/test-runner/index.ts",
         "sourcePath": "src/features/zefix/verifyZefixAuthenticationAsync.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/constants/meteoSwiss.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/features/meteoswiss/utils/readStacAssets.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/utils/readStacAssets.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/utils/readStacPage.ts",
+        "toPath": "src/flow/dataContractGuards.ts",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
       }
     ],
     "calls": [
@@ -11384,6 +14049,186 @@
         "sourcePath": "src/test-runner/serialization.ts"
       },
       {
+        "fromSymbol": "createGeoAdminRestApi",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/geodata/createGeoAdminRestApi.ts"
+      },
+      {
+        "fromSymbol": "createGeoAdminWmsApi",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/geodata/createGeoAdminWmsApi.ts"
+      },
+      {
+        "fromSymbol": "createZurichHydrometricStationsApi",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/geodata/createZurichHydrometricStationsApi.ts"
+      },
+      {
+        "fromSymbol": "mapZurichHydrometricStation",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "mapZurichHydrometricStation",
+        "toSymbol": "toPosition",
+        "callExpression": "toPosition",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "src/features/geodata/mapZurichHydrometricStation.ts",
+        "toSymbol": "toParameter",
+        "callExpression": "toParameter",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "toParameter",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "toParameter",
+        "toSymbol": "finiteNumber",
+        "callExpression": "finiteNumber",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "toPosition",
+        "toSymbol": "finiteNumber",
+        "callExpression": "finiteNumber",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "createMeteoSwissSmnFileRequest",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"
+      },
+      {
+        "fromSymbol": "createMeteoSwissStacApi",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissParametersCsv",
+        "toSymbol": "parseMeteoSwissCsv",
+        "callExpression": "parseMeteoSwissCsv",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissRadarResult",
+        "toSymbol": "readStacPage",
+        "callExpression": "readStacPage",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+        "toSymbol": "readStacAssets",
+        "callExpression": "readStacAssets",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromSymbol": "toRadarAsset",
+        "toSymbol": "toProductTime",
+        "callExpression": "toProductTime",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnMetadataResult",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnMetadataResult",
+        "toSymbol": "readStacAssets",
+        "callExpression": "readStacAssets",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toSymbol": "isGranularity",
+        "callExpression": "isGranularity",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toSymbol": "parseMeteoSwissCsv",
+        "callExpression": "parseMeteoSwissCsv",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toSymbol": "toStaleBefore",
+        "callExpression": "toStaleBefore",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "toSymbol": "toUtcTime",
+        "callExpression": "toUtcTime",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "toSymbol": "toFreshness",
+        "callExpression": "toFreshness",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+        "toSymbol": "toValue",
+        "callExpression": "toValue",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toSymbol": "readHeader",
+        "callExpression": "readHeader",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnStationsResult",
+        "toSymbol": "readStacPage",
+        "callExpression": "readStacPage",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+        "toSymbol": "toStation",
+        "callExpression": "toStation",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "toStation",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "toStation",
+        "toSymbol": "isDataContractList",
+        "callExpression": "isDataContractList",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "toStation",
+        "toSymbol": "readStacAssets",
+        "callExpression": "readStacAssets",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
         "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
         "toSymbol": "positiveInteger",
         "callExpression": "positiveInteger",
@@ -11442,9 +14287,179 @@
         "toSymbol": "normalizeManualRestApi",
         "callExpression": "normalizeManualRestApi",
         "sourcePath": "src/features/zefix/verifyZefixAuthenticationAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
+        "toSymbol": "splitFields",
+        "callExpression": "splitFields",
+        "sourcePath": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"
+      },
+      {
+        "fromSymbol": "readStacAssets",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/utils/readStacAssets.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/utils/readStacAssets.ts",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/utils/readStacAssets.ts"
+      },
+      {
+        "fromSymbol": "readStacPage",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
+      },
+      {
+        "fromSymbol": "readStacPage",
+        "toSymbol": "selectItems",
+        "callExpression": "selectItems",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
+      },
+      {
+        "fromSymbol": "readStacPage",
+        "toSymbol": "isDataContractList",
+        "callExpression": "isDataContractList",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
+      },
+      {
+        "fromSymbol": "readStacPage",
+        "toSymbol": "readNextCursor",
+        "callExpression": "readNextCursor",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/utils/readStacPage.ts",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
+      },
+      {
+        "fromSymbol": "readNextCursor",
+        "toSymbol": "isDataContractList",
+        "callExpression": "isDataContractList",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
+      },
+      {
+        "fromSymbol": "readNextCursor",
+        "toSymbol": "isDataContractRecord",
+        "callExpression": "isDataContractRecord",
+        "sourcePath": "src/features/meteoswiss/utils/readStacPage.ts"
       }
     ],
     "typeReferences": [
+      {
+        "fromSymbol": "createGeoAdminRestApi",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/geodata/createGeoAdminRestApi.ts"
+      },
+      {
+        "fromSymbol": "createGeoAdminWmsApi",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/geodata/createGeoAdminWmsApi.ts"
+      },
+      {
+        "fromSymbol": "createZurichHydrometricStationsApi",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/geodata/createZurichHydrometricStationsApi.ts"
+      },
+      {
+        "fromSymbol": "mapGeoAdminFeature",
+        "toType": "GeoAdminFeatureResult",
+        "sourcePath": "src/features/geodata/mapGeoAdminFeature.ts"
+      },
+      {
+        "fromSymbol": "mapGeoAdminFeature",
+        "toType": "MapGeoAdminFeatureInput",
+        "sourcePath": "src/features/geodata/mapGeoAdminFeature.ts"
+      },
+      {
+        "fromSymbol": "mapZurichHydrometricStation",
+        "toType": "ZurichHydrometricStation",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "mapZurichHydrometricStation",
+        "toType": "ZurichHydrometricStationFeature",
+        "sourcePath": "src/features/geodata/mapZurichHydrometricStation.ts"
+      },
+      {
+        "fromSymbol": "createMeteoSwissSmnFileRequest",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"
+      },
+      {
+        "fromSymbol": "createMeteoSwissSmnFileRequest",
+        "toType": "MeteoSwissAsset",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"
+      },
+      {
+        "fromSymbol": "createMeteoSwissStacApi",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissParametersCsv",
+        "toType": "MeteoSwissParameter",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissRadarResult",
+        "toType": "MeteoSwissRadarResult",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissRadarResult",
+        "toType": "SerializableValue",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnMetadataResult",
+        "toType": "MeteoSwissAsset",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnMetadataResult",
+        "toType": "MeteoSwissSource",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnMetadataResult",
+        "toType": "SerializableValue",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toType": "MeteoSwissAsset",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toType": "MeteoSwissParameter",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toType": "MeteoSwissSmnReadingsResult",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnReadingsCsv",
+        "toType": "Readonly",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnStationsResult",
+        "toType": "MeteoSwissSmnStationsResult",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "mapMeteoSwissSmnStationsResult",
+        "toType": "SerializableValue",
+        "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
       {
         "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
         "toType": "LindasZefixCompanyDiscoveryInput",
@@ -12266,9 +15281,129 @@
         "sourcePath": "src/test-runner/types.ts"
       },
       {
+        "fromSymbol": "GeoAdminFeature",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "GeoAdminFeature",
+        "toType": "SerializableValue",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "GeoAdminFeatureResult",
+        "toType": "EPSG",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "GeoAdminFeatureResult",
+        "toType": "GeoAdminFeature",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "GeoAdminFeatureResult",
+        "toType": "SerializableValue",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "ZurichHydrometricStationFeature",
+        "toType": "Readonly",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "ZurichHydrometricStationFeature",
+        "toType": "SerializableValue",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "ZurichHydrometricStation",
+        "toType": "ZurichHydrometricParameter",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "ZurichHydrometricStation",
+        "toType": "ZurichHydrometricPosition",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "ZurichHydrometricStation",
+        "toType": "ZurichHydrometricStationFeature",
+        "sourcePath": "src/types/geodata.ts"
+      },
+      {
         "fromSymbol": "LindasZefixCompanyDiscoveryRequest",
         "toType": "ExternalRestApiDefinition",
         "sourcePath": "src/types/lindasZefix.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSource",
+        "toType": "BY",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSource",
+        "toType": "CC",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSource",
+        "toType": "MeteoSwiss",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSource",
+        "toType": "Source",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnStation",
+        "toType": "MeteoSwissAsset",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnStationsResult",
+        "toType": "MeteoSwissSmnStation",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnStationsResult",
+        "toType": "MeteoSwissSource",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnReading",
+        "toType": "MeteoSwissValue",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnReadingsResult",
+        "toType": "MeteoSwissFile",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnReadingsResult",
+        "toType": "MeteoSwissSmnReading",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissSmnReadingsResult",
+        "toType": "MeteoSwissSource",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDay",
+        "toType": "MeteoSwissRadarAsset",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarResult",
+        "toType": "MeteoSwissRadarDay",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarResult",
+        "toType": "MeteoSwissSource",
+        "sourcePath": "src/types/meteoSwiss.ts"
       },
       {
         "fromSymbol": "ZefixErrorDetails",

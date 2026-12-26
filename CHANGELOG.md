@@ -1,5 +1,19 @@
 # @ankhorage/data-sources
 
+## 2.8.0
+
+### Minor Changes
+
+- 30ffc52: Add credential-free MeteoSwiss data sources: SwissMetNet station discovery, station CSV retrieval
+  and mapping with observed times, source units and distinct missing, invalid and stale states, and
+  radar precipitation HDF5 asset discovery. Radar raster retrieval and decoding are not included.
+
+## 2.7.0
+
+### Minor Changes
+
+- 16c8bf7: Add read-only descriptors for geo.admin.ch REST feature discovery and WMS layers and for Canton of Zurich hydrometric station metadata, with mappers that keep source identifiers, CRS, units, and attribution.
+
 ## 2.6.22
 
 ### Patch Changes

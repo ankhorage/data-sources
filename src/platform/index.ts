@@ -1,4 +1,16 @@
 export * from '../discovery/index.js';
+export { createGeoAdminRestApi } from '../features/geodata/createGeoAdminRestApi.js';
+export { createGeoAdminWmsApi } from '../features/geodata/createGeoAdminWmsApi.js';
+export { createZurichHydrometricStationsApi } from '../features/geodata/createZurichHydrometricStationsApi.js';
+export { mapGeoAdminFeature } from '../features/geodata/mapGeoAdminFeature.js';
+export { mapZurichHydrometricStation } from '../features/geodata/mapZurichHydrometricStation.js';
+export { createMeteoSwissSmnFileRequest } from '../features/meteoswiss/createMeteoSwissSmnFileRequest.js';
+export { createMeteoSwissStacApi } from '../features/meteoswiss/createMeteoSwissStacApi.js';
+export { mapMeteoSwissParametersCsv } from '../features/meteoswiss/mapMeteoSwissParametersCsv.js';
+export { mapMeteoSwissRadarResult } from '../features/meteoswiss/mapMeteoSwissRadarResult.js';
+export { mapMeteoSwissSmnMetadataResult } from '../features/meteoswiss/mapMeteoSwissSmnMetadataResult.js';
+export { mapMeteoSwissSmnReadingsCsv } from '../features/meteoswiss/mapMeteoSwissSmnReadingsCsv.js';
+export { mapMeteoSwissSmnStationsResult } from '../features/meteoswiss/mapMeteoSwissSmnStationsResult.js';
 export { createOpenDataSwissCkanApi } from '../features/openDataSwiss/createOpenDataSwissCkanApi.js';
 export {
   mapOpenDataSwissDatasetResult,
@@ -26,6 +38,8 @@ export * from '../openapi/index.js';
 export * from '../packageInfo.js';
 export * from '../rest/index.js';
 export * from '../test-runner/index.js';
+export type * from '../types/geodata.js';
 export type * from '../types/lindasZefix.js';
+export type * from '../types/meteoSwiss.js';
 export type * from '../types/openDataSwiss.js';
 export type * from '../types/zefix.js';

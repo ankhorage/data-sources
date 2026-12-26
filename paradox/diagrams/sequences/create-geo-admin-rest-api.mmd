@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createGeoAdminRestApi as createGeoAdminRestApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createGeoAdminRestApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createGeoAdminRestApi: return

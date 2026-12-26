@@ -1,0 +1,21 @@
+sequenceDiagram
+  participant participant_isDataContractList as isDataContractList
+  participant participant_isDataContractRecord as isDataContractRecord
+  participant participant_mapMeteoSwissRadarResult as mapMeteoSwissRadarResult
+  participant participant_readNextCursor as readNextCursor
+  participant participant_readStacPage as readStacPage
+  participant participant_selectItems as selectItems
+  participant_mapMeteoSwissRadarResult->>participant_readStacPage: readStacPage()
+  participant_readStacPage->>participant_isDataContractRecord: isDataContractRecord()
+  participant_isDataContractRecord-->>participant_readStacPage: return
+  participant_readStacPage->>participant_selectItems: selectItems()
+  participant_selectItems-->>participant_readStacPage: return
+  participant_readStacPage->>participant_isDataContractList: isDataContractList()
+  participant_isDataContractList-->>participant_readStacPage: return
+  participant_readStacPage->>participant_readNextCursor: readNextCursor()
+  participant_readNextCursor->>participant_isDataContractList: isDataContractList()
+  participant_isDataContractList-->>participant_readNextCursor: return
+  participant_readNextCursor->>participant_isDataContractRecord: isDataContractRecord()
+  participant_isDataContractRecord-->>participant_readNextCursor: return
+  participant_readNextCursor-->>participant_readStacPage: return
+  participant_readStacPage-->>participant_mapMeteoSwissRadarResult: return
