@@ -1,4 +1,9 @@
 export * from './discovery/index.js';
+export { createDatalakesApi } from './features/datalakes/createDatalakesApi.js';
+export { mapDatalakesDatasetResult } from './features/datalakes/mapDatalakesDatasetResult.js';
+export { mapDatalakesLatestValueResult } from './features/datalakes/mapDatalakesLatestValueResult.js';
+export { mapDatalakesObservationResult } from './features/datalakes/mapDatalakesObservationResult.js';
+export { mapDatalakesVariableResult } from './features/datalakes/mapDatalakesVariableResult.js';
 export { createGeoAdminRestApi } from './features/geodata/createGeoAdminRestApi.js';
 export { createGeoAdminWmsApi } from './features/geodata/createGeoAdminWmsApi.js';
 export { createZurichHydrometricStationsApi } from './features/geodata/createZurichHydrometricStationsApi.js';
@@ -39,6 +44,7 @@ export * from './openapi/index.js';
 export * from './packageInfo.js';
 export * from './rest/index.js';
 export * from './test-runner/index.js';
+export type * from './types/datalakes.js';
 export type * from './types/geodata.js';
 export type * from './types/lindasZefix.js';
 export type * from './types/meteoSwiss.js';
