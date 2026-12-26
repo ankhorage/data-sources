@@ -48,6 +48,15 @@ graph LR
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
+  module_src_features_nawaTrend_constants_nawaTrend_ts["src/features/nawaTrend/constants/nawaTrend.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts["src/features/nawaTrend/createBafuNawaTrendApi.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts["src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts["src/features/nawaTrend/createBafuNawaTrendDataRequests.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts["src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts["src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts"]
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts["src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts"]
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts["src/features/nawaTrend/readBafuNawaTrendResponse.ts"]
+  module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts["src/features/nawaTrend/utils/createNawaTrendListFilter.ts"]
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts["src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"]
   module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts["src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"]
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
@@ -87,6 +96,7 @@ graph LR
   module_src_test_runner_serialization_ts["src/test-runner/serialization.ts"]
   module_src_test_runner_types_ts["src/test-runner/types.ts"]
   module_src_types_bafu_ts["src/types/bafu.ts"]
+  module_src_types_bafuNawaTrend_ts["src/types/bafuNawaTrend.ts"]
   module_src_types_datalakes_ts["src/types/datalakes.ts"]
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
@@ -105,6 +115,40 @@ graph LR
   export_BafuLiveObservation -.-> export_BafuUnit
   export_BafuLiveObservationsInput["BafuLiveObservationsInput"]
   module_src_types_bafu_ts --> export_BafuLiveObservationsInput
+  export_BafuNawaTrendAttribution["BafuNawaTrendAttribution"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendAttribution
+  export_BafuNawaTrendCsvInput["BafuNawaTrendCsvInput"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendCsvInput
+  export_BafuNawaTrendDataInput["BafuNawaTrendDataInput"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendDataInput
+  export_BafuNawaTrendDataset["BafuNawaTrendDataset"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendDataset
+  export_BafuNawaTrendMeasurement["BafuNawaTrendMeasurement"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendMeasurement
+  export_BafuNawaTrendMeasurementResult["BafuNawaTrendMeasurementResult"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendMeasurementResult
+  export_BafuNawaTrendMeasurementResult -.-> export_BafuNawaTrendAttribution
+  export_BafuNawaTrendMeasurementResult -.-> export_BafuNawaTrendMeasurement
+  export_BafuNawaTrendMeasurementResult -.-> export_BafuNawaTrendValue
+  export_BafuNawaTrendParameter["BafuNawaTrendParameter"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendParameter
+  export_BafuNawaTrendParametersInput["BafuNawaTrendParametersInput"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendParametersInput
+  export_BafuNawaTrendRequest["BafuNawaTrendRequest"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendRequest
+  export_BafuNawaTrendResponse["BafuNawaTrendResponse"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendResponse
+  export_BafuNawaTrendRows["BafuNawaTrendRows"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendRows
+  export_BafuNawaTrendRows -.-> export_BafuNawaTrendMeasurement
+  export_BafuNawaTrendRows -.-> export_BafuNawaTrendParameter
+  export_BafuNawaTrendRows -.-> export_BafuNawaTrendStation
+  export_BafuNawaTrendStation["BafuNawaTrendStation"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendStation
+  export_BafuNawaTrendStationsInput["BafuNawaTrendStationsInput"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendStationsInput
+  export_BafuNawaTrendValue["BafuNawaTrendValue"]
+  module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendValue
   export_BafuObservation["BafuObservation"]
   module_src_types_bafu_ts --> export_BafuObservation
   export_BafuObservation -.-> export_BafuParameter
@@ -143,6 +187,23 @@ graph LR
   module_src_features_bafu_createBafuLiveObservationsRequest_ts --> export_createBafuLiveObservationsRequest
   export_createBafuLiveObservationsRequest -.-> export_BafuLiveObservationsInput
   export_createBafuLiveObservationsRequest -.-> export_BafuRequest
+  export_createBafuNawaTrendApi["createBafuNawaTrendApi"]
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> export_createBafuNawaTrendApi
+  export_createBafuNawaTrendCsvUrl["createBafuNawaTrendCsvUrl"]
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts --> export_createBafuNawaTrendCsvUrl
+  export_createBafuNawaTrendCsvUrl -.-> export_BafuNawaTrendCsvInput
+  export_createBafuNawaTrendDataRequests["createBafuNawaTrendDataRequests"]
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> export_createBafuNawaTrendDataRequests
+  export_createBafuNawaTrendDataRequests -.-> export_BafuNawaTrendDataInput
+  export_createBafuNawaTrendDataRequests -.-> export_BafuNawaTrendRequest
+  export_createBafuNawaTrendParametersRequest["createBafuNawaTrendParametersRequest"]
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> export_createBafuNawaTrendParametersRequest
+  export_createBafuNawaTrendParametersRequest -.-> export_BafuNawaTrendParametersInput
+  export_createBafuNawaTrendParametersRequest -.-> export_BafuNawaTrendRequest
+  export_createBafuNawaTrendStationsRequest["createBafuNawaTrendStationsRequest"]
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> export_createBafuNawaTrendStationsRequest
+  export_createBafuNawaTrendStationsRequest -.-> export_BafuNawaTrendRequest
+  export_createBafuNawaTrendStationsRequest -.-> export_BafuNawaTrendStationsInput
   export_createBafuStationMetadataRequest["createBafuStationMetadataRequest"]
   module_src_features_bafu_createBafuStationMetadataRequest_ts --> export_createBafuStationMetadataRequest
   export_createBafuStationMetadataRequest -.-> export_BafuRequest
@@ -442,6 +503,10 @@ graph LR
   module_src_features_bafu_mapBafuLiveObservationsResult_ts --> export_mapBafuLiveObservationsResult
   export_mapBafuLiveObservationsResult -.-> export_BafuLiveObservation
   export_mapBafuLiveObservationsResult -.-> export_BafuObservationsResult
+  export_mapBafuNawaTrendMeasurement["mapBafuNawaTrendMeasurement"]
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts --> export_mapBafuNawaTrendMeasurement
+  export_mapBafuNawaTrendMeasurement -.-> export_BafuNawaTrendMeasurement
+  export_mapBafuNawaTrendMeasurement -.-> export_BafuNawaTrendMeasurementResult
   export_mapBafuStationMetadataResult["mapBafuStationMetadataResult"]
   module_src_features_bafu_mapBafuStationMetadataResult_ts --> export_mapBafuStationMetadataResult
   export_mapBafuStationMetadataResult -.-> export_BafuStationsResult
@@ -650,6 +715,10 @@ graph LR
   module_src_types_openDataSwiss_ts --> export_OpenDataSwissTemporal
   export_OpenDataSwissText["OpenDataSwissText"]
   module_src_types_openDataSwiss_ts --> export_OpenDataSwissText
+  export_readBafuNawaTrendResponse["readBafuNawaTrendResponse"]
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts --> export_readBafuNawaTrendResponse
+  export_readBafuNawaTrendResponse -.-> export_BafuNawaTrendResponse
+  export_readBafuNawaTrendResponse -.-> export_BafuNawaTrendRows
   export_ResolvedFlowApiOperation["ResolvedFlowApiOperation"]
   module_src_flow_types_ts --> export_ResolvedFlowApiOperation
   export_SUPPORTED_API_ORIGINS["SUPPORTED_API_ORIGINS"]

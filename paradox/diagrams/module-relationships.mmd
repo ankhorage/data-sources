@@ -48,6 +48,15 @@ graph LR
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
+  module_src_features_nawaTrend_constants_nawaTrend_ts["src/features/nawaTrend/constants/nawaTrend.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts["src/features/nawaTrend/createBafuNawaTrendApi.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts["src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts["src/features/nawaTrend/createBafuNawaTrendDataRequests.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts["src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts"]
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts["src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts"]
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts["src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts"]
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts["src/features/nawaTrend/readBafuNawaTrendResponse.ts"]
+  module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts["src/features/nawaTrend/utils/createNawaTrendListFilter.ts"]
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts["src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"]
   module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts["src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"]
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
@@ -87,6 +96,7 @@ graph LR
   module_src_test_runner_serialization_ts["src/test-runner/serialization.ts"]
   module_src_test_runner_types_ts["src/test-runner/types.ts"]
   module_src_types_bafu_ts["src/types/bafu.ts"]
+  module_src_types_bafuNawaTrend_ts["src/types/bafuNawaTrend.ts"]
   module_src_types_datalakes_ts["src/types/datalakes.ts"]
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
@@ -204,6 +214,25 @@ graph LR
   module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_flow_dataContractGuards_ts
   module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_utils_readStacPage_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_nawaTrend_constants_nawaTrend_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> module_src_graphql_index_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts --> module_src_types_bafuNawaTrend_ts
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts --> module_src_rest_index_ts
   module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> module_src_types_openDataSwiss_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_features_zefix_createLindasZefixOpenDataApi_ts

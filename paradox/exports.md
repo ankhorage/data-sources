@@ -47,6 +47,203 @@ Kind: `unknown`
 Module: `src/types/bafu.ts`
 Source: `src/types/bafu.ts:35:1`
 
+## BafuNawaTrendAttribution
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:112:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| author | property | `string` | yes |  |
+| license | property | `string` | yes |  |
+| termsUrl | property | `string` | yes |  |
+| title | property | `string` | yes |  |
+| url | property | `string` | yes |  |
+
+## BafuNawaTrendCsvInput
+
+Kind: `unknown`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:103:1`
+
+## BafuNawaTrendDataInput
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:67:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| from | property | `string` | yes |  |
+| laboratories | property | `readonly string[] \| undefined` | no |  |
+| parameterIds | property | `readonly string[] \| undefined` | no |  |
+| samplingTypes | property | `readonly string[] \| undefined` | no |  |
+| stationIds | property | `readonly string[] \| undefined` | no |  |
+| to | property | `string` | yes |  |
+| windowDays | property | `number \| undefined` | no |  |
+
+## BafuNawaTrendDataset
+
+Kind: `unknown`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:64:1`
+
+## BafuNawaTrendMeasurement
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:4:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| determinationLimit | property | `string \| null` | yes |  |
+| deviceMethod | property | `string \| null` | yes |  |
+| laboratory | property | `string \| null` | yes |  |
+| measuredParameter | property | `string \| null` | yes |  |
+| measuredValue | property | `string \| null` | yes |  |
+| measuredValueRemark | property | `string \| null` | yes |  |
+| measurementUncertainty | property | `string \| null` | yes |  |
+| measurementUncertaintyAbsoluteRelative | property | `string \| null` | yes |  |
+| naquaSamplingDate | property | `string \| null` | yes |  |
+| naquaSamplingTime | property | `string \| null` | yes |  |
+| nawaDetectionLimit | property | `string \| null` | yes |  |
+| nawaSamplingDurationHours | property | `string \| null` | yes |  |
+| nawaSamplingEndTs | property | `string \| null` | yes |  |
+| nawaSamplingStartTs | property | `string \| null` | yes |  |
+| samplingLocation | property | `string \| null` | yes |  |
+| samplingType | property | `string \| null` | yes |  |
+| stationId | property | `string \| null` | yes |  |
+| stationName | property | `string \| null` | yes |  |
+| surveyFieldLab | property | `string \| null` | yes |  |
+| unit | property | `string \| null` | yes |  |
+
+## BafuNawaTrendMeasurementResult
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:130:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| attribution | property | `BafuNawaTrendAttribution` | yes |  |
+| provider | property | `"bafu-nawa-trend"` | yes |  |
+| value | property | `BafuNawaTrendValue` | yes |  |
+| wire | property | `BafuNawaTrendMeasurement` | yes |  |
+
+## BafuNawaTrendParameter
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:46:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| casI | property | `string \| null` | yes |  |
+| casIi | property | `string \| null` | yes |  |
+| frenchDesignation | property | `string \| null` | yes |  |
+| germanDesignation | property | `string \| null` | yes |  |
+| inchikey | property | `string \| null` | yes |  |
+| molarMassGMol | property | `string \| null` | yes |  |
+| parameterGroup | property | `string \| null` | yes |  |
+| parameterId | property | `string \| null` | yes |  |
+
+## BafuNawaTrendParametersInput
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:85:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| parameterGroups | property | `readonly string[] \| undefined` | no |  |
+| parameterIds | property | `readonly string[] \| undefined` | no |  |
+
+## BafuNawaTrendRequest
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:90:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ExternalGraphQlApiDefinition` | yes |  |
+| endpointId | property | `"graphql"` | yes |  |
+| operationId | property | `"measurements.list" \| "parameters.list" \| "stations.list"` | yes |  |
+| values | property | `{ readonly variables: { readonly where?: Readonly<Record<string, Readonly<Record<string, readonly string[] \| string>>>>; }; }` | yes |  |
+
+## BafuNawaTrendResponse
+
+Kind: `unknown`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:107:1`
+
+## BafuNawaTrendRows
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:58:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `BafuNawaTrendMeasurement` | yes |  |
+| parameters | property | `BafuNawaTrendParameter` | yes |  |
+| stations | property | `BafuNawaTrendStation` | yes |  |
+
+## BafuNawaTrendStation
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:34:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| canton | property | `string \| null` | yes |  |
+| id | property | `string \| null` | yes |  |
+| name | property | `string \| null` | yes |  |
+| predecessor | property | `string \| null` | yes |  |
+| successor | property | `string \| null` | yes |  |
+| waterBodyName | property | `string \| null` | yes |  |
+| xCoordinateLv95 | property | `string \| null` | yes |  |
+| yCoordinateLv95 | property | `string \| null` | yes |  |
+
+## BafuNawaTrendStationsInput
+
+Kind: `type`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:80:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cantons | property | `readonly string[] \| undefined` | no |  |
+| stationIds | property | `readonly string[] \| undefined` | no |  |
+
+## BafuNawaTrendValue
+
+Kind: `unknown`
+Module: `src/types/bafuNawaTrend.ts`
+Source: `src/types/bafuNawaTrend.ts:125:1`
+
 ## BafuObservation
 
 Kind: `type`
@@ -238,6 +435,87 @@ trails the live feed.
 - `(input: BafuLiveObservationsInput) => BafuRequest`
   - input: `BafuLiveObservationsInput`
   - returns: `BafuRequest`
+
+## createBafuNawaTrendApi
+
+Kind: `function`
+Module: `src/features/nawaTrend/createBafuNawaTrendApi.ts`
+Source: `src/features/nawaTrend/createBafuNawaTrendApi.ts:20:1`
+
+Creates the public, read-only GraphQL descriptor for the BAFU NAWA Trend water-quality datasets:
+measurements, station register and parameter register. No credential is required.
+
+The documents send no `limit`, so the provider rejects a result above 10,000 rows. An explicit
+`limit` would silently cut the result instead.
+
+### Signatures
+
+- `() => ExternalGraphQlApiDefinition`
+  - returns: `ExternalGraphQlApiDefinition`
+
+## createBafuNawaTrendCsvUrl
+
+Kind: `function`
+Module: `src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts`
+Source: `src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts:12:1`
+
+Creates the URL of an official prepared CSV file, the alternative to GraphQL for bulk retrieval.
+
+`version` is a published folder such as `v2026-12-07`; the descriptor's `csvListingUrl` metadata
+lists them. A data file holds the samples whose sampling ended in `year`, in Swiss time. CSV column
+names are English snake case and therefore differ from the GraphQL field names.
+
+### Signatures
+
+- `(input: BafuNawaTrendCsvInput) => string`
+  - input: `BafuNawaTrendCsvInput`
+  - returns: `string`
+
+## createBafuNawaTrendDataRequests
+
+Kind: `function`
+Module: `src/features/nawaTrend/createBafuNawaTrendDataRequests.ts`
+Source: `src/features/nawaTrend/createBafuNawaTrendDataRequests.ts:13:1`
+
+Creates consecutive, bounded measurement requests covering sampling end timestamps in
+`[from, to)`. Run them sequentially with the generic endpoint executor and concatenate the rows.
+
+The provider rejects a window with more than 10,000 rows; reduce `windowDays` or narrow the
+selection then. Filtering uses the sampling end because grab samples have no start timestamp.
+
+### Signatures
+
+- `(input: BafuNawaTrendDataInput) => readonly BafuNawaTrendRequest[]`
+  - input: `BafuNawaTrendDataInput`
+  - returns: `readonly BafuNawaTrendRequest[]`
+
+## createBafuNawaTrendParametersRequest
+
+Kind: `function`
+Module: `src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts`
+Source: `src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts:10:1`
+
+Creates a parameter register request, optionally selected by parameter ID or group.
+
+### Signatures
+
+- `(input?: BafuNawaTrendParametersInput) => BafuNawaTrendRequest`
+  - input: `BafuNawaTrendParametersInput` (optional)
+  - returns: `BafuNawaTrendRequest`
+
+## createBafuNawaTrendStationsRequest
+
+Kind: `function`
+Module: `src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts`
+Source: `src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts:10:1`
+
+Creates a station register request, optionally selected by station ID or canton code.
+
+### Signatures
+
+- `(input?: BafuNawaTrendStationsInput) => BafuNawaTrendRequest`
+  - input: `BafuNawaTrendStationsInput` (optional)
+  - returns: `BafuNawaTrendRequest`
 
 ## createBafuStationMetadataRequest
 
@@ -1757,6 +2035,22 @@ A value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller own
   - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
   - returns: `DataSourceDiagnosticResult<BafuObservationsResult<BafuLiveObservation>>`
 
+## mapBafuNawaTrendMeasurement
+
+Kind: `function`
+Module: `src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts`
+Source: `src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts:14:1`
+
+Maps one measurement row into a result that keeps the raw row and its attribution.
+
+A non-detect is never turned into zero, and no result states anything about safety or compliance.
+
+### Signatures
+
+- `(wire: BafuNawaTrendMeasurement) => BafuNawaTrendMeasurementResult`
+  - wire: `BafuNawaTrendMeasurement`
+  - returns: `BafuNawaTrendMeasurementResult`
+
 ## mapBafuStationMetadataResult
 
 Kind: `function`
@@ -2719,6 +3013,24 @@ Source: `src/types/openDataSwiss.ts:36:1`
 Kind: `unknown`
 Module: `src/types/openDataSwiss.ts`
 Source: `src/types/openDataSwiss.ts:20:1`
+
+## readBafuNawaTrendResponse
+
+Kind: `function`
+Module: `src/features/nawaTrend/readBafuNawaTrendResponse.ts`
+Source: `src/features/nawaTrend/readBafuNawaTrendResponse.ts:17:1`
+
+Reads the rows of one NAWA Trend response body, the `data` of a successful endpoint result.
+
+The provider reports failures such as the 10,000-row rejection with HTTP status 200, so a body with
+GraphQL errors or an unexpected shape is a failure and never an empty result.
+
+### Signatures
+
+- `(dataset: Dataset, body: import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined) => BafuNawaTrendResponse<BafuNawaTrendRows[Dataset]>`
+  - body: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
+  - dataset: `Dataset`
+  - returns: `BafuNawaTrendResponse<BafuNawaTrendRows[Dataset]>`
 
 ## ResolvedFlowApiOperation
 

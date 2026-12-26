@@ -187,6 +187,773 @@
     "structuredRows": []
   },
   {
+    "name": "BafuNawaTrendAttribution",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 112,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "author",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "license",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "termsUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendCsvInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 103,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendDataInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 67,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "from",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "laboratories",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameterIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "samplingTypes",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "stationIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "to",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "windowDays",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendDataset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 64,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendMeasurement",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "determinationLimit",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "deviceMethod",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "laboratory",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "measuredParameter",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "measuredValue",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "measuredValueRemark",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "measurementUncertainty",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "measurementUncertaintyAbsoluteRelative",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "naquaSamplingDate",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "naquaSamplingTime",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nawaDetectionLimit",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nawaSamplingDurationHours",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nawaSamplingEndTs",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nawaSamplingStartTs",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "samplingLocation",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "samplingType",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stationId",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stationName",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "surveyFieldLab",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendMeasurementResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 130,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendAttribution",
+      "BafuNawaTrendMeasurement",
+      "BafuNawaTrendValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attribution",
+        "kind": "property",
+        "type": "BafuNawaTrendAttribution",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"bafu-nawa-trend\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "BafuNawaTrendValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "BafuNawaTrendMeasurement",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 46,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "casI",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "casIi",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "frenchDesignation",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "germanDesignation",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "inchikey",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "molarMassGMol",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameterGroup",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameterId",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendParametersInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 85,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "parameterGroups",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameterIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendRequest",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 90,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "api",
+        "kind": "property",
+        "type": "ExternalGraphQlApiDefinition",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "endpointId",
+        "kind": "property",
+        "type": "\"graphql\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operationId",
+        "kind": "property",
+        "type": "\"measurements.list\" | \"parameters.list\" | \"stations.list\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "{ readonly variables: { readonly where?: Readonly<Record<string, Readonly<Record<string, readonly string[] | string>>>>; }; }",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendResponse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 107,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendRows",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 58,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendMeasurement",
+      "BafuNawaTrendParameter",
+      "BafuNawaTrendStation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "BafuNawaTrendMeasurement",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "BafuNawaTrendParameter",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stations",
+        "kind": "property",
+        "type": "BafuNawaTrendStation",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendStation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 34,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "canton",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "predecessor",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "successor",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "waterBodyName",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "xCoordinateLv95",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "yCoordinateLv95",
+        "kind": "property",
+        "type": "string | null",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendStationsInput",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 80,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cantons",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "stationIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "BafuNawaTrendValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/bafuNawaTrend.ts",
+    "sourceLocation": {
+      "filePath": "src/types/bafuNawaTrend.ts",
+      "line": 125,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "BafuObservation",
     "title": null,
     "description": null,
@@ -814,6 +1581,190 @@
           }
         ],
         "returnType": "BafuRequest",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuNawaTrendApi",
+    "title": null,
+    "description": "Creates the public, read-only GraphQL descriptor for the BAFU NAWA Trend water-quality datasets:\nmeasurements, station register and parameter register. No credential is required.\n\nThe documents send no `limit`, so the provider rejects a result above 10,000 rows. An explicit\n`limit` would silently cut the result instead.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/createBafuNawaTrendApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/createBafuNawaTrendApi.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalGraphQlApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalGraphQlApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuNawaTrendCsvUrl",
+    "title": null,
+    "description": "Creates the URL of an official prepared CSV file, the alternative to GraphQL for bulk retrieval.\n\n`version` is a published folder such as `v2026-12-07`; the descriptor's `csvListingUrl` metadata\nlists them. A data file holds the samples whose sampling ended in `year`, in Swiss time. CSV column\nnames are English snake case and therefore differ from the GraphQL field names.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendCsvInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input: BafuNawaTrendCsvInput) => string",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuNawaTrendCsvInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "string",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuNawaTrendDataRequests",
+    "title": null,
+    "description": "Creates consecutive, bounded measurement requests covering sampling end timestamps in\n`[from, to)`. Run them sequentially with the generic endpoint executor and concatenate the rows.\n\nThe provider rejects a window with more than 10,000 rows; reduce `windowDays` or narrow the\nselection then. Filtering uses the sampling end because grab samples have no start timestamp.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/createBafuNawaTrendDataRequests.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/createBafuNawaTrendDataRequests.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendDataInput",
+      "BafuNawaTrendRequest"
+    ],
+    "signatures": [
+      {
+        "label": "(input: BafuNawaTrendDataInput) => readonly BafuNawaTrendRequest[]",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuNawaTrendDataInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly BafuNawaTrendRequest[]",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuNawaTrendParametersRequest",
+    "title": null,
+    "description": "Creates a parameter register request, optionally selected by parameter ID or group.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendParametersInput",
+      "BafuNawaTrendRequest"
+    ],
+    "signatures": [
+      {
+        "label": "(input?: BafuNawaTrendParametersInput) => BafuNawaTrendRequest",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuNawaTrendParametersInput",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "BafuNawaTrendRequest",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createBafuNawaTrendStationsRequest",
+    "title": null,
+    "description": "Creates a station register request, optionally selected by station ID or canton code.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendRequest",
+      "BafuNawaTrendStationsInput"
+    ],
+    "signatures": [
+      {
+        "label": "(input?: BafuNawaTrendStationsInput) => BafuNawaTrendRequest",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "BafuNawaTrendStationsInput",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "BafuNawaTrendRequest",
         "returnDescription": null
       }
     ],
@@ -5938,6 +6889,45 @@
     "structuredRows": []
   },
   {
+    "name": "mapBafuNawaTrendMeasurement",
+    "title": null,
+    "description": "Maps one measurement row into a result that keeps the raw row and its attribution.\n\nA non-detect is never turned into zero, and no result states anything about safety or compliance.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendMeasurement",
+      "BafuNawaTrendMeasurementResult"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: BafuNawaTrendMeasurement) => BafuNawaTrendMeasurementResult",
+        "parameters": [
+          {
+            "name": "wire",
+            "type": "BafuNawaTrendMeasurement",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "BafuNawaTrendMeasurementResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "mapBafuStationMetadataResult",
     "title": null,
     "description": "Maps a station-metadata response into stations with stable numbers and source attribution.",
@@ -9228,6 +10218,51 @@
     ],
     "relatedSymbols": [],
     "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "readBafuNawaTrendResponse",
+    "title": null,
+    "description": "Reads the rows of one NAWA Trend response body, the `data` of a successful endpoint result.\n\nThe provider reports failures such as the 10,000-row rejection with HTTP status 200, so a body with\nGraphQL errors or an unexpected shape is a failure and never an empty result.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/nawaTrend/readBafuNawaTrendResponse.ts",
+    "sourceLocation": {
+      "filePath": "src/features/nawaTrend/readBafuNawaTrendResponse.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "BafuNawaTrendResponse",
+      "BafuNawaTrendRows"
+    ],
+    "signatures": [
+      {
+        "label": "(dataset: Dataset, body: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => BafuNawaTrendResponse<BafuNawaTrendRows[Dataset]>",
+        "parameters": [
+          {
+            "name": "body",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "dataset",
+            "type": "Dataset",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "BafuNawaTrendResponse<BafuNawaTrendRows[Dataset]>",
+        "returnDescription": null
+      }
+    ],
     "members": [],
     "structuredRows": []
   },

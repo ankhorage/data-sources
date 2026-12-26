@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_diagnostic as diagnostic
+  participant participant_property as property
+  participant participant_readBafuNawaTrendResponse as readBafuNawaTrendResponse
+  participant_readBafuNawaTrendResponse->>participant_property: property()
+  participant_property-->>participant_readBafuNawaTrendResponse: return
+  participant_readBafuNawaTrendResponse->>participant_diagnostic: diagnostic()
+  participant_diagnostic-->>participant_readBafuNawaTrendResponse: return

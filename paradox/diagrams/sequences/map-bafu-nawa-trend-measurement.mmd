@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_mapBafuNawaTrendMeasurement as mapBafuNawaTrendMeasurement
+  participant participant_readValue as readValue
+  participant_mapBafuNawaTrendMeasurement->>participant_readValue: readValue()
+  participant_readValue-->>participant_mapBafuNawaTrendMeasurement: return

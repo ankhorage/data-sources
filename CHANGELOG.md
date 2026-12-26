@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.12.0
+
+### Minor Changes
+
+- fe59293: Add the public BAFU NAWA Trend water-quality source: a GraphQL descriptor for measurements, stations and parameters, bounded sampling-window requests, official CSV file URLs, and response and value readers that keep non-detects, gaps and source attribution intact.
+
 ## 2.11.0
 
 ### Minor Changes

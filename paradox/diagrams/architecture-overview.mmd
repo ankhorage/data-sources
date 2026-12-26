@@ -211,6 +211,43 @@ graph TD
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
   package__ankhorage_data_sources -.-> module_src_features_meteoswiss_utils_readStacPage_ts
   module_src_features_meteoswiss_utils_readStacPage_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_nawaTrend_constants_nawaTrend_ts["src/features/nawaTrend/constants/nawaTrend.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_constants_nawaTrend_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts["src/features/nawaTrend/createBafuNawaTrendApi.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> module_src_graphql_index_ts
+  module_src_features_nawaTrend_createBafuNawaTrendApi_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts["src/features/nawaTrend/createBafuNawaTrendCsvUrl.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendCsvUrl_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts["src/features/nawaTrend/createBafuNawaTrendDataRequests.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
+  module_src_features_nawaTrend_createBafuNawaTrendDataRequests_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts["src/features/nawaTrend/createBafuNawaTrendParametersRequest.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
+  module_src_features_nawaTrend_createBafuNawaTrendParametersRequest_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts["src/features/nawaTrend/createBafuNawaTrendStationsRequest.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> module_src_features_nawaTrend_createBafuNawaTrendApi_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
+  module_src_features_nawaTrend_createBafuNawaTrendStationsRequest_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts["src/features/nawaTrend/mapBafuNawaTrendMeasurement.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_mapBafuNawaTrendMeasurement_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts["src/features/nawaTrend/readBafuNawaTrendResponse.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_readBafuNawaTrendResponse_ts
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts --> module_src_features_nawaTrend_constants_nawaTrend_ts
+  module_src_features_nawaTrend_readBafuNawaTrendResponse_ts --> module_src_types_bafuNawaTrend_ts
+  module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts["src/features/nawaTrend/utils/createNawaTrendListFilter.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_nawaTrend_utils_createNawaTrendListFilter_ts
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts["src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"]
   package__ankhorage_data_sources -.-> module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts --> module_src_rest_index_ts
@@ -341,6 +378,8 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_test_runner_types_ts
   module_src_types_bafu_ts["src/types/bafu.ts"]
   package__ankhorage_data_sources -.-> module_src_types_bafu_ts
+  module_src_types_bafuNawaTrend_ts["src/types/bafuNawaTrend.ts"]
+  package__ankhorage_data_sources -.-> module_src_types_bafuNawaTrend_ts
   module_src_types_datalakes_ts["src/types/datalakes.ts"]
   package__ankhorage_data_sources -.-> module_src_types_datalakes_ts
   module_src_types_geodata_ts["src/types/geodata.ts"]
