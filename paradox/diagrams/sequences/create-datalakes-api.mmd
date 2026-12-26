@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createDatalakesApi as createDatalakesApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createDatalakesApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createDatalakesApi: return

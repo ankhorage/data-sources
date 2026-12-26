@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_deriveDatalakesFreshness as deriveDatalakesFreshness
+  participant participant_mapDatalakesObservationResult as mapDatalakesObservationResult
+  participant_mapDatalakesObservationResult->>participant_deriveDatalakesFreshness: deriveDatalakesFreshness()
+  participant_deriveDatalakesFreshness-->>participant_mapDatalakesObservationResult: return

@@ -39,6 +39,35 @@
     "structuredRows": []
   },
   {
+    "name": "createDatalakesApi",
+    "title": null,
+    "description": "Create the portable, read-only Eawag Datalakes descriptor for dataset discovery and downloads.\n\nPublic datasets need no credential. Embargoed downloads require a provider password or API key\nand are deliberately not described here. Licenses and citations apply per dataset.\n\nThe published documentation names the file-list filter `dataset_id`, but the service ignores it\nand returns every file; the descriptor uses the `datasets_id` filter that the service and the\nofficial Datalakes web application apply.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/createDatalakesApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/createDatalakesApi.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createFlowApiOperationOwner",
     "title": null,
     "description": "Projects one server-resolved API operation into a credential-free Flow capability descriptor.\n\nThe projection retains only typed public declarations. It never copies unclassified metadata,\nURLs, credentials, defaults, headers, cookies, or executable values.",
@@ -73,6 +102,64 @@
           }
         ],
         "returnType": "FlowApiOperationOwner",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createGeoAdminRestApi",
+    "title": null,
+    "description": "Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.\n\nFeature operations default to GeoJSON in EPSG:4326. The provider limits these services to\ninteractive use: one query at a time, never a sweep over bounding boxes to export a layer.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/geodata/createGeoAdminRestApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/geodata/createGeoAdminRestApi.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createGeoAdminWmsApi",
+    "title": null,
+    "description": "Create the public, read-only geo.admin.ch WMS descriptor for layer discovery and map images.\n\nWMS output is visual map context, never measurement data. Responses are XML or binary images, so\na host loads a `map.get` image from the built request URL instead of reading it as a data payload.\nIn WMS 1.3.0 the `EPSG:4326` bounding box uses latitude-longitude axis order.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/geodata/createGeoAdminWmsApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/geodata/createGeoAdminWmsApi.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
         "returnDescription": null
       }
     ],
@@ -255,6 +342,73 @@
     "structuredRows": []
   },
   {
+    "name": "createMeteoSwissSmnFileRequest",
+    "title": null,
+    "description": "Create the request that retrieves one discovered SwissMetNet CSV asset through the existing\nendpoint executor. The response text is available as `response.bodyText`.\n\nMeteoSwiss encodes CSV files as Windows-1252, so the injected fetch must decode the body with\nthat encoding to preserve units and station metadata.\n\nOnly SwissMetNet CSV assets are accepted: the executor reads text and cannot retrieve binary\nradar HDF5 files without corrupting them.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissAsset"
+    ],
+    "signatures": [
+      {
+        "label": "(asset: MeteoSwissAsset) => { readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }",
+        "parameters": [
+          {
+            "name": "asset",
+            "type": "MeteoSwissAsset",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "{ readonly api: ExternalRestApiDefinition; readonly endpointId: string; readonly operationId: string; }",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createMeteoSwissStacApi",
+    "title": null,
+    "description": "Create the portable, credential-free MeteoSwiss STAC descriptor for SwissMetNet station and\nradar precipitation asset discovery.\n\nEvery operation accepts an optional `if-none-match` value. The existing executor reports the\nresulting `304 Not Modified` as an `http-error` diagnostic with response status 304.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createOpenApiDiscoveryCandidates",
     "title": null,
     "description": "Creates the ordered, deduplicated URLs probed during OpenAPI discovery.",
@@ -297,6 +451,35 @@
     "structuredRows": []
   },
   {
+    "name": "createOpenDataSwissCkanApi",
+    "title": null,
+    "description": "Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.\n\nThe descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are\nanonymous reads, so no credential reference is attached and no metadata write action exists.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createZefixPublicRestApi",
     "title": null,
     "description": "Create the portable Zefix PublicREST descriptor for company search, UID lookup, and legal forms.\n\nThe descriptor holds only the Basic credential reference. A trusted host must resolve that\nreference before the existing endpoint executor sends a request; credentials never belong in\nthis API definition or in a client bundle.",
@@ -307,6 +490,35 @@
     "modulePath": "src/features/zefix/createZefixPublicRestApi.ts",
     "sourceLocation": {
       "filePath": "src/features/zefix/createZefixPublicRestApi.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createZurichHydrometricStationsApi",
+    "title": null,
+    "description": "Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.\n\nThe WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to\nEPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95\ngeometry.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
       "line": 12,
       "column": 1
     },
@@ -338,6 +550,1493 @@
       "filePath": "src/packageInfo.ts",
       "line": 8,
       "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesAttribution",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 150,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesOrganisation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "citation",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasetUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "datasource",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "organisation",
+        "kind": "property",
+        "type": "DatalakesOrganisation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sourceUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDataKind",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 143,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDataset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "citation",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasource",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasourcelink",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "embargo",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "lakes_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "licenses_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "liveconnect",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "monitor",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "organisations_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "origin",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDatasetParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 41,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasets_id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "detail",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameters_id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parseparameter",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sensors_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDatasetResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 176,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDataset",
+      "DatalakesDatasetSummary"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesDataset",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDatasetSummary",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 158,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesAttribution",
+      "DatalakesDataKind",
+      "DatalakesFreshness",
+      "DatalakesLake",
+      "DatalakesLicense",
+      "DatalakesTimeSpan"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "access",
+        "kind": "property",
+        "type": "\"unknown\" | \"open\" | \"restricted\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "attribution",
+        "kind": "property",
+        "type": "DatalakesAttribution",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataKind",
+        "kind": "property",
+        "type": "DatalakesDataKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "depthRangeMeters",
+        "kind": "property",
+        "type": "{ readonly max: number; readonly min: number; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lake",
+        "kind": "property",
+        "type": "DatalakesLake | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "license",
+        "kind": "property",
+        "type": "DatalakesLicense | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "live",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "maxAgeSeconds",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "position",
+        "kind": "property",
+        "type": "{ readonly latitude: number; readonly longitude: number; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeSpan",
+        "kind": "property",
+        "type": "DatalakesTimeSpan",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDownload",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 112,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDownloadParameter",
+      "DatalakesWireValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "Readonly<Record<string, DatalakesWireValue>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "{ readonly file_id: number; readonly id: number; readonly end?: null | string; readonly start?: null | string; readonly title?: string; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "format_version",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "Readonly<Record<string, DatalakesDownloadParameter>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "time_encoding",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDownloadParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 103,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "is_time",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "netcdf_name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesFile",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 55,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "datasets_id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filelineage",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filelink",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filetype",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesFreshness",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 141,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLake",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 76,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLatestValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 127,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "time",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "string | number | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLatestValueResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 225,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetSummary",
+      "DatalakesFreshness",
+      "DatalakesLatestValue",
+      "DatalakesValue",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observedAt",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "DatalakesValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesLatestValue",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLicense",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 70,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesObservationResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 214,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetSummary",
+      "DatalakesDownload",
+      "DatalakesFreshness",
+      "DatalakesObservationSeries",
+      "DatalakesTimeSpan"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fileId",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "series",
+        "kind": "property",
+        "type": "readonly DatalakesObservationSeries[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timeEncoding",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeSpan",
+        "kind": "property",
+        "type": "DatalakesTimeSpan",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesDownload",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesObservationSeries",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 204,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesValueSeries",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "isTime",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sourceName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "DatalakesValueSeries",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesOrganisation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 81,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 87,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cfname",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesSensor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 93,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accuracy",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "manufacturer",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesTimeSpan",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 145,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "end",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "start",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 133,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesValueSeries",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 138,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesVariable",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 182,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesSensor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "datasetId",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "detail",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameterId",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "qualifiesVariableId",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "role",
+        "kind": "property",
+        "type": "\"quality-flag\" | \"time\" | \"value\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sensor",
+        "kind": "property",
+        "type": "DatalakesSensor | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sourceName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesVariableResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 198,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetParameter",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesDatasetParameter",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesWireValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 101,
+      "column": 1
     },
     "exportPaths": [
       "src/index.ts"
@@ -1720,6 +3419,211 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "GeoAdminFeature",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "featureId",
+        "kind": "property",
+        "type": "string | number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "geometry",
+        "kind": "property",
+        "type": "import(\"@ankhorage/contracts/dist/serializable\").SerializableValue | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "layerBodId",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "layerName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "properties",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue>> | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GeoAdminFeatureResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 25,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GeoAdminFeature"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attribution",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "crs",
+        "kind": "property",
+        "type": "\"EPSG:2056\" | \"EPSG:3857\" | \"EPSG:4326\" | \"EPSG:21781\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataStatus",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "featureId",
+        "kind": "property",
+        "type": "string | number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "geometry",
+        "kind": "property",
+        "type": "import(\"@ankhorage/contracts/dist/serializable\").SerializableValue | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "layerId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"geo.admin.ch\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "termsUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "GeoAdminFeature",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GeoAdminLayerMetadata",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attributes",
+        "kind": "property",
+        "type": "{ readonly dataOwner?: string; readonly dataStatus?: string; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "layerBodId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GeoAdminSpatialReference",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -3123,6 +5027,448 @@
     "structuredRows": []
   },
   {
+    "name": "mapDatalakesDatasetResult",
+    "title": null,
+    "description": "Map one Datalakes dataset into a portable result with source, license and time provenance.\n\n`asOf` is the caller's ISO 8601 evaluation time for freshness. Selection-table records are\noptional; an unresolved reference is omitted instead of being guessed.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesDatasetResult.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDataset",
+      "DatalakesDatasetResult"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: DatalakesDataset, context: DatalakesDatasetContext) => DatalakesDatasetResult | undefined",
+        "parameters": [
+          {
+            "name": "context",
+            "type": "DatalakesDatasetContext",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "wire",
+            "type": "DatalakesDataset",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesDatasetResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesLatestValueResult",
+    "title": null,
+    "description": "Map a Datalakes latest-value response, adding the unit and attribution it does not carry itself.\n\nReturns `undefined` when the variable belongs to a different dataset than the supplied metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesLatestValueResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesLatestValueResult.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetResult",
+      "DatalakesLatestValue",
+      "DatalakesLatestValueResult",
+      "DatalakesVariableResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }) => DatalakesLatestValueResult | undefined",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesLatestValueResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesObservationResult",
+    "title": null,
+    "description": "Map one Datalakes JSON file download into series that keep the dataset's attribution.\n\nSource timestamps and units are unchanged. Returns `undefined` when the download belongs to a\ndifferent dataset than the supplied metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesObservationResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesObservationResult.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetResult",
+      "DatalakesDownload",
+      "DatalakesObservationResult",
+      "DatalakesVariableResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }) => DatalakesObservationResult | undefined",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesObservationResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesVariableResult",
+    "title": null,
+    "description": "Map one Datalakes dataset parameter into a variable with its unit, sensor and quality relation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesVariableResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesVariableResult.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetParameter",
+      "DatalakesVariableResult"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: DatalakesDatasetParameter, context?: DatalakesVariableContext) => DatalakesVariableResult | undefined",
+        "parameters": [
+          {
+            "name": "context",
+            "type": "DatalakesVariableContext",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "wire",
+            "type": "DatalakesDatasetParameter",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesVariableResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapGeoAdminFeature",
+    "title": null,
+    "description": "Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.\n\n`spatialReference` must be the `sr` value of the request, because the feature does not state it.\nReturns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/geodata/mapGeoAdminFeature.ts",
+    "sourceLocation": {
+      "filePath": "src/features/geodata/mapGeoAdminFeature.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "GeoAdminFeatureResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: MapGeoAdminFeatureInput) => GeoAdminFeatureResult | undefined",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "MapGeoAdminFeatureInput",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "GeoAdminFeatureResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapMeteoSwissParametersCsv",
+    "title": null,
+    "description": "Map the published parameter dictionary, using its English descriptions and source units.\n\nReturns `undefined` for a file that is not the dictionary. Throws when the file was not decoded\nas Windows-1252, because that would silently corrupt units.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissParameter"
+    ],
+    "signatures": [
+      {
+        "label": "(csv: string) => readonly MeteoSwissParameter[] | undefined",
+        "parameters": [
+          {
+            "name": "csv",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "readonly MeteoSwissParameter[] | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapMeteoSwissRadarResult",
+    "title": null,
+    "description": "Map one radar precipitation day, or a page of days, into its published HDF5 files.\n\nProduct, UTC product time, accumulation, and CombiPrecip quality come from the documented file\nnames. Raster values and the metadata inside each HDF5 file are not read.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/mapMeteoSwissRadarResult.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissRadarResult"
+    ],
+    "signatures": [
+      {
+        "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => MeteoSwissRadarResult | undefined",
+        "parameters": [
+          {
+            "name": "response",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "MeteoSwissRadarResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapMeteoSwissSmnMetadataResult",
+    "title": null,
+    "description": "Map the SwissMetNet STAC collection into its station, parameter, and data-inventory files.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissAsset",
+      "MeteoSwissSource"
+    ],
+    "signatures": [
+      {
+        "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => { readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined",
+        "parameters": [
+          {
+            "name": "response",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "{ readonly assets: readonly MeteoSwissAsset[]; readonly source: MeteoSwissSource; } | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapMeteoSwissSmnReadingsCsv",
+    "title": null,
+    "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissAsset",
+      "MeteoSwissParameter",
+      "MeteoSwissSmnReadingsResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: { readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }) => MeteoSwissSmnReadingsResult | undefined",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "{ readonly asset: MeteoSwissAsset; readonly csv: string; readonly freshness?: { readonly asOf: string; readonly maxAgeMs: number; }; readonly headers?: Readonly<Record<string, string>>; readonly parameters?: readonly MeteoSwissParameter[]; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "MeteoSwissSmnReadingsResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapMeteoSwissSmnStationsResult",
+    "title": null,
+    "description": "Map one SwissMetNet station item, or a page of items, into stations and their discovered files.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
+      "line": 13,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissSmnStationsResult"
+    ],
+    "signatures": [
+      {
+        "label": "(response: import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined) => MeteoSwissSmnStationsResult | undefined",
+        "parameters": [
+          {
+            "name": "response",
+            "type": "import(\"@ankhorage/contracts/dist/serializable.js\").SerializableValue | undefined",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "MeteoSwissSmnStationsResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapOpenDataSwissDatasetResult",
+    "title": null,
+    "description": "Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.\n\nReturns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so\nan unknown byte size never reads as zero. Timestamps stay as published, without conversion or a\nfreshness judgement. The result describes a dataset; it contains no measurements.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissDataset",
+      "OpenDataSwissDatasetResult"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: OpenDataSwissDataset) => OpenDataSwissDatasetResult | undefined",
+        "parameters": [
+          {
+            "name": "wire",
+            "type": "OpenDataSwissDataset",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "OpenDataSwissDatasetResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "mapZefixCompanyResult",
     "title": null,
     "description": "Map one Zefix company DTO into a portable, provenance-preserving acquisition result.\n\nThe returned `wire` object is the provider record and remains distinct from the curated\n`company` projection. Manual CRM contacts, activities, follow-ups, and user-entered fields are\nintentionally absent: they must be stored by their application owner, not mixed with Zefix data.",
@@ -3198,6 +5544,790 @@
         "returnDescription": null
       }
     ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapZurichHydrometricStation",
+    "title": null,
+    "description": "Map one Canton of Zurich GeoJSON station record into portable station metadata.\n\n`crs` is the `crs.properties.name` of the WFS feature collection. Empty and `null` source values\nstay absent and are never turned into zero. Returns `undefined` without a source station code.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+    "sourceLocation": {
+      "filePath": "src/features/geodata/mapZurichHydrometricStation.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZurichHydrometricStation",
+      "ZurichHydrometricStationFeature"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: ZurichHydrometricStationFeature, crs: string) => ZurichHydrometricStation | undefined",
+        "parameters": [
+          {
+            "name": "crs",
+            "type": "string",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "wire",
+            "type": "ZurichHydrometricStationFeature",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ZurichHydrometricStation | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissAsset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "checksum",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "created",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "href",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaType",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "updated",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissFile",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "checksum",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "created",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "etag",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "href",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lastModified",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mediaType",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "updated",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataType",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "decimals",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "granularity",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "group",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameterId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissRadarAsset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 90,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accumulationMinutes",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "checksum",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "created",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "href",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mediaType",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "product",
+        "kind": "property",
+        "type": "\"unknown\" | \"combiprecip\" | \"precip\" | \"precip-side-view\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "productTime",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "qualityCode",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "\"mm\" | \"mm/h\" | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "updated",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissRadarDay",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 100,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissRadarAsset"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "assets",
+        "kind": "property",
+        "type": "readonly MeteoSwissRadarAsset[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "expires",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "itemId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "updated",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissRadarResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 109,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissRadarDay",
+      "MeteoSwissSource"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "days",
+        "kind": "property",
+        "type": "readonly MeteoSwissRadarDay[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nextCursor",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "rejectedItemCount",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "MeteoSwissSource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissSmnReading",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 69,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "\"unknown\" | \"current\" | \"stale\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "referenceTime",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stationAbbreviation",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "readonly MeteoSwissValue[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissSmnReadingsResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 78,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissFile",
+      "MeteoSwissSmnReading",
+      "MeteoSwissSource"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "file",
+        "kind": "property",
+        "type": "MeteoSwissFile",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "granularity",
+        "kind": "property",
+        "type": "\"t\" | \"d\" | \"h\" | \"m\" | \"y\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "readings",
+        "kind": "property",
+        "type": "readonly MeteoSwissSmnReading[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "referenceTimeMarks",
+        "kind": "property",
+        "type": "\"interval-end\" | \"interval-start\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rejectedLines",
+        "kind": "property",
+        "type": "readonly number[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "MeteoSwissSource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissSmnStation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 27,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissAsset"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "assets",
+        "kind": "property",
+        "type": "readonly MeteoSwissAsset[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "stationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "updated",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissSmnStationsResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 38,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "MeteoSwissSmnStation",
+      "MeteoSwissSource"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "nextCursor",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "rejectedItemCount",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "MeteoSwissSource",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stations",
+        "kind": "property",
+        "type": "readonly MeteoSwissSmnStation[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissSource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attribution",
+        "kind": "property",
+        "type": "\"Source: MeteoSwiss\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "license",
+        "kind": "property",
+        "type": "\"CC-BY-4.0\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"meteoswiss\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "termsUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 59,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
     "members": [],
     "structuredRows": []
   },
@@ -4304,6 +7434,852 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissActionResponse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 81,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "error",
+        "kind": "property",
+        "type": "{ readonly __type?: string; readonly message?: string; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "result",
+        "kind": "property",
+        "type": "Result | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "success",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissDataset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 61,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissOrganization",
+      "OpenDataSwissPublisher",
+      "OpenDataSwissResource",
+      "OpenDataSwissTemporal",
+      "OpenDataSwissText"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accrual_periodicity",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "OpenDataSwissText | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "identifier",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "issued",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "metadata_modified",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "modified",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "organization",
+        "kind": "property",
+        "type": "OpenDataSwissOrganization | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "publisher",
+        "kind": "property",
+        "type": "OpenDataSwissPublisher | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "resources",
+        "kind": "property",
+        "type": "readonly OpenDataSwissResource[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "temporals",
+        "kind": "property",
+        "type": "readonly OpenDataSwissTemporal[] | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "OpenDataSwissText | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissDatasetResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "line": 141,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissDataset",
+      "OpenDataSwissDatasetResultDataset"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "OpenDataSwissDatasetResultDataset",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"opendata-swiss\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "OpenDataSwissDataset",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissDatasetResultDataset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "line": 149,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissDatasetResultDistribution",
+      "OpenDataSwissDatasetResultTemporal",
+      "OpenDataSwissOrganization",
+      "OpenDataSwissPublisher",
+      "OpenDataSwissText"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accrualPeriodicity",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "catalogModified",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "catalogUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "OpenDataSwissText | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "distributions",
+        "kind": "property",
+        "type": "readonly OpenDataSwissDatasetResultDistribution[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "identifier",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "issued",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "landingPage",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "modified",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "organization",
+        "kind": "property",
+        "type": "OpenDataSwissOrganization | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "publisher",
+        "kind": "property",
+        "type": "OpenDataSwissPublisher | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "temporalCoverage",
+        "kind": "property",
+        "type": "readonly OpenDataSwissDatasetResultTemporal[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "OpenDataSwissText | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissDatasetResultDistribution",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "line": 169,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissText"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accessUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "byteSize",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "downloadUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "format",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "identifier",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "issued",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "license",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mediaType",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "modified",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "rights",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "OpenDataSwissText | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissDatasetResultTemporal",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "line": 184,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "end",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "start",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissLocalizedText",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "de",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "en",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "fr",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "it",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissOrganization",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissText"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "OpenDataSwissText | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissPackageSearchResponse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 88,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissPackageShowResponse",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 94,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissPublisher",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 23,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissText"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "OpenDataSwissText | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissResource",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "OpenDataSwissText"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "byte_size",
+        "kind": "property",
+        "type": "string | number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "download_url",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "format",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "identifier",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "issued",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "license",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "media_type",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "modified",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "rights",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "OpenDataSwissText | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "url",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissTemporal",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "end_date",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "start_date",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "OpenDataSwissText",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/openDataSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/openDataSwiss.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -6188,6 +10164,277 @@
         "kind": "property",
         "type": "ZefixSogcPublication | undefined",
         "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ZurichHydrometricParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 50,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "code",
+        "kind": "property",
+        "type": "\"n\" | \"t\" | \"w\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "periodicity",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "publicationUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "validFrom",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "validTo",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ZurichHydrometricPosition",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 63,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "crs",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "x",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "y",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ZurichHydrometricStation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 70,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ZurichHydrometricParameter",
+      "ZurichHydrometricPosition",
+      "ZurichHydrometricStationFeature"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "attribution",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lv95",
+        "kind": "property",
+        "type": "ZurichHydrometricPosition | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "operator",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "readonly ZurichHydrometricParameter[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "position",
+        "kind": "property",
+        "type": "ZurichHydrometricPosition | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"canton-zurich\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "recordType",
+        "kind": "property",
+        "type": "\"station-metadata\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stationId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "termsUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "waterBody",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "ZurichHydrometricStationFeature",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ZurichHydrometricStationFeature",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/geodata.ts",
+    "sourceLocation": {
+      "filePath": "src/types/geodata.ts",
+      "line": 41,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "geometry",
+        "kind": "property",
+        "type": "{ readonly coordinates: readonly number[]; readonly type: string; } | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "properties",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue>>",
+        "required": true,
         "description": null
       }
     ],
