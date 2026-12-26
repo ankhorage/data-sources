@@ -183,6 +183,22 @@ Creates the ordered, deduplicated URLs probed during OpenAPI discovery.
   - rawUrl: `string`
   - returns: `readonly string[]`
 
+## createOpenDataSwissCkanApi
+
+Kind: `function`
+Module: `src/features/openDataSwiss/createOpenDataSwissCkanApi.ts`
+Source: `src/features/openDataSwiss/createOpenDataSwissCkanApi.ts:11:1`
+
+Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.
+
+The descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are
+anonymous reads, so no credential reference is attached and no metadata write action exists.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createZefixPublicRestApi
 
 Kind: `function`
@@ -1171,6 +1187,24 @@ Map one SwissMetNet station item, or a page of items, into stations and their di
   - response: `import("@ankhorage/contracts/dist/serializable.js").SerializableValue | undefined`
   - returns: `MeteoSwissSmnStationsResult | undefined`
 
+## mapOpenDataSwissDatasetResult
+
+Kind: `function`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:18:1`
+
+Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.
+
+Returns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so
+an unknown byte size never reads as zero. Timestamps stay as published, without conversion or a
+freshness judgement. The result describes a dataset; it contains no measurements.
+
+### Signatures
+
+- `(wire: OpenDataSwissDataset) => OpenDataSwissDatasetResult | undefined`
+  - wire: `OpenDataSwissDataset`
+  - returns: `OpenDataSwissDatasetResult | undefined`
+
 ## mapZefixCompanyResult
 
 Kind: `function`
@@ -1725,6 +1759,217 @@ Source: `src/openapi/types.ts:5:1`
 | --- | --- | --- | --- | --- |
 | description | property | `string \| undefined` | no |  |
 | url | property | `string` | yes |  |
+
+## OpenDataSwissActionResponse
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:81:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| error | property | `{ readonly __type?: string; readonly message?: string; } \| undefined` | no |  |
+| result | property | `Result \| undefined` | no |  |
+| success | property | `boolean` | yes |  |
+
+## OpenDataSwissDataset
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:61:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accrual_periodicity | property | `string \| null \| undefined` | no |  |
+| description | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| identifier | property | `string \| null \| undefined` | no |  |
+| issued | property | `string \| null \| undefined` | no |  |
+| metadata_modified | property | `string \| null \| undefined` | no |  |
+| modified | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| organization | property | `OpenDataSwissOrganization \| null \| undefined` | no |  |
+| publisher | property | `OpenDataSwissPublisher \| null \| undefined` | no |  |
+| resources | property | `readonly OpenDataSwissResource[] \| undefined` | no |  |
+| temporals | property | `readonly OpenDataSwissTemporal[] \| null \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissDatasetResult
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:141:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `OpenDataSwissDatasetResultDataset` | yes |  |
+| provider | property | `"opendata-swiss"` | yes |  |
+| wire | property | `OpenDataSwissDataset` | yes |  |
+
+## OpenDataSwissDatasetResultDataset
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:149:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accrualPeriodicity | property | `string \| undefined` | no |  |
+| catalogModified | property | `string \| undefined` | no |  |
+| catalogUrl | property | `string \| undefined` | no |  |
+| description | property | `OpenDataSwissText \| undefined` | no |  |
+| distributions | property | `readonly OpenDataSwissDatasetResultDistribution[]` | yes |  |
+| id | property | `string` | yes |  |
+| identifier | property | `string \| undefined` | no |  |
+| issued | property | `string \| undefined` | no |  |
+| landingPage | property | `string \| undefined` | no |  |
+| modified | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| organization | property | `OpenDataSwissOrganization \| undefined` | no |  |
+| publisher | property | `OpenDataSwissPublisher \| undefined` | no |  |
+| temporalCoverage | property | `readonly OpenDataSwissDatasetResultTemporal[] \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| undefined` | no |  |
+
+## OpenDataSwissDatasetResultDistribution
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:169:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accessUrl | property | `string \| undefined` | no |  |
+| byteSize | property | `number \| undefined` | no |  |
+| downloadUrl | property | `string \| undefined` | no |  |
+| format | property | `string \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| identifier | property | `string \| undefined` | no |  |
+| issued | property | `string \| undefined` | no |  |
+| license | property | `string \| undefined` | no |  |
+| mediaType | property | `string \| undefined` | no |  |
+| modified | property | `string \| undefined` | no |  |
+| rights | property | `string \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| undefined` | no |  |
+
+## OpenDataSwissDatasetResultTemporal
+
+Kind: `type`
+Module: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts`
+Source: `src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts:184:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end | property | `string \| undefined` | no |  |
+| start | property | `string \| undefined` | no |  |
+
+## OpenDataSwissLocalizedText
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:12:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| de | property | `string \| undefined` | no |  |
+| en | property | `string \| undefined` | no |  |
+| fr | property | `string \| undefined` | no |  |
+| it | property | `string \| undefined` | no |  |
+
+## OpenDataSwissOrganization
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| null \| undefined` | no |  |
+
+## OpenDataSwissPackageSearchResponse
+
+Kind: `unknown`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:88:1`
+
+## OpenDataSwissPackageShowResponse
+
+Kind: `unknown`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:94:1`
+
+## OpenDataSwissPublisher
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:23:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissResource
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:42:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| byte_size | property | `string \| number \| null \| undefined` | no |  |
+| download_url | property | `string \| null \| undefined` | no |  |
+| format | property | `string \| null \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| identifier | property | `string \| null \| undefined` | no |  |
+| issued | property | `string \| null \| undefined` | no |  |
+| license | property | `string \| null \| undefined` | no |  |
+| media_type | property | `string \| null \| undefined` | no |  |
+| modified | property | `string \| null \| undefined` | no |  |
+| rights | property | `string \| null \| undefined` | no |  |
+| title | property | `OpenDataSwissText \| null \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissTemporal
+
+Kind: `type`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:36:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end_date | property | `string \| null \| undefined` | no |  |
+| start_date | property | `string \| null \| undefined` | no |  |
+
+## OpenDataSwissText
+
+Kind: `unknown`
+Module: `src/types/openDataSwiss.ts`
+Source: `src/types/openDataSwiss.ts:20:1`
 
 ## ResolvedFlowApiOperation
 

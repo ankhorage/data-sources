@@ -22,6 +22,8 @@ graph LR
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
+  module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts["src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts["src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"]
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
   module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
@@ -61,6 +63,7 @@ graph LR
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
   module_src_types_meteoSwiss_ts["src/types/meteoSwiss.ts"]
+  module_src_types_openDataSwiss_ts["src/types/openDataSwiss.ts"]
   module_src_types_zefix_ts["src/types/zefix.ts"]
   module_src_ankh_provider_ts --> module_src_capabilities_index_ts
   module_src_ankh_provider_ts --> module_src_packageInfo_ts
@@ -104,6 +107,8 @@ graph LR
   module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_flow_dataContractGuards_ts
   module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_utils_readStacPage_ts --> module_src_flow_dataContractGuards_ts
+  module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts --> module_src_rest_index_ts
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> module_src_types_openDataSwiss_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_features_zefix_createLindasZefixOpenDataApi_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_types_lindasZefix_ts
   module_src_features_zefix_createLindasZefixOpenDataApi_ts --> module_src_rest_index_ts

@@ -22,6 +22,8 @@ graph LR
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
+  module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts["src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts["src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"]
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
   module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
@@ -61,6 +63,7 @@ graph LR
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
   module_src_types_meteoSwiss_ts["src/types/meteoSwiss.ts"]
+  module_src_types_openDataSwiss_ts["src/types/openDataSwiss.ts"]
   module_src_types_zefix_ts["src/types/zefix.ts"]
   export_buildEndpointTestRequest["buildEndpointTestRequest"]
   module_src_test_runner_index_ts --> export_buildEndpointTestRequest
@@ -96,6 +99,8 @@ graph LR
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> export_createMeteoSwissStacApi
   export_createOpenApiDiscoveryCandidates["createOpenApiDiscoveryCandidates"]
   module_src_discovery_index_ts --> export_createOpenApiDiscoveryCandidates
+  export_createOpenDataSwissCkanApi["createOpenDataSwissCkanApi"]
+  module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts --> export_createOpenDataSwissCkanApi
   export_createZefixPublicRestApi["createZefixPublicRestApi"]
   module_src_features_zefix_createZefixPublicRestApi_ts --> export_createZefixPublicRestApi
   export_createZurichHydrometricStationsApi["createZurichHydrometricStationsApi"]
@@ -294,6 +299,10 @@ graph LR
   export_mapMeteoSwissSmnStationsResult["mapMeteoSwissSmnStationsResult"]
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> export_mapMeteoSwissSmnStationsResult
   export_mapMeteoSwissSmnStationsResult -.-> export_MeteoSwissSmnStationsResult
+  export_mapOpenDataSwissDatasetResult["mapOpenDataSwissDatasetResult"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> export_mapOpenDataSwissDatasetResult
+  export_mapOpenDataSwissDatasetResult -.-> export_OpenDataSwissDataset
+  export_mapOpenDataSwissDatasetResult -.-> export_OpenDataSwissDatasetResult
   export_mapZefixCompanyResult["mapZefixCompanyResult"]
   module_src_features_zefix_mapZefixCompanyResult_ts --> export_mapZefixCompanyResult
   export_mapZefixCompanyResult -.-> export_ZefixCompanyFull
@@ -410,6 +419,50 @@ graph LR
   module_src_openapi_types_ts --> export_OpenApiSchemaObject
   export_OpenApiServerObject["OpenApiServerObject"]
   module_src_openapi_types_ts --> export_OpenApiServerObject
+  export_OpenDataSwissActionResponse["OpenDataSwissActionResponse"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissActionResponse
+  export_OpenDataSwissDataset["OpenDataSwissDataset"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissDataset
+  export_OpenDataSwissDataset -.-> export_OpenDataSwissOrganization
+  export_OpenDataSwissDataset -.-> export_OpenDataSwissPublisher
+  export_OpenDataSwissDataset -.-> export_OpenDataSwissResource
+  export_OpenDataSwissDataset -.-> export_OpenDataSwissTemporal
+  export_OpenDataSwissDataset -.-> export_OpenDataSwissText
+  export_OpenDataSwissDatasetResult["OpenDataSwissDatasetResult"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> export_OpenDataSwissDatasetResult
+  export_OpenDataSwissDatasetResult -.-> export_OpenDataSwissDataset
+  export_OpenDataSwissDatasetResult -.-> export_OpenDataSwissDatasetResultDataset
+  export_OpenDataSwissDatasetResultDataset["OpenDataSwissDatasetResultDataset"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> export_OpenDataSwissDatasetResultDataset
+  export_OpenDataSwissDatasetResultDataset -.-> export_OpenDataSwissDatasetResultDistribution
+  export_OpenDataSwissDatasetResultDataset -.-> export_OpenDataSwissDatasetResultTemporal
+  export_OpenDataSwissDatasetResultDataset -.-> export_OpenDataSwissOrganization
+  export_OpenDataSwissDatasetResultDataset -.-> export_OpenDataSwissPublisher
+  export_OpenDataSwissDatasetResultDataset -.-> export_OpenDataSwissText
+  export_OpenDataSwissDatasetResultDistribution["OpenDataSwissDatasetResultDistribution"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> export_OpenDataSwissDatasetResultDistribution
+  export_OpenDataSwissDatasetResultDistribution -.-> export_OpenDataSwissText
+  export_OpenDataSwissDatasetResultTemporal["OpenDataSwissDatasetResultTemporal"]
+  module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> export_OpenDataSwissDatasetResultTemporal
+  export_OpenDataSwissLocalizedText["OpenDataSwissLocalizedText"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissLocalizedText
+  export_OpenDataSwissOrganization["OpenDataSwissOrganization"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissOrganization
+  export_OpenDataSwissOrganization -.-> export_OpenDataSwissText
+  export_OpenDataSwissPackageSearchResponse["OpenDataSwissPackageSearchResponse"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissPackageSearchResponse
+  export_OpenDataSwissPackageShowResponse["OpenDataSwissPackageShowResponse"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissPackageShowResponse
+  export_OpenDataSwissPublisher["OpenDataSwissPublisher"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissPublisher
+  export_OpenDataSwissPublisher -.-> export_OpenDataSwissText
+  export_OpenDataSwissResource["OpenDataSwissResource"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissResource
+  export_OpenDataSwissResource -.-> export_OpenDataSwissText
+  export_OpenDataSwissTemporal["OpenDataSwissTemporal"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissTemporal
+  export_OpenDataSwissText["OpenDataSwissText"]
+  module_src_types_openDataSwiss_ts --> export_OpenDataSwissText
   export_ResolvedFlowApiOperation["ResolvedFlowApiOperation"]
   module_src_flow_types_ts --> export_ResolvedFlowApiOperation
   export_SUPPORTED_API_ORIGINS["SUPPORTED_API_ORIGINS"]

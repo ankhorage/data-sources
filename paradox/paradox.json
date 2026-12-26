@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.8.0",
+      "value": "v2.9.0",
       "color": "cb3837"
     },
     {
@@ -511,6 +511,30 @@
       ]
     },
     {
+      "path": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/rest/index.ts"
+      ],
+      "exports": [
+        "createOpenDataSwissCkanApi"
+      ]
+    },
+    {
+      "path": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/openDataSwiss.ts"
+      ],
+      "exports": [
+        "mapOpenDataSwissDatasetResult",
+        "OpenDataSwissDatasetResult",
+        "OpenDataSwissDatasetResultDataset",
+        "OpenDataSwissDatasetResultDistribution",
+        "OpenDataSwissDatasetResultTemporal"
+      ]
+    },
+    {
       "path": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -817,6 +841,7 @@
         "createMeteoSwissSmnFileRequest",
         "createMeteoSwissStacApi",
         "createOpenApiDiscoveryCandidates",
+        "createOpenDataSwissCkanApi",
         "createZefixPublicRestApi",
         "createZurichHydrometricStationsApi",
         "DATA_SOURCES_PACKAGE_NAME",
@@ -892,6 +917,7 @@
         "mapMeteoSwissSmnMetadataResult",
         "mapMeteoSwissSmnReadingsCsv",
         "mapMeteoSwissSmnStationsResult",
+        "mapOpenDataSwissDatasetResult",
         "mapZefixCompanyResult",
         "mapZefixLegalFormResult",
         "mapZurichHydrometricStation",
@@ -931,6 +957,20 @@
         "OpenApiResponseObject",
         "OpenApiSchemaObject",
         "OpenApiServerObject",
+        "OpenDataSwissActionResponse",
+        "OpenDataSwissDataset",
+        "OpenDataSwissDatasetResult",
+        "OpenDataSwissDatasetResultDataset",
+        "OpenDataSwissDatasetResultDistribution",
+        "OpenDataSwissDatasetResultTemporal",
+        "OpenDataSwissLocalizedText",
+        "OpenDataSwissOrganization",
+        "OpenDataSwissPackageSearchResponse",
+        "OpenDataSwissPackageShowResponse",
+        "OpenDataSwissPublisher",
+        "OpenDataSwissResource",
+        "OpenDataSwissTemporal",
+        "OpenDataSwissText",
         "ResolvedFlowApiOperation",
         "SUPPORTED_API_ORIGINS",
         "SUPPORTED_API_PROTOCOLS",
@@ -1087,6 +1127,7 @@
         "createMeteoSwissSmnFileRequest",
         "createMeteoSwissStacApi",
         "createOpenApiDiscoveryCandidates",
+        "createOpenDataSwissCkanApi",
         "createZefixPublicRestApi",
         "createZurichHydrometricStationsApi",
         "DATA_SOURCES_PACKAGE_NAME",
@@ -1148,6 +1189,7 @@
         "mapMeteoSwissSmnMetadataResult",
         "mapMeteoSwissSmnReadingsCsv",
         "mapMeteoSwissSmnStationsResult",
+        "mapOpenDataSwissDatasetResult",
         "mapZefixCompanyResult",
         "mapZefixLegalFormResult",
         "mapZurichHydrometricStation",
@@ -1187,6 +1229,20 @@
         "OpenApiResponseObject",
         "OpenApiSchemaObject",
         "OpenApiServerObject",
+        "OpenDataSwissActionResponse",
+        "OpenDataSwissDataset",
+        "OpenDataSwissDatasetResult",
+        "OpenDataSwissDatasetResultDataset",
+        "OpenDataSwissDatasetResultDistribution",
+        "OpenDataSwissDatasetResultTemporal",
+        "OpenDataSwissLocalizedText",
+        "OpenDataSwissOrganization",
+        "OpenDataSwissPackageSearchResponse",
+        "OpenDataSwissPackageShowResponse",
+        "OpenDataSwissPublisher",
+        "OpenDataSwissResource",
+        "OpenDataSwissTemporal",
+        "OpenDataSwissText",
         "SUPPORTED_API_ORIGINS",
         "SUPPORTED_API_PROTOCOLS",
         "SUPPORTED_DATA_SOURCE_KINDS",
@@ -1368,6 +1424,23 @@
         "MeteoSwissSmnStationsResult",
         "MeteoSwissSource",
         "MeteoSwissValue"
+      ]
+    },
+    {
+      "path": "src/types/openDataSwiss.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "OpenDataSwissActionResponse",
+        "OpenDataSwissDataset",
+        "OpenDataSwissLocalizedText",
+        "OpenDataSwissOrganization",
+        "OpenDataSwissPackageSearchResponse",
+        "OpenDataSwissPackageShowResponse",
+        "OpenDataSwissPublisher",
+        "OpenDataSwissResource",
+        "OpenDataSwissTemporal",
+        "OpenDataSwissText"
       ]
     },
     {
@@ -1816,6 +1889,35 @@
             }
           ],
           "returnType": "readonly string[]",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createOpenDataSwissCkanApi",
+      "title": null,
+      "description": "Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.\n\nThe descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are\nanonymous reads, so no credential reference is attached and no metadata write action exists.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => ExternalRestApiDefinition",
+          "parameters": [],
+          "returnType": "ExternalRestApiDefinition",
           "returnDescription": null
         }
       ],
@@ -5114,6 +5216,45 @@
       "structuredRows": []
     },
     {
+      "name": "mapOpenDataSwissDatasetResult",
+      "title": null,
+      "description": "Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.\n\nReturns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so\nan unknown byte size never reads as zero. Timestamps stay as published, without conversion or a\nfreshness judgement. The result describes a dataset; it contains no measurements.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissDataset",
+        "OpenDataSwissDatasetResult"
+      ],
+      "signatures": [
+        {
+          "label": "(wire: OpenDataSwissDataset) => OpenDataSwissDatasetResult | undefined",
+          "parameters": [
+            {
+              "name": "wire",
+              "type": "OpenDataSwissDataset",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "OpenDataSwissDatasetResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "mapZefixCompanyResult",
       "title": null,
       "description": "Map one Zefix company DTO into a portable, provenance-preserving acquisition result.\n\nThe returned `wire` object is the provider record and remains distinct from the curated\n`company` projection. Manual CRM contacts, activities, follow-ups, and user-entered fields are\nintentionally absent: they must be stored by their application owner, not mixed with Zefix data.",
@@ -7079,6 +7220,852 @@
           "description": null
         }
       ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissActionResponse",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 81,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "error",
+          "kind": "property",
+          "type": "{ readonly __type?: string; readonly message?: string; } | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "result",
+          "kind": "property",
+          "type": "Result | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "success",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissDataset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissOrganization",
+        "OpenDataSwissPublisher",
+        "OpenDataSwissResource",
+        "OpenDataSwissTemporal",
+        "OpenDataSwissText"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accrual_periodicity",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "description",
+          "kind": "property",
+          "type": "OpenDataSwissText | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "identifier",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "issued",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "metadata_modified",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "modified",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "organization",
+          "kind": "property",
+          "type": "OpenDataSwissOrganization | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "publisher",
+          "kind": "property",
+          "type": "OpenDataSwissPublisher | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resources",
+          "kind": "property",
+          "type": "readonly OpenDataSwissResource[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "temporals",
+          "kind": "property",
+          "type": "readonly OpenDataSwissTemporal[] | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "OpenDataSwissText | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissDatasetResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 141,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissDataset",
+        "OpenDataSwissDatasetResultDataset"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dataset",
+          "kind": "property",
+          "type": "OpenDataSwissDatasetResultDataset",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"opendata-swiss\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "wire",
+          "kind": "property",
+          "type": "OpenDataSwissDataset",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissDatasetResultDataset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 149,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissDatasetResultDistribution",
+        "OpenDataSwissDatasetResultTemporal",
+        "OpenDataSwissOrganization",
+        "OpenDataSwissPublisher",
+        "OpenDataSwissText"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accrualPeriodicity",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "catalogModified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "catalogUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "description",
+          "kind": "property",
+          "type": "OpenDataSwissText | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "distributions",
+          "kind": "property",
+          "type": "readonly OpenDataSwissDatasetResultDistribution[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "identifier",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "issued",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "landingPage",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "modified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "organization",
+          "kind": "property",
+          "type": "OpenDataSwissOrganization | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "publisher",
+          "kind": "property",
+          "type": "OpenDataSwissPublisher | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "temporalCoverage",
+          "kind": "property",
+          "type": "readonly OpenDataSwissDatasetResultTemporal[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "OpenDataSwissText | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissDatasetResultDistribution",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 169,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissText"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accessUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "byteSize",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "downloadUrl",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "identifier",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "issued",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "license",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mediaType",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "modified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rights",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "OpenDataSwissText | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissDatasetResultTemporal",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 184,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "end",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "start",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissLocalizedText",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "de",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "en",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "fr",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "it",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissOrganization",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissText"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "OpenDataSwissText | null | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissPackageSearchResponse",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 88,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissPackageShowResponse",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 94,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissPublisher",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissText"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "OpenDataSwissText | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissResource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "OpenDataSwissText"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "byte_size",
+          "kind": "property",
+          "type": "string | number | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "download_url",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "identifier",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "issued",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "license",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "media_type",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "modified",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "rights",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "OpenDataSwissText | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissTemporal",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 36,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "end_date",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "start_date",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "OpenDataSwissText",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/openDataSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/openDataSwiss.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
       "structuredRows": []
     },
     {
@@ -9793,6 +10780,127 @@
       }
     },
     {
+      "name": "createOpenDataSwissCkanApi",
+      "description": "Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.\n\nThe descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are\nanonymous reads, so no credential reference is attached and no metadata write action exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapOpenDataSwissDatasetResult",
+      "description": "Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.\n\nReturns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so\nan unknown byte size never reads as zero. Timestamps stay as published, without conversion or a\nfreshness judgement. The result describes a dataset; it contains no measurements.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "distribution",
+      "description": "Projects one CKAN resource into its distribution facts, including its own terms of use.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "publisher",
+      "description": "Keeps the publisher only when it supplies a name or a URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "organization",
+      "description": "Keeps the supplied identifying facts of the owning organization.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
+      "name": "temporalCoverage",
+      "description": "Keeps the published bounds of each temporal coverage entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
+      "name": "localizedText",
+      "description": "Drops languages without text and returns `undefined` when no text remains.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "text",
+      "description": "Treats anything other than a non-blank string as missing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "byteSize",
+      "description": "Accepts only a positive whole byte count. The catalogue stores zero when no size was supplied, so\nzero is reported as missing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "defined",
+      "description": "Removes properties whose value is missing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 126,
+        "column": 1
+      }
+    },
+    {
+      "name": "nonEmptyObject",
+      "description": "Returns `undefined` for an object without properties.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "line": 133,
+        "column": 1
+      }
+    },
+    {
       "name": "createLindasZefixCompanyDiscoveryRequest",
       "description": "Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.\n\nLINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query\nselects only published Zefix identifiers and master data, remains read-only, and intentionally has\nno company-name predicate or arbitrary-SPARQL input.",
       "see": [],
@@ -11645,6 +12753,14 @@
     },
     {
       "kind": "export",
+      "name": "createOpenDataSwissCkanApi",
+      "sourcePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+      "symbolName": "createOpenDataSwissCkanApi",
+      "description": "Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.\n\nThe descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are\nanonymous reads, so no credential reference is attached and no metadata write action exists.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createZefixPublicRestApi",
       "sourcePath": "src/features/zefix/createZefixPublicRestApi.ts",
       "symbolName": "createZefixPublicRestApi",
@@ -11785,6 +12901,14 @@
       "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
       "symbolName": "mapMeteoSwissSmnStationsResult",
       "description": "Map one SwissMetNet station item, or a page of items, into stations and their discovered files.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapOpenDataSwissDatasetResult",
+      "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+      "symbolName": "mapOpenDataSwissDatasetResult",
+      "description": "Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.\n\nReturns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so\nan unknown byte size never reads as zero. Timestamps stay as published, without conversion or a\nfreshness judgement. The result describes a dataset; it contains no measurements.",
       "isReadme": false
     },
     {
@@ -11995,6 +13119,16 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
         "sourcePath": "src/index.ts"
       },
@@ -12066,6 +13200,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/openDataSwiss.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -12360,6 +13499,16 @@
       },
       {
         "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
         "toPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
         "sourcePath": "src/platform/index.ts"
       },
@@ -12426,6 +13575,11 @@
       {
         "fromPath": "src/platform/index.ts",
         "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/types/openDataSwiss.ts",
         "sourcePath": "src/platform/index.ts"
       },
       {
@@ -12617,6 +13771,16 @@
         "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
         "toPath": "src/features/meteoswiss/utils/readStacPage.ts",
         "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromPath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"
+      },
+      {
+        "fromPath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "toPath": "src/types/openDataSwiss.ts",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
       },
       {
         "fromPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
@@ -14229,6 +15393,156 @@
         "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
       },
       {
+        "fromSymbol": "createOpenDataSwissCkanApi",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toSymbol": "localizedText",
+        "callExpression": "localizedText",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toSymbol": "publisher",
+        "callExpression": "publisher",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toSymbol": "organization",
+        "callExpression": "organization",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toSymbol": "temporalCoverage",
+        "callExpression": "temporalCoverage",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "distribution",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "distribution",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "distribution",
+        "toSymbol": "localizedText",
+        "callExpression": "localizedText",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "distribution",
+        "toSymbol": "byteSize",
+        "callExpression": "byteSize",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "publisher",
+        "toSymbol": "nonEmptyObject",
+        "callExpression": "nonEmptyObject",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "publisher",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "publisher",
+        "toSymbol": "localizedText",
+        "callExpression": "localizedText",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "publisher",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "organization",
+        "toSymbol": "nonEmptyObject",
+        "callExpression": "nonEmptyObject",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "organization",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "organization",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "organization",
+        "toSymbol": "localizedText",
+        "callExpression": "localizedText",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "localizedText",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "localizedText",
+        "toSymbol": "nonEmptyObject",
+        "callExpression": "nonEmptyObject",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "localizedText",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "byteSize",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
         "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
         "toSymbol": "positiveInteger",
         "callExpression": "positiveInteger",
@@ -14459,6 +15773,61 @@
         "fromSymbol": "mapMeteoSwissSmnStationsResult",
         "toType": "SerializableValue",
         "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "createOpenDataSwissCkanApi",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toType": "OpenDataSwissDataset",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapOpenDataSwissDatasetResult",
+        "toType": "OpenDataSwissDatasetResult",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResult",
+        "toType": "OpenDataSwissDataset",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResult",
+        "toType": "OpenDataSwissDatasetResultDataset",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResultDataset",
+        "toType": "OpenDataSwissDatasetResultDistribution",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResultDataset",
+        "toType": "OpenDataSwissDatasetResultTemporal",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResultDataset",
+        "toType": "OpenDataSwissOrganization",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResultDataset",
+        "toType": "OpenDataSwissPublisher",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResultDataset",
+        "toType": "OpenDataSwissText",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDatasetResultDistribution",
+        "toType": "OpenDataSwissText",
+        "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts"
       },
       {
         "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
@@ -15404,6 +16773,51 @@
         "fromSymbol": "MeteoSwissRadarResult",
         "toType": "MeteoSwissSource",
         "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissPublisher",
+        "toType": "OpenDataSwissText",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissOrganization",
+        "toType": "OpenDataSwissText",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissResource",
+        "toType": "OpenDataSwissText",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDataset",
+        "toType": "OpenDataSwissOrganization",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDataset",
+        "toType": "OpenDataSwissPublisher",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDataset",
+        "toType": "OpenDataSwissResource",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDataset",
+        "toType": "OpenDataSwissTemporal",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissDataset",
+        "toType": "OpenDataSwissText",
+        "sourcePath": "src/types/openDataSwiss.ts"
+      },
+      {
+        "fromSymbol": "OpenDataSwissActionResponse",
+        "toType": "Result",
+        "sourcePath": "src/types/openDataSwiss.ts"
       },
       {
         "fromSymbol": "ZefixErrorDetails",

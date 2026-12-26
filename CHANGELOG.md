@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.9.0
+
+### Minor Changes
+
+- 7ec38fd: Add read-only opendata.swiss dataset discovery: a credential-free CKAN `package_search`/`package_show` descriptor and a provenance-preserving dataset mapper with publisher, per-distribution terms of use, formats, and links.
+
 ## 2.8.0
 
 ### Minor Changes
