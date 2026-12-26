@@ -12,6 +12,26 @@ Source: `src/test-runner/index.ts:65:1`
   - input: `EndpointTestInput`
   - returns: `Promise<EndpointTestResult>`
 
+## createDatalakesApi
+
+Kind: `function`
+Module: `src/features/datalakes/createDatalakesApi.ts`
+Source: `src/features/datalakes/createDatalakesApi.ts:17:1`
+
+Create the portable, read-only Eawag Datalakes descriptor for dataset discovery and downloads.
+
+Public datasets need no credential. Embargoed downloads require a provider password or API key
+and are deliberately not described here. Licenses and citations apply per dataset.
+
+The published documentation names the file-list filter `dataset_id`, but the service ignores it
+and returns every file; the descriptor uses the `datasets_id` filter that the service and the
+official Datalakes web application apply.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createFlowApiOperationOwner
 
 Kind: `function`
@@ -238,6 +258,382 @@ geometry.
 Kind: `value`
 Module: `src/packageInfo.ts`
 Source: `src/packageInfo.ts:8:14`
+
+## DatalakesAttribution
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:150:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| citation | property | `string \| undefined` | no |  |
+| datasetUrl | property | `string` | yes |  |
+| datasource | property | `string \| undefined` | no |  |
+| organisation | property | `DatalakesOrganisation \| undefined` | no |  |
+| sourceUrl | property | `string \| undefined` | no |  |
+
+## DatalakesDataKind
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:143:1`
+
+## DatalakesDataset
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:11:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| citation | property | `string \| null \| undefined` | no |  |
+| datasource | property | `string \| undefined` | no |  |
+| datasourcelink | property | `string \| null \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| embargo | property | `number \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| lakes_id | property | `number \| null \| undefined` | no |  |
+| latitude | property | `string \| null \| undefined` | no |  |
+| licenses_id | property | `number \| null \| undefined` | no |  |
+| liveconnect | property | `string \| null \| undefined` | no |  |
+| longitude | property | `string \| null \| undefined` | no |  |
+| maxdatetime | property | `string \| null \| undefined` | no |  |
+| maxdepth | property | `string \| null \| undefined` | no |  |
+| mindatetime | property | `string \| null \| undefined` | no |  |
+| mindepth | property | `string \| null \| undefined` | no |  |
+| monitor | property | `number \| null \| undefined` | no |  |
+| organisations_id | property | `number \| null \| undefined` | no |  |
+| origin | property | `string \| undefined` | no |  |
+| title | property | `string \| undefined` | no |  |
+
+## DatalakesDatasetParameter
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string \| undefined` | no |  |
+| datasets_id | property | `number \| undefined` | no |  |
+| detail | property | `string \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| link | property | `number \| null \| undefined` | no |  |
+| parameters_id | property | `number \| undefined` | no |  |
+| parseparameter | property | `string \| undefined` | no |  |
+| sensors_id | property | `number \| null \| undefined` | no |  |
+| unit | property | `string \| null \| undefined` | no |  |
+
+## DatalakesDatasetResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:176:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| provider | property | `"datalakes"` | yes |  |
+| wire | property | `DatalakesDataset` | yes |  |
+
+## DatalakesDatasetSummary
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:158:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| access | property | `"unknown" \| "open" \| "restricted"` | yes |  |
+| attribution | property | `DatalakesAttribution` | yes |  |
+| dataKind | property | `DatalakesDataKind` | yes |  |
+| depthRangeMeters | property | `{ readonly max: number; readonly min: number; } \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| freshness | property | `DatalakesFreshness` | yes |  |
+| id | property | `number` | yes |  |
+| lake | property | `DatalakesLake \| undefined` | no |  |
+| license | property | `DatalakesLicense \| undefined` | no |  |
+| live | property | `boolean` | yes |  |
+| maxAgeSeconds | property | `number \| undefined` | no |  |
+| position | property | `{ readonly latitude: number; readonly longitude: number; } \| undefined` | no |  |
+| timeSpan | property | `DatalakesTimeSpan` | yes |  |
+| title | property | `string` | yes |  |
+
+## DatalakesDownload
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:112:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| data | property | `Readonly<Record<string, DatalakesWireValue>>` | yes |  |
+| dataset | property | `{ readonly file_id: number; readonly id: number; readonly end?: null \| string; readonly start?: null \| string; readonly title?: string; }` | yes |  |
+| format_version | property | `number \| undefined` | no |  |
+| parameters | property | `Readonly<Record<string, DatalakesDownloadParameter>>` | yes |  |
+| time_encoding | property | `string \| undefined` | no |  |
+
+## DatalakesDownloadParameter
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:103:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| description | property | `string \| null \| undefined` | no |  |
+| is_time | property | `boolean \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| netcdf_name | property | `string \| undefined` | no |  |
+| unit | property | `string \| null \| undefined` | no |  |
+
+## DatalakesFile
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:55:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| datasets_id | property | `number \| undefined` | no |  |
+| filelineage | property | `number \| null \| undefined` | no |  |
+| filelink | property | `string \| undefined` | no |  |
+| filetype | property | `string \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| latitude | property | `string \| null \| undefined` | no |  |
+| longitude | property | `string \| null \| undefined` | no |  |
+| maxdatetime | property | `string \| null \| undefined` | no |  |
+| maxdepth | property | `string \| null \| undefined` | no |  |
+| mindatetime | property | `string \| null \| undefined` | no |  |
+| mindepth | property | `string \| null \| undefined` | no |  |
+
+## DatalakesFreshness
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:141:1`
+
+## DatalakesLake
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:76:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesLatestValue
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:127:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| time | property | `string \| null \| undefined` | no |  |
+| value | property | `string \| number \| null \| undefined` | no |  |
+
+## DatalakesLatestValueResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:225:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| freshness | property | `DatalakesFreshness` | yes |  |
+| observedAt | property | `string \| undefined` | no |  |
+| provider | property | `"datalakes"` | yes |  |
+| value | property | `DatalakesValue` | yes |  |
+| variable | property | `DatalakesVariable` | yes |  |
+| wire | property | `DatalakesLatestValue` | yes |  |
+
+## DatalakesLicense
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:70:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| link | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesObservationResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:214:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| fileId | property | `number` | yes |  |
+| freshness | property | `DatalakesFreshness` | yes |  |
+| provider | property | `"datalakes"` | yes |  |
+| series | property | `readonly DatalakesObservationSeries[]` | yes |  |
+| timeEncoding | property | `string \| undefined` | no |  |
+| timeSpan | property | `DatalakesTimeSpan` | yes |  |
+| wire | property | `DatalakesDownload` | yes |  |
+
+## DatalakesObservationSeries
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:204:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string` | yes |  |
+| isTime | property | `boolean` | yes |  |
+| name | property | `string \| undefined` | no |  |
+| sourceName | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+| values | property | `DatalakesValueSeries` | yes |  |
+| variable | property | `DatalakesVariable \| undefined` | no |  |
+
+## DatalakesOrganisation
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:81:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| id | property | `number \| undefined` | no |  |
+| link | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesParameter
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:87:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cfname | property | `string \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesSensor
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:93:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accuracy | property | `string \| null \| undefined` | no |  |
+| id | property | `number \| undefined` | no |  |
+| manufacturer | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+
+## DatalakesTimeSpan
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:145:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| end | property | `string \| undefined` | no |  |
+| start | property | `string \| undefined` | no |  |
+
+## DatalakesValue
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:133:1`
+
+## DatalakesValueSeries
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:138:1`
+
+## DatalakesVariable
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:182:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string` | yes |  |
+| datasetId | property | `number` | yes |  |
+| detail | property | `string \| undefined` | no |  |
+| id | property | `number` | yes |  |
+| name | property | `string \| undefined` | no |  |
+| parameterId | property | `number \| undefined` | no |  |
+| qualifiesVariableId | property | `number \| undefined` | no |  |
+| role | property | `"quality-flag" \| "time" \| "value"` | yes |  |
+| sensor | property | `DatalakesSensor \| undefined` | no |  |
+| sourceName | property | `string \| undefined` | no |  |
+| unit | property | `string \| undefined` | no |  |
+
+## DatalakesVariableResult
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:198:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| provider | property | `"datalakes"` | yes |  |
+| variable | property | `DatalakesVariable` | yes |  |
+| wire | property | `DatalakesDatasetParameter` | yes |  |
+
+## DatalakesWireValue
+
+Kind: `unknown`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:101:1`
 
 ## DataSourcesPackageInfo
 
@@ -1087,6 +1483,72 @@ Source: `src/rest/index.ts:24:1`
 | path | property | `string \| undefined` | no |  |
 | request | property | `DataOperationRequest \| undefined` | no |  |
 | response | property | `DataOperationResponse \| undefined` | no |  |
+
+## mapDatalakesDatasetResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesDatasetResult.ts`
+Source: `src/features/datalakes/mapDatalakesDatasetResult.ts:22:1`
+
+Map one Datalakes dataset into a portable result with source, license and time provenance.
+
+`asOf` is the caller's ISO 8601 evaluation time for freshness. Selection-table records are
+optional; an unresolved reference is omitted instead of being guessed.
+
+### Signatures
+
+- `(wire: DatalakesDataset, context: DatalakesDatasetContext) => DatalakesDatasetResult | undefined`
+  - context: `DatalakesDatasetContext`
+  - wire: `DatalakesDataset`
+  - returns: `DatalakesDatasetResult | undefined`
+
+## mapDatalakesLatestValueResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesLatestValueResult.ts`
+Source: `src/features/datalakes/mapDatalakesLatestValueResult.ts:16:1`
+
+Map a Datalakes latest-value response, adding the unit and attribution it does not carry itself.
+
+Returns `undefined` when the variable belongs to a different dataset than the supplied metadata.
+
+### Signatures
+
+- `(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }) => DatalakesLatestValueResult | undefined`
+  - input: `{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }`
+  - returns: `DatalakesLatestValueResult | undefined`
+
+## mapDatalakesObservationResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesObservationResult.ts`
+Source: `src/features/datalakes/mapDatalakesObservationResult.ts:19:1`
+
+Map one Datalakes JSON file download into series that keep the dataset's attribution.
+
+Source timestamps and units are unchanged. Returns `undefined` when the download belongs to a
+different dataset than the supplied metadata.
+
+### Signatures
+
+- `(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }) => DatalakesObservationResult | undefined`
+  - input: `{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }`
+  - returns: `DatalakesObservationResult | undefined`
+
+## mapDatalakesVariableResult
+
+Kind: `function`
+Module: `src/features/datalakes/mapDatalakesVariableResult.ts`
+Source: `src/features/datalakes/mapDatalakesVariableResult.ts:18:1`
+
+Map one Datalakes dataset parameter into a variable with its unit, sensor and quality relation.
+
+### Signatures
+
+- `(wire: DatalakesDatasetParameter, context?: DatalakesVariableContext) => DatalakesVariableResult | undefined`
+  - context: `DatalakesVariableContext` (optional)
+  - wire: `DatalakesDatasetParameter`
+  - returns: `DatalakesVariableResult | undefined`
 
 ## mapGeoAdminFeature
 

@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_deriveDatalakesFreshness as deriveDatalakesFreshness
+  participant participant_mapDatalakesLatestValueResult as mapDatalakesLatestValueResult
+  participant participant_toDatalakesValue as toDatalakesValue
+  participant_mapDatalakesLatestValueResult->>participant_toDatalakesValue: toDatalakesValue()
+  participant_toDatalakesValue-->>participant_mapDatalakesLatestValueResult: return
+  participant_mapDatalakesLatestValueResult->>participant_deriveDatalakesFreshness: deriveDatalakesFreshness()
+  participant_deriveDatalakesFreshness-->>participant_mapDatalakesLatestValueResult: return

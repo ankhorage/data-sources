@@ -39,6 +39,35 @@
     "structuredRows": []
   },
   {
+    "name": "createDatalakesApi",
+    "title": null,
+    "description": "Create the portable, read-only Eawag Datalakes descriptor for dataset discovery and downloads.\n\nPublic datasets need no credential. Embargoed downloads require a provider password or API key\nand are deliberately not described here. Licenses and citations apply per dataset.\n\nThe published documentation names the file-list filter `dataset_id`, but the service ignores it\nand returns every file; the descriptor uses the `datasets_id` filter that the service and the\nofficial Datalakes web application apply.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/createDatalakesApi.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/createDatalakesApi.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "() => ExternalRestApiDefinition",
+        "parameters": [],
+        "returnType": "ExternalRestApiDefinition",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createFlowApiOperationOwner",
     "title": null,
     "description": "Projects one server-resolved API operation into a credential-free Flow capability descriptor.\n\nThe projection retains only typed public declarations. It never copies unclassified metadata,\nURLs, credentials, defaults, headers, cookies, or executable values.",
@@ -521,6 +550,1493 @@
       "filePath": "src/packageInfo.ts",
       "line": 8,
       "column": 14
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesAttribution",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 150,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesOrganisation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "citation",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasetUrl",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "datasource",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "organisation",
+        "kind": "property",
+        "type": "DatalakesOrganisation | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sourceUrl",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDataKind",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 143,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDataset",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "citation",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasource",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasourcelink",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "embargo",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "lakes_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "licenses_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "liveconnect",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "monitor",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "organisations_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "origin",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDatasetParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 41,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "datasets_id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "detail",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameters_id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parseparameter",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sensors_id",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDatasetResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 176,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDataset",
+      "DatalakesDatasetSummary"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesDataset",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDatasetSummary",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 158,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesAttribution",
+      "DatalakesDataKind",
+      "DatalakesFreshness",
+      "DatalakesLake",
+      "DatalakesLicense",
+      "DatalakesTimeSpan"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "access",
+        "kind": "property",
+        "type": "\"unknown\" | \"open\" | \"restricted\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "attribution",
+        "kind": "property",
+        "type": "DatalakesAttribution",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataKind",
+        "kind": "property",
+        "type": "DatalakesDataKind",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "depthRangeMeters",
+        "kind": "property",
+        "type": "{ readonly max: number; readonly min: number; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "lake",
+        "kind": "property",
+        "type": "DatalakesLake | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "license",
+        "kind": "property",
+        "type": "DatalakesLicense | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "live",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "maxAgeSeconds",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "position",
+        "kind": "property",
+        "type": "{ readonly latitude: number; readonly longitude: number; } | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeSpan",
+        "kind": "property",
+        "type": "DatalakesTimeSpan",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "title",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDownload",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 112,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDownloadParameter",
+      "DatalakesWireValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "Readonly<Record<string, DatalakesWireValue>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "{ readonly file_id: number; readonly id: number; readonly end?: null | string; readonly start?: null | string; readonly title?: string; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "format_version",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "Readonly<Record<string, DatalakesDownloadParameter>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "time_encoding",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesDownloadParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 103,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "description",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "is_time",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "netcdf_name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesFile",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 55,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "datasets_id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filelineage",
+        "kind": "property",
+        "type": "number | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filelink",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "filetype",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "maxdepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindatetime",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "mindepth",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesFreshness",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 141,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLake",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 76,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLatestValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 127,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "time",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "string | number | null | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLatestValueResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 225,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetSummary",
+      "DatalakesFreshness",
+      "DatalakesLatestValue",
+      "DatalakesValue",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "observedAt",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "DatalakesValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesLatestValue",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesLicense",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 70,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesObservationResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 214,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetSummary",
+      "DatalakesDownload",
+      "DatalakesFreshness",
+      "DatalakesObservationSeries",
+      "DatalakesTimeSpan"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fileId",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "freshness",
+        "kind": "property",
+        "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "series",
+        "kind": "property",
+        "type": "readonly DatalakesObservationSeries[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "timeEncoding",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "timeSpan",
+        "kind": "property",
+        "type": "DatalakesTimeSpan",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesDownload",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesObservationSeries",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 204,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesValueSeries",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "isTime",
+        "kind": "property",
+        "type": "boolean",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sourceName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "DatalakesValueSeries",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesOrganisation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 81,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "link",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesParameter",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 87,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cfname",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesSensor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 93,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "accuracy",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "manufacturer",
+        "kind": "property",
+        "type": "string | null | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesTimeSpan",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 145,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "end",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "start",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 133,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesValueSeries",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 138,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesVariable",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 182,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesSensor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "datasetId",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "detail",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "parameterId",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "qualifiesVariableId",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "role",
+        "kind": "property",
+        "type": "\"quality-flag\" | \"time\" | \"value\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sensor",
+        "kind": "property",
+        "type": "DatalakesSensor | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "sourceName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "unit",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesVariableResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 198,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetParameter",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "provider",
+        "kind": "property",
+        "type": "\"datalakes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "wire",
+        "kind": "property",
+        "type": "DatalakesDatasetParameter",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesWireValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 101,
+      "column": 1
     },
     "exportPaths": [
       "src/index.ts"
@@ -3508,6 +5024,178 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesDatasetResult",
+    "title": null,
+    "description": "Map one Datalakes dataset into a portable result with source, license and time provenance.\n\n`asOf` is the caller's ISO 8601 evaluation time for freshness. Selection-table records are\noptional; an unresolved reference is omitted instead of being guessed.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesDatasetResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesDatasetResult.ts",
+      "line": 22,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDataset",
+      "DatalakesDatasetResult"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: DatalakesDataset, context: DatalakesDatasetContext) => DatalakesDatasetResult | undefined",
+        "parameters": [
+          {
+            "name": "context",
+            "type": "DatalakesDatasetContext",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "wire",
+            "type": "DatalakesDataset",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesDatasetResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesLatestValueResult",
+    "title": null,
+    "description": "Map a Datalakes latest-value response, adding the unit and attribution it does not carry itself.\n\nReturns `undefined` when the variable belongs to a different dataset than the supplied metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesLatestValueResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesLatestValueResult.ts",
+      "line": 16,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetResult",
+      "DatalakesLatestValue",
+      "DatalakesLatestValueResult",
+      "DatalakesVariableResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }) => DatalakesLatestValueResult | undefined",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly latest: DatalakesLatestValue; readonly variable: DatalakesVariableResult; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesLatestValueResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesObservationResult",
+    "title": null,
+    "description": "Map one Datalakes JSON file download into series that keep the dataset's attribution.\n\nSource timestamps and units are unchanged. Returns `undefined` when the download belongs to a\ndifferent dataset than the supplied metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesObservationResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesObservationResult.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetResult",
+      "DatalakesDownload",
+      "DatalakesObservationResult",
+      "DatalakesVariableResult"
+    ],
+    "signatures": [
+      {
+        "label": "(input: { readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }) => DatalakesObservationResult | undefined",
+        "parameters": [
+          {
+            "name": "input",
+            "type": "{ readonly asOf: string; readonly dataset: DatalakesDatasetResult; readonly download: DatalakesDownload; readonly variables?: readonly DatalakesVariableResult[]; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesObservationResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "mapDatalakesVariableResult",
+    "title": null,
+    "description": "Map one Datalakes dataset parameter into a variable with its unit, sensor and quality relation.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/datalakes/mapDatalakesVariableResult.ts",
+    "sourceLocation": {
+      "filePath": "src/features/datalakes/mapDatalakesVariableResult.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetParameter",
+      "DatalakesVariableResult"
+    ],
+    "signatures": [
+      {
+        "label": "(wire: DatalakesDatasetParameter, context?: DatalakesVariableContext) => DatalakesVariableResult | undefined",
+        "parameters": [
+          {
+            "name": "context",
+            "type": "DatalakesVariableContext",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "wire",
+            "type": "DatalakesDatasetParameter",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "DatalakesVariableResult | undefined",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {

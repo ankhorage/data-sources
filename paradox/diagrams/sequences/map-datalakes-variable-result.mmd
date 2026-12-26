@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant participant_mapDatalakesVariableResult as mapDatalakesVariableResult
+  participant participant_toDescription as toDescription
+  participant participant_toRole as toRole
+  participant_mapDatalakesVariableResult->>participant_toRole: toRole()
+  participant_toRole-->>participant_mapDatalakesVariableResult: return
+  participant_mapDatalakesVariableResult->>participant_toDescription: toDescription()
+  participant_toDescription-->>participant_mapDatalakesVariableResult: return
