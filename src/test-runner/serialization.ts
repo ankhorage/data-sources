@@ -5,6 +5,7 @@ import type {
   DataSourceDiagnostic,
 } from '@ankhorage/contracts/data';
 
+import { isDataContractValue } from './isDataContractValue.js';
 import { createDiagnostic } from './result.js';
 import type { EndpointTestHeaders, EndpointTestInput, EndpointTestInputValues } from './types.js';
 
@@ -139,12 +140,6 @@ function readValue(
   key: string,
 ): DataContractValue | undefined {
   return Object.entries(values ?? {}).find(([entryKey]) => entryKey === key)?.[1];
-}
-
-function isDataContractValue(value: unknown): value is DataContractValue {
-  if (value === null || ['boolean', 'number', 'string'].includes(typeof value)) return true;
-  if (Array.isArray(value)) return value.every(isDataContractValue);
-  return typeof value === 'object' && Object.values(value).every(isDataContractValue);
 }
 
 function isDataContractRecord(

@@ -1,5 +1,6 @@
 import type { DataContractValue } from '@ankhorage/contracts/data';
 
+import { isDataContractValue } from './isDataContractValue.js';
 import type { EndpointTestFetchResponse, EndpointTestResponseDiagnostic } from './types.js';
 
 export async function createResponseDiagnostic(
@@ -23,10 +24,4 @@ function parseResponseBody(bodyText: string): DataContractValue | undefined {
   } catch {
     return { raw: bodyText };
   }
-}
-
-function isDataContractValue(value: unknown): value is DataContractValue {
-  if (value === null || ['boolean', 'number', 'string'].includes(typeof value)) return true;
-  if (Array.isArray(value)) return value.every(isDataContractValue);
-  return typeof value === 'object' && Object.values(value).every(isDataContractValue);
 }
