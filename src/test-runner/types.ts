@@ -28,7 +28,8 @@ export interface EndpointTestFetchInit {
 export interface EndpointTestFetchResponse {
   readonly status: number;
   readonly headers?: EndpointTestHeaders;
-  text(): Promise<string>;
+  arrayBuffer?(maxBytes: number): Promise<ArrayBuffer>;
+  text?(): Promise<string>;
 }
 
 export type EndpointTestFetch = (
@@ -36,7 +37,7 @@ export type EndpointTestFetch = (
   init: EndpointTestFetchInit,
 ) => Promise<EndpointTestFetchResponse>;
 
-export interface EndpointTestInput {
+export interface EndpointTestInputBase {
   readonly api: ApiDefinition;
   readonly endpointId: EndpointId;
   readonly operationId: OperationId;
@@ -44,6 +45,15 @@ export interface EndpointTestInput {
   readonly dryRun?: boolean;
   readonly fetch?: EndpointTestFetch;
   readonly values?: EndpointTestInputValues;
+}
+
+export interface EndpointTestInput extends EndpointTestInputBase {
+  readonly responseType?: 'text';
+}
+
+export interface EndpointTestBinaryInput extends EndpointTestInputBase {
+  readonly maxResponseBytes: number;
+  readonly responseType: 'binary';
 }
 
 export interface EndpointTestRequestDiagnostic {
@@ -65,17 +75,39 @@ export interface EndpointTestResponseDiagnostic {
   readonly parsedBody?: DataContractValue;
 }
 
+export interface EndpointTestBinaryResponse {
+  readonly ok: boolean;
+  readonly status: number;
+  readonly headers?: EndpointTestHeaders;
+}
+
+export interface EndpointTestBinaryData {
+  readonly bytes: Uint8Array;
+  readonly response: EndpointTestBinaryResponse;
+}
+
+export interface EndpointTestFailure {
+  readonly diagnostics: readonly DataSourceDiagnostic[];
+  readonly ok: false;
+  readonly request?: EndpointTestRequestDiagnostic;
+  readonly response?: EndpointTestBinaryResponse | EndpointTestResponseDiagnostic;
+}
+
 export type EndpointTestResult =
-  | {
-      readonly diagnostics: readonly DataSourceDiagnostic[];
-      readonly ok: false;
-      readonly request?: EndpointTestRequestDiagnostic;
-      readonly response?: EndpointTestResponseDiagnostic;
-    }
+  | EndpointTestFailure
   | {
       readonly diagnostics: readonly DataSourceDiagnostic[];
       readonly ok: true;
       readonly request: EndpointTestRequestDiagnostic;
       readonly data?: DataContractValue;
       readonly response?: EndpointTestResponseDiagnostic;
+    };
+
+export type EndpointTestBinaryResult =
+  | EndpointTestFailure
+  | {
+      readonly diagnostics: readonly DataSourceDiagnostic[];
+      readonly ok: true;
+      readonly request: EndpointTestRequestDiagnostic;
+      readonly data?: EndpointTestBinaryData;
     };

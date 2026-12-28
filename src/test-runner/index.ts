@@ -5,6 +5,7 @@ import type {
   DataSourceDiagnostic,
 } from '@ankhorage/contracts/data';
 
+import { createBinaryEndpointTestResult } from './binary.js';
 import { createResponseDiagnostic } from './response.js';
 import { createDiagnostic, createNetworkErrorMessage, failure } from './result.js';
 import {
@@ -19,8 +20,11 @@ import {
   joinUrl,
 } from './serialization.js';
 import type {
+  EndpointTestBinaryInput,
+  EndpointTestBinaryResult,
   EndpointTestCredential,
   EndpointTestInput,
+  EndpointTestInputBase,
   EndpointTestRequestDiagnostic,
   EndpointTestResult,
 } from './types.js';
@@ -32,7 +36,17 @@ interface EndpointOperationSelection {
   readonly operation: DataOperationConfig;
 }
 
-export async function testEndpoint(input: EndpointTestInput): Promise<EndpointTestResult> {
+export function testEndpoint(input: EndpointTestBinaryInput): Promise<EndpointTestBinaryResult>;
+export function testEndpoint(input: EndpointTestInput): Promise<EndpointTestResult>;
+/*** Executes a canonical endpoint request and returns its explicitly selected response representation. */
+export async function testEndpoint(
+  input: EndpointTestBinaryInput | EndpointTestInput,
+): Promise<EndpointTestBinaryResult | EndpointTestResult> {
+  if (input.responseType === 'binary' && !isValidBinaryResponseLimit(input.maxResponseBytes)) {
+    return failure(undefined, [
+      createDiagnostic(input, 'invalid-config', 'Binary responses require a positive byte limit.'),
+    ]);
+  }
   const built = await buildEndpointTestRequest(input);
   if (!built.ok || input.dryRun === true) return built;
 
@@ -53,7 +67,9 @@ export async function testEndpoint(input: EndpointTestInput): Promise<EndpointTe
       headers: built.request.headers,
       body: built.request.body,
     });
-    return createEndpointTestResult(input, built, await createResponseDiagnostic(response));
+    return input.responseType === 'binary'
+      ? await createBinaryEndpointTestResult(input, built, response)
+      : createEndpointTestResult(input, built, await createResponseDiagnostic(response));
   } catch (error) {
     return failure(built.request, [
       ...built.diagnostics,
@@ -63,7 +79,7 @@ export async function testEndpoint(input: EndpointTestInput): Promise<EndpointTe
 }
 
 export async function buildEndpointTestRequest(
-  input: EndpointTestInput,
+  input: EndpointTestBinaryInput | EndpointTestInput,
 ): Promise<EndpointTestResult> {
   if (input.api.origin === 'internal') {
     return failure(undefined, [
@@ -121,14 +137,21 @@ function createEndpointTestResult(
   };
 }
 
-function selectEndpointOperation(input: EndpointTestInput): EndpointOperationSelection | undefined {
+/*** Rejects values that cannot safely bound a binary response. */
+function isValidBinaryResponseLimit(value: number): boolean {
+  return Number.isSafeInteger(value) && value > 0;
+}
+
+function selectEndpointOperation(
+  input: EndpointTestInputBase,
+): EndpointOperationSelection | undefined {
   const endpoint = input.api.endpoints[input.endpointId];
   const operation = endpoint?.operations[input.operationId];
   return endpoint === undefined || operation === undefined ? undefined : { endpoint, operation };
 }
 
 async function resolveEndpointCredential(
-  input: EndpointTestInput,
+  input: EndpointTestInputBase,
   selection: EndpointOperationSelection,
   diagnostics: DataSourceDiagnostic[],
 ): Promise<EndpointTestCredential | undefined> {
@@ -155,7 +178,7 @@ async function resolveEndpointCredential(
 }
 
 function buildProtocolRequest(
-  input: EndpointTestInput,
+  input: EndpointTestInputBase,
   selection: EndpointOperationSelection,
   credential: EndpointTestCredential | undefined,
   diagnostics: DataSourceDiagnostic[],
@@ -166,7 +189,7 @@ function buildProtocolRequest(
 }
 
 function buildHttpRequest(
-  input: EndpointTestInput,
+  input: EndpointTestInputBase,
   selection: EndpointOperationSelection,
   credential: EndpointTestCredential | undefined,
   diagnostics: DataSourceDiagnostic[],
@@ -211,7 +234,7 @@ function buildHttpRequest(
 }
 
 function buildGraphQlRequest(
-  input: EndpointTestInput,
+  input: EndpointTestInputBase,
   selection: EndpointOperationSelection,
   credential: EndpointTestCredential | undefined,
   diagnostics: DataSourceDiagnostic[],

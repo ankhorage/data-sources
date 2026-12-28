@@ -6,7 +6,7 @@ import type { EndpointTestFetchResponse, EndpointTestResponseDiagnostic } from '
 export async function createResponseDiagnostic(
   response: EndpointTestFetchResponse,
 ): Promise<EndpointTestResponseDiagnostic> {
-  const bodyText = await response.text();
+  const bodyText = await readResponseText(response);
   return {
     status: response.status,
     ok: response.status >= 200 && response.status < 300,
@@ -14,6 +14,14 @@ export async function createResponseDiagnostic(
     bodyText,
     parsedBody: parseResponseBody(bodyText),
   };
+}
+
+/*** Reads text only from a response that explicitly provides text access. */
+function readResponseText(response: EndpointTestFetchResponse): Promise<string> {
+  if (response.text === undefined) {
+    throw new Error('Endpoint response does not provide a text body accessor.');
+  }
+  return response.text();
 }
 
 function parseResponseBody(bodyText: string): DataContractValue | undefined {
