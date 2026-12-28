@@ -40,11 +40,13 @@ graph LR
   module_src_features_meteoswiss_constants_meteoSwiss_ts["src/features/meteoswiss/constants/meteoSwiss.ts"]
   module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts["src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"]
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts["src/features/meteoswiss/createMeteoSwissStacApi.ts"]
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts["src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"]
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts["src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"]
   module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts["src/features/meteoswiss/mapMeteoSwissRadarResult.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts["src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts["src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts["src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"]
+  module_src_features_meteoswiss_utils_odimAttributes_ts["src/features/meteoswiss/utils/odimAttributes.ts"]
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
@@ -90,6 +92,7 @@ graph LR
   module_src_packageInfo_ts["src/packageInfo.ts"]
   module_src_platform_index_ts["src/platform/index.ts"]
   module_src_rest_index_ts["src/rest/index.ts"]
+  module_src_test_runner_binary_ts["src/test-runner/binary.ts"]
   module_src_test_runner_index_ts["src/test-runner/index.ts"]
   module_src_test_runner_isDataContractValue_ts["src/test-runner/isDataContractValue.ts"]
   module_src_test_runner_response_ts["src/test-runner/response.ts"]
@@ -193,6 +196,9 @@ graph LR
   module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_rest_index_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_utils_odimAttributes_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
@@ -279,6 +285,9 @@ graph LR
   module_src_openapi_operation_ts --> module_src_openapi_schema_ts
   module_src_openapi_operation_ts --> module_src_openapi_types_ts
   module_src_openapi_schema_ts --> module_src_openapi_types_ts
+  module_src_test_runner_binary_ts --> module_src_test_runner_result_ts
+  module_src_test_runner_binary_ts --> module_src_test_runner_types_ts
+  module_src_test_runner_index_ts --> module_src_test_runner_binary_ts
   module_src_test_runner_index_ts --> module_src_test_runner_response_ts
   module_src_test_runner_index_ts --> module_src_test_runner_result_ts
   module_src_test_runner_index_ts --> module_src_test_runner_serialization_ts

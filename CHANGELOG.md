@@ -1,5 +1,15 @@
 # @ankhorage/data-sources
 
+## 2.13.0
+
+### Minor Changes
+
+- e513f9f: Add a server-side ODIM HDF5 decoder for MeteoSwiss PRECIP and CombiPrecip radar assets.
+
+### Patch Changes
+
+- 4a73d1d: Add explicit bounded binary endpoint responses.
+
 ## 2.12.5
 
 ### Patch Changes

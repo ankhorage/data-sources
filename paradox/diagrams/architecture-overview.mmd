@@ -173,6 +173,11 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_features_meteoswiss_createMeteoSwissStacApi_ts
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_rest_index_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts["src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_utils_odimAttributes_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts["src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"]
   package__ankhorage_data_sources -.-> module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts
@@ -202,6 +207,8 @@ graph TD
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_features_meteoswiss_utils_readStacPage_ts
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_flow_dataContractGuards_ts
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_utils_odimAttributes_ts["src/features/meteoswiss/utils/odimAttributes.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_meteoswiss_utils_odimAttributes_ts
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   package__ankhorage_data_sources -.-> module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
@@ -358,8 +365,13 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_platform_index_ts
   module_src_rest_index_ts["src/rest/index.ts"]
   package__ankhorage_data_sources -.-> module_src_rest_index_ts
+  module_src_test_runner_binary_ts["src/test-runner/binary.ts"]
+  package__ankhorage_data_sources -.-> module_src_test_runner_binary_ts
+  module_src_test_runner_binary_ts --> module_src_test_runner_result_ts
+  module_src_test_runner_binary_ts --> module_src_test_runner_types_ts
   module_src_test_runner_index_ts["src/test-runner/index.ts"]
   package__ankhorage_data_sources -.-> module_src_test_runner_index_ts
+  module_src_test_runner_index_ts --> module_src_test_runner_binary_ts
   module_src_test_runner_index_ts --> module_src_test_runner_response_ts
   module_src_test_runner_index_ts --> module_src_test_runner_result_ts
   module_src_test_runner_index_ts --> module_src_test_runner_serialization_ts

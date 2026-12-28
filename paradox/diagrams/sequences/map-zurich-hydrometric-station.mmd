@@ -1,11 +1,17 @@
 sequenceDiagram
   participant participant_finiteNumber as finiteNumber
   participant participant_mapZurichHydrometricStation as mapZurichHydrometricStation
+  participant participant_number as number
+  participant participant_optional as optional
   participant participant_text as text
   participant participant_toPosition as toPosition
   participant_mapZurichHydrometricStation->>participant_text: text()
   participant_text-->>participant_mapZurichHydrometricStation: return
   participant_mapZurichHydrometricStation->>participant_toPosition: toPosition()
   participant_toPosition->>participant_finiteNumber: finiteNumber()
+  participant_finiteNumber->>participant_number: number()
+  participant_number->>participant_optional: optional()
+  participant_optional-->>participant_number: return
+  participant_number-->>participant_finiteNumber: return
   participant_finiteNumber-->>participant_toPosition: return
   participant_toPosition-->>participant_mapZurichHydrometricStation: return

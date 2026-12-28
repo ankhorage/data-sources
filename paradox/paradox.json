@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.12.5",
+      "value": "v2.13.0",
       "color": "cb3837"
     },
     {
@@ -230,14 +230,14 @@
       "severity": "warning",
       "message": "Exported function testEndpoint has no documentation description.",
       "sourcePath": "src/test-runner/index.ts",
-      "line": 35
+      "line": 39
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function buildEndpointTestRequest has no documentation description.",
       "sourcePath": "src/test-runner/index.ts",
-      "line": 65
+      "line": 81
     }
   ],
   "config": null,
@@ -728,6 +728,18 @@
       ]
     },
     {
+      "path": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/features/meteoswiss/utils/odimAttributes.ts",
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "decodeMeteoSwissRadarAsync"
+      ]
+    },
+    {
       "path": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -789,6 +801,14 @@
       ],
       "exports": [
         "mapMeteoSwissSmnStationsResult"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/utils/odimAttributes.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "odimAttributes"
       ]
     },
     {
@@ -1320,17 +1340,24 @@
         "DatalakesVariableResult",
         "DatalakesWireValue",
         "DataSourcesPackageInfo",
+        "decodeMeteoSwissRadarAsync",
         "DEFAULT_OPENAPI_DISCOVERY_PATHS",
         "discoverOpenApi",
         "DiscoverOpenApiInput",
         "DiscoverOpenApiResult",
+        "EndpointTestBinaryData",
+        "EndpointTestBinaryInput",
+        "EndpointTestBinaryResponse",
+        "EndpointTestBinaryResult",
         "EndpointTestCredential",
         "EndpointTestCredentialResolver",
+        "EndpointTestFailure",
         "EndpointTestFetch",
         "EndpointTestFetchInit",
         "EndpointTestFetchResponse",
         "EndpointTestHeaders",
         "EndpointTestInput",
+        "EndpointTestInputBase",
         "EndpointTestInputValues",
         "EndpointTestRequestDiagnostic",
         "EndpointTestResponseDiagnostic",
@@ -1408,6 +1435,13 @@
         "MeteoSwissParameter",
         "MeteoSwissRadarAsset",
         "MeteoSwissRadarDay",
+        "MeteoSwissRadarDecodeInput",
+        "MeteoSwissRadarDecodeResult",
+        "MeteoSwissRadarGrid",
+        "MeteoSwissRadarGridSample",
+        "MeteoSwissRadarGridSelection",
+        "MeteoSwissRadarGridValue",
+        "MeteoSwissRadarQuality",
         "MeteoSwissRadarResult",
         "MeteoSwissSmnReading",
         "MeteoSwissSmnReadingsResult",
@@ -1681,13 +1715,19 @@
         "discoverOpenApi",
         "DiscoverOpenApiInput",
         "DiscoverOpenApiResult",
+        "EndpointTestBinaryData",
+        "EndpointTestBinaryInput",
+        "EndpointTestBinaryResponse",
+        "EndpointTestBinaryResult",
         "EndpointTestCredential",
         "EndpointTestCredentialResolver",
+        "EndpointTestFailure",
         "EndpointTestFetch",
         "EndpointTestFetchInit",
         "EndpointTestFetchResponse",
         "EndpointTestHeaders",
         "EndpointTestInput",
+        "EndpointTestInputBase",
         "EndpointTestInputValues",
         "EndpointTestRequestDiagnostic",
         "EndpointTestResponseDiagnostic",
@@ -1751,6 +1791,13 @@
         "MeteoSwissParameter",
         "MeteoSwissRadarAsset",
         "MeteoSwissRadarDay",
+        "MeteoSwissRadarDecodeInput",
+        "MeteoSwissRadarDecodeResult",
+        "MeteoSwissRadarGrid",
+        "MeteoSwissRadarGridSample",
+        "MeteoSwissRadarGridSelection",
+        "MeteoSwissRadarGridValue",
+        "MeteoSwissRadarQuality",
         "MeteoSwissRadarResult",
         "MeteoSwissSmnReading",
         "MeteoSwissSmnReadingsResult",
@@ -1854,9 +1901,21 @@
       ]
     },
     {
+      "path": "src/test-runner/binary.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/test-runner/result.ts",
+        "src/test-runner/types.ts"
+      ],
+      "exports": [
+        "createBinaryEndpointTestResult"
+      ]
+    },
+    {
       "path": "src/test-runner/index.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/test-runner/binary.ts",
         "src/test-runner/response.ts",
         "src/test-runner/result.ts",
         "src/test-runner/serialization.ts",
@@ -1864,13 +1923,19 @@
       ],
       "exports": [
         "buildEndpointTestRequest",
+        "EndpointTestBinaryData",
+        "EndpointTestBinaryInput",
+        "EndpointTestBinaryResponse",
+        "EndpointTestBinaryResult",
         "EndpointTestCredential",
         "EndpointTestCredentialResolver",
+        "EndpointTestFailure",
         "EndpointTestFetch",
         "EndpointTestFetchInit",
         "EndpointTestFetchResponse",
         "EndpointTestHeaders",
         "EndpointTestInput",
+        "EndpointTestInputBase",
         "EndpointTestInputValues",
         "EndpointTestRequestDiagnostic",
         "EndpointTestResponseDiagnostic",
@@ -1934,13 +1999,19 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "EndpointTestBinaryData",
+        "EndpointTestBinaryInput",
+        "EndpointTestBinaryResponse",
+        "EndpointTestBinaryResult",
         "EndpointTestCredential",
         "EndpointTestCredentialResolver",
+        "EndpointTestFailure",
         "EndpointTestFetch",
         "EndpointTestFetchInit",
         "EndpointTestFetchResponse",
         "EndpointTestHeaders",
         "EndpointTestInput",
+        "EndpointTestInputBase",
         "EndpointTestInputValues",
         "EndpointTestRequestDiagnostic",
         "EndpointTestResponseDiagnostic",
@@ -2054,6 +2125,13 @@
         "MeteoSwissParameter",
         "MeteoSwissRadarAsset",
         "MeteoSwissRadarDay",
+        "MeteoSwissRadarDecodeInput",
+        "MeteoSwissRadarDecodeResult",
+        "MeteoSwissRadarGrid",
+        "MeteoSwissRadarGridSample",
+        "MeteoSwissRadarGridSelection",
+        "MeteoSwissRadarGridValue",
+        "MeteoSwissRadarQuality",
         "MeteoSwissRadarResult",
         "MeteoSwissSmnReading",
         "MeteoSwissSmnReadingsResult",
@@ -3563,23 +3641,24 @@
       "modulePath": "src/test-runner/index.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 65,
+        "line": 81,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "EndpointTestBinaryInput",
         "EndpointTestInput",
         "EndpointTestResult"
       ],
       "signatures": [
         {
-          "label": "(input: EndpointTestInput) => Promise<EndpointTestResult>",
+          "label": "(input: EndpointTestBinaryInput | EndpointTestInput) => Promise<EndpointTestResult>",
           "parameters": [
             {
               "name": "input",
-              "type": "EndpointTestInput",
+              "type": "EndpointTestBinaryInput | EndpointTestInput",
               "required": true,
               "description": null
             }
@@ -5981,6 +6060,45 @@
       "structuredRows": []
     },
     {
+      "name": "decodeMeteoSwissRadarAsync",
+      "title": null,
+      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissRadarDecodeInput",
+        "MeteoSwissRadarDecodeResult"
+      ],
+      "signatures": [
+        {
+          "label": "(input: MeteoSwissRadarDecodeInput) => Promise<MeteoSwissRadarDecodeResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "MeteoSwissRadarDecodeInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<MeteoSwissRadarDecodeResult>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "DEFAULT_OPENAPI_DISCOVERY_PATHS",
       "title": null,
       "description": null,
@@ -6152,6 +6270,200 @@
       "structuredRows": []
     },
     {
+      "name": "EndpointTestBinaryData",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/test-runner/types.ts",
+      "sourceLocation": {
+        "filePath": "src/test-runner/types.ts",
+        "line": 84,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EndpointTestBinaryResponse"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "bytes",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "response",
+          "kind": "property",
+          "type": "EndpointTestBinaryResponse",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EndpointTestBinaryInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/test-runner/types.ts",
+      "sourceLocation": {
+        "filePath": "src/test-runner/types.ts",
+        "line": 54,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EndpointTestCredentialResolver",
+        "EndpointTestFetch"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "api",
+          "kind": "property",
+          "type": "ApiDefinition",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "credentialResolver",
+          "kind": "property",
+          "type": "EndpointTestCredentialResolver | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dryRun",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "endpointId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "fetch",
+          "kind": "property",
+          "type": "EndpointTestFetch | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maxResponseBytes",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "responseType",
+          "kind": "property",
+          "type": "\"binary\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "values",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue>> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EndpointTestBinaryResponse",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/test-runner/types.ts",
+      "sourceLocation": {
+        "filePath": "src/test-runner/types.ts",
+        "line": 78,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "headers",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>> | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "status",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EndpointTestBinaryResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/test-runner/types.ts",
+      "sourceLocation": {
+        "filePath": "src/test-runner/types.ts",
+        "line": 106,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "EndpointTestCredential",
       "title": null,
       "description": null,
@@ -6211,6 +6523,61 @@
       "structuredRows": []
     },
     {
+      "name": "EndpointTestFailure",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/test-runner/types.ts",
+      "sourceLocation": {
+        "filePath": "src/test-runner/types.ts",
+        "line": 89,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EndpointTestBinaryResponse",
+        "EndpointTestRequestDiagnostic",
+        "EndpointTestResponseDiagnostic"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "type": "readonly DataSourceDiagnostic[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "ok",
+          "kind": "property",
+          "type": "false",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "request",
+          "kind": "property",
+          "type": "EndpointTestRequestDiagnostic | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "response",
+          "kind": "property",
+          "type": "EndpointTestResponseDiagnostic | EndpointTestBinaryResponse | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "EndpointTestFetch",
       "title": null,
       "description": null,
@@ -6221,7 +6588,7 @@
       "modulePath": "src/test-runner/types.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/types.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -6297,6 +6664,13 @@
       "signatures": [],
       "members": [
         {
+          "name": "arrayBuffer",
+          "kind": "method",
+          "type": "((maxBytes: number) => Promise<ArrayBuffer>) | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "headers",
           "kind": "property",
           "type": "Readonly<Record<string, string>> | undefined",
@@ -6313,8 +6687,8 @@
         {
           "name": "text",
           "kind": "method",
-          "type": "() => Promise<string>",
-          "required": true,
+          "type": "(() => Promise<string>) | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -6353,7 +6727,89 @@
       "modulePath": "src/test-runner/types.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/types.ts",
-        "line": 39,
+        "line": 50,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EndpointTestCredentialResolver",
+        "EndpointTestFetch"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "api",
+          "kind": "property",
+          "type": "ApiDefinition",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "credentialResolver",
+          "kind": "property",
+          "type": "EndpointTestCredentialResolver | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "dryRun",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "endpointId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "fetch",
+          "kind": "property",
+          "type": "EndpointTestFetch | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "operationId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "responseType",
+          "kind": "property",
+          "type": "\"text\" | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "values",
+          "kind": "property",
+          "type": "Readonly<Record<string, import(\"@ankhorage/contracts/dist/serializable\").SerializableValue>> | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EndpointTestInputBase",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/test-runner/types.ts",
+      "sourceLocation": {
+        "filePath": "src/test-runner/types.ts",
+        "line": 40,
         "column": 1
       },
       "exportPaths": [
@@ -6450,7 +6906,7 @@
       "modulePath": "src/test-runner/types.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/types.ts",
-        "line": 49,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -6529,7 +6985,7 @@
       "modulePath": "src/test-runner/types.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/types.ts",
-        "line": 60,
+        "line": 70,
         "column": 1
       },
       "exportPaths": [
@@ -6587,7 +7043,7 @@
       "modulePath": "src/test-runner/types.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/types.ts",
-        "line": 68,
+        "line": 96,
         "column": 1
       },
       "exportPaths": [
@@ -10012,6 +10468,352 @@
       "structuredRows": []
     },
     {
+      "name": "MeteoSwissRadarDecodeInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 152,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissAsset",
+        "MeteoSwissRadarGridSelection"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "asset",
+          "kind": "property",
+          "type": "MeteoSwissAsset",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "bytes",
+          "kind": "property",
+          "type": "Uint8Array<ArrayBufferLike>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selections",
+          "kind": "property",
+          "type": "readonly MeteoSwissRadarGridSelection[] | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarDecodeResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 159,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissAsset",
+        "MeteoSwissRadarGrid",
+        "MeteoSwissRadarGridSample",
+        "MeteoSwissRadarQuality",
+        "MeteoSwissSource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "accumulationMinutes",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "asset",
+          "kind": "property",
+          "type": "MeteoSwissAsset",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "grid",
+          "kind": "property",
+          "type": "MeteoSwissRadarGrid",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "interval",
+          "kind": "property",
+          "type": "{ readonly end: string; readonly start: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "product",
+          "kind": "property",
+          "type": "\"combiprecip\" | \"precip\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "quality",
+          "kind": "property",
+          "type": "readonly MeteoSwissRadarQuality[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "samples",
+          "kind": "property",
+          "type": "readonly MeteoSwissRadarGridSample[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "MeteoSwissSource",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "\"mm\" | \"mm/h\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarGrid",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 136,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "columns",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "crs",
+          "kind": "property",
+          "type": "\"EPSG:2056\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "projection",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "rows",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "xScaleMeters",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "yScaleMeters",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarGridSample",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 131,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MeteoSwissRadarGridValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "column",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "row",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "MeteoSwissRadarGridValue",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarGridSelection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 117,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "column",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "row",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarGridValue",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 123,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarQuality",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 146,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "string | number",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "MeteoSwissRadarResult",
       "title": null,
       "description": null,
@@ -12527,17 +13329,36 @@
       "modulePath": "src/test-runner/index.ts",
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 35,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "EndpointTestBinaryData",
+        "EndpointTestBinaryInput",
+        "EndpointTestBinaryResult",
+        "EndpointTestFailure",
         "EndpointTestInput",
+        "EndpointTestRequestDiagnostic",
+        "EndpointTestResponseDiagnostic",
         "EndpointTestResult"
       ],
       "signatures": [
+        {
+          "label": "(input: EndpointTestBinaryInput) => Promise<EndpointTestBinaryResult>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "EndpointTestBinaryInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<EndpointTestBinaryResult>",
+          "returnDescription": null
+        },
         {
           "label": "(input: EndpointTestInput) => Promise<EndpointTestResult>",
           "parameters": [
@@ -12549,6 +13370,19 @@
             }
           ],
           "returnType": "Promise<EndpointTestResult>",
+          "returnDescription": null
+        },
+        {
+          "label": "(input: EndpointTestBinaryInput | EndpointTestInput) => Promise<import(\"./types.js\").EndpointTestFailure | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import(\"./types.js\").EndpointTestBinaryData; } | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import(\"@ankhorage/contracts/data\").DataContractValue; readonly response?: import(\"./types.js\").EndpointTestResponseDiagnostic; }>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "EndpointTestBinaryInput | EndpointTestInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<import(\"./types.js\").EndpointTestFailure | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import(\"./types.js\").EndpointTestBinaryData; } | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import(\"@ankhorage/contracts/data\").DataContractValue; readonly response?: import(\"./types.js\").EndpointTestResponseDiagnostic; }>",
           "returnDescription": null
         }
       ],
@@ -15287,6 +16121,226 @@
       }
     },
     {
+      "name": "decodeMeteoSwissRadarAsync",
+      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "decodeFile",
+      "description": "Decode the documented ODIM groups after h5wasm has opened the caller-owned bytes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertSelectionCount",
+      "description": "Bound caller selection work before any HDF5 data slices are read.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 104,
+        "column": 1
+      }
+    },
+    {
+      "name": "requireGroup",
+      "description": "Require an ODIM group at the documented HDF5 path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "requireDataset",
+      "description": "Require the one two-dimensional raster dataset supported by these products.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 116,
+        "column": 1
+      }
+    },
+    {
+      "name": "requireRasterShape",
+      "description": "Validate the HDF5 matrix shape against the published ODIM `/where` dimensions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 122,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertGridDimensions",
+      "description": "Confirm that ODIM `/where` dimensions describe the decoded data matrix exactly.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGrid",
+      "description": "Read the published Swiss LV95 grid metadata after its dimensions have been validated.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 145,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDimension",
+      "description": "Read one positive, safely representable ODIM grid dimension.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProduct",
+      "description": "Identify only the precipitation products documented by MeteoSwiss from ODIM producer metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "readUnit",
+      "description": "Validate the product-specific ODIM quantity and obtain its documented standard unit.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 172,
+        "column": 1
+      }
+    },
+    {
+      "name": "readInterval",
+      "description": "Parse the start and end dates supplied by the ODIM dataset group as UTC instants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 195,
+        "column": 1
+      }
+    },
+    {
+      "name": "toUtcTimestamp",
+      "description": "Convert documented YYYYMMDD and HHMMSS metadata into an ISO UTC timestamp.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 210,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSamples",
+      "description": "Read only bounded HDF5 cell slices and apply the documented gain and offset.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 230,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertGridSelection",
+      "description": "Reject non-integer or out-of-coverage matrix selections before slicing the raster.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 254,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSampledNumber",
+      "description": "Convert the one-element HDF5 selection to a JavaScript number.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 271,
+        "column": 1
+      }
+    },
+    {
+      "name": "toGridValue",
+      "description": "Keep ODIM no-data, below-detection-limit, zero, and invalid samples separate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 290,
+        "column": 1
+      }
+    },
+    {
+      "name": "sameOdimNumber",
+      "description": "Compare ODIM numeric sentinel values while preserving NaN sentinels.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 308,
+        "column": 1
+      }
+    },
+    {
+      "name": "readProjection",
+      "description": "Read the projection string required for the MeteoSwiss EPSG:2056 grid.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 313,
+        "column": 1
+      }
+    },
+    {
+      "name": "readQuality",
+      "description": "Preserve product-quality metadata without inferring an undocumented quality scale.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 320,
+        "column": 1
+      }
+    },
+    {
       "name": "mapMeteoSwissParametersCsv",
       "description": "Map the published parameter dictionary, using its English descriptions and source units.\n\nReturns `undefined` for a file that is not the dictionary. Throws when the file was not decoded\nas Windows-1252, because that would silently corrupt units.",
       "see": [],
@@ -15437,6 +16491,50 @@
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
         "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "number",
+      "description": "Read one numeric ODIM attribute, allowing documented non-finite sentinel values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/odimAttributes.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "optionalString",
+      "description": "Read the first available non-empty string among documented provider casing variants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/odimAttributes.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "optional",
+      "description": "Read an optional scalar ODIM attribute through h5wasm's HDF5 attribute abstraction.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/odimAttributes.ts",
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "string",
+      "description": "Read the first available string attribute among documented provider casing variants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/utils/odimAttributes.ts",
+        "line": 41,
         "column": 1
       }
     },
@@ -17227,13 +18325,90 @@
       }
     },
     {
+      "name": "createBinaryEndpointTestResult",
+      "description": "Creates a byte result without placing raw response data in diagnostics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/binary.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBinaryResponseMetadata",
+      "description": "Maps only response metadata needed by binary consumers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/binary.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "createHttpFailure",
+      "description": "Preserves the canonical HTTP failure behavior for binary operations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/binary.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "responseLimitFailure",
+      "description": "Creates a diagnostic without retaining an oversized response body.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/binary.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "exceedsBinaryResponseLimit",
+      "description": "Uses declared content length to reject an oversized response before reading it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/binary.ts",
+        "line": 88,
+        "column": 1
+      }
+    },
+    {
       "name": "testEndpoint",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 35,
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "testEndpoint",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/index.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "testEndpoint",
+      "description": "Executes a canonical endpoint request and returns its explicitly selected response representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/index.ts",
+        "line": 42,
         "column": 1
       }
     },
@@ -17244,7 +18419,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 65,
+        "line": 81,
         "column": 1
       }
     },
@@ -17255,7 +18430,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 99,
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "isValidBinaryResponseLimit",
+      "description": "Rejects values that cannot safely bound a binary response.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/index.ts",
+        "line": 141,
         "column": 1
       }
     },
@@ -17266,7 +18452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 124,
+        "line": 145,
         "column": 1
       }
     },
@@ -17277,7 +18463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 130,
+        "line": 153,
         "column": 1
       }
     },
@@ -17288,7 +18474,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 157,
+        "line": 180,
         "column": 1
       }
     },
@@ -17299,7 +18485,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 168,
+        "line": 191,
         "column": 1
       }
     },
@@ -17310,7 +18496,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 213,
+        "line": 236,
         "column": 1
       }
     },
@@ -17321,7 +18507,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 250,
+        "line": 273,
         "column": 1
       }
     },
@@ -17332,7 +18518,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/index.ts",
-        "line": 255,
+        "line": 278,
         "column": 1
       }
     },
@@ -17359,13 +18545,24 @@
       }
     },
     {
+      "name": "readResponseText",
+      "description": "Reads text only from a response that explicitly provides text access.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/response.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
       "name": "parseResponseBody",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/response.ts",
-        "line": 19,
+        "line": 27,
         "column": 1
       }
     },
@@ -17376,7 +18573,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/result.ts",
-        "line": 10,
+        "line": 11,
         "column": 1
       }
     },
@@ -17387,7 +18584,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/result.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       }
     },
@@ -17398,7 +18595,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/result.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -17734,6 +18931,14 @@
       "sourcePath": "src/features/geodata/createZurichHydrometricStationsApi.ts",
       "symbolName": "createZurichHydrometricStationsApi",
       "description": "Create the public, read-only descriptor for Canton of Zurich hydrometric station metadata.\n\nThe WFS layer publishes where and what is measured, not measurements. GeoJSON requests default to\nEPSG:4326, which the service answers as longitude-latitude (CRS84). CSV keeps the native LV95\ngeometry.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "decodeMeteoSwissRadarAsync",
+      "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+      "symbolName": "decodeMeteoSwissRadarAsync",
+      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
       "isReadme": false
     },
     {
@@ -18183,6 +19388,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -18841,6 +20051,21 @@
         "sourcePath": "src/platform/index.ts"
       },
       {
+        "fromPath": "src/test-runner/binary.ts",
+        "toPath": "src/test-runner/result.ts",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromPath": "src/test-runner/binary.ts",
+        "toPath": "src/test-runner/types.ts",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromPath": "src/test-runner/index.ts",
+        "toPath": "src/test-runner/binary.ts",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
         "fromPath": "src/test-runner/index.ts",
         "toPath": "src/test-runner/response.ts",
         "sourcePath": "src/test-runner/index.ts"
@@ -19184,6 +20409,21 @@
         "fromPath": "src/features/meteoswiss/createMeteoSwissStacApi.ts",
         "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
         "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toPath": "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toPath": "src/features/meteoswiss/utils/odimAttributes.ts",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
       },
       {
         "fromPath": "src/features/meteoswiss/mapMeteoSwissParametersCsv.ts",
@@ -20640,9 +21880,75 @@
         "sourcePath": "src/rest/index.ts"
       },
       {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "createBinaryResponseMetadata",
+        "callExpression": "createBinaryResponseMetadata",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "createHttpFailure",
+        "callExpression": "createHttpFailure",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "exceedsBinaryResponseLimit",
+        "callExpression": "exceedsBinaryResponseLimit",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "responseLimitFailure",
+        "callExpression": "responseLimitFailure",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "createDiagnostic",
+        "callExpression": "createDiagnostic",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createBinaryEndpointTestResult",
+        "toSymbol": "arrayBuffer",
+        "callExpression": "response.arrayBuffer",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createHttpFailure",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "createHttpFailure",
+        "toSymbol": "createDiagnostic",
+        "callExpression": "createDiagnostic",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "responseLimitFailure",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
+        "fromSymbol": "responseLimitFailure",
+        "toSymbol": "createDiagnostic",
+        "callExpression": "createDiagnostic",
+        "sourcePath": "src/test-runner/binary.ts"
+      },
+      {
         "fromSymbol": "testEndpoint",
-        "toSymbol": "buildEndpointTestRequest",
-        "callExpression": "buildEndpointTestRequest",
+        "toSymbol": "isValidBinaryResponseLimit",
+        "callExpression": "isValidBinaryResponseLimit",
         "sourcePath": "src/test-runner/index.ts"
       },
       {
@@ -20659,8 +21965,20 @@
       },
       {
         "fromSymbol": "testEndpoint",
+        "toSymbol": "buildEndpointTestRequest",
+        "callExpression": "buildEndpointTestRequest",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
         "toSymbol": "fetch",
         "callExpression": "input.fetch",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toSymbol": "createBinaryEndpointTestResult",
+        "callExpression": "createBinaryEndpointTestResult",
         "sourcePath": "src/test-runner/index.ts"
       },
       {
@@ -20833,14 +22151,20 @@
       },
       {
         "fromSymbol": "createResponseDiagnostic",
-        "toSymbol": "text",
-        "callExpression": "response.text",
+        "toSymbol": "readResponseText",
+        "callExpression": "readResponseText",
         "sourcePath": "src/test-runner/response.ts"
       },
       {
         "fromSymbol": "createResponseDiagnostic",
         "toSymbol": "parseResponseBody",
         "callExpression": "parseResponseBody",
+        "sourcePath": "src/test-runner/response.ts"
+      },
+      {
+        "fromSymbol": "readResponseText",
+        "toSymbol": "text",
+        "callExpression": "response.text",
         "sourcePath": "src/test-runner/response.ts"
       },
       {
@@ -21220,6 +22544,180 @@
         "toSymbol": "normalizeManualRestApi",
         "callExpression": "normalizeManualRestApi",
         "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromSymbol": "decodeMeteoSwissRadarAsync",
+        "toSymbol": "assertSelectionCount",
+        "callExpression": "assertSelectionCount",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeMeteoSwissRadarAsync",
+        "toSymbol": "decodeFile",
+        "callExpression": "decodeFile",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "requireDataset",
+        "callExpression": "requireDataset",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "requireGroup",
+        "callExpression": "requireGroup",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "requireRasterShape",
+        "callExpression": "requireRasterShape",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "assertGridDimensions",
+        "callExpression": "assertGridDimensions",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "readGrid",
+        "callExpression": "readGrid",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "readProduct",
+        "callExpression": "readProduct",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "readUnit",
+        "callExpression": "readUnit",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "finiteNumber",
+        "callExpression": "odimAttributes.finiteNumber",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "number",
+        "callExpression": "odimAttributes.number",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "readInterval",
+        "callExpression": "readInterval",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "readSamples",
+        "callExpression": "readSamples",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
+        "toSymbol": "readQuality",
+        "callExpression": "readQuality",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "assertGridDimensions",
+        "toSymbol": "readDimension",
+        "callExpression": "readDimension",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readGrid",
+        "toSymbol": "readProjection",
+        "callExpression": "readProjection",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readGrid",
+        "toSymbol": "finiteNumber",
+        "callExpression": "odimAttributes.finiteNumber",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readDimension",
+        "toSymbol": "optional",
+        "callExpression": "odimAttributes.optional",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readProduct",
+        "toSymbol": "string",
+        "callExpression": "odimAttributes.string",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readUnit",
+        "toSymbol": "string",
+        "callExpression": "odimAttributes.string",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readUnit",
+        "toSymbol": "optionalString",
+        "callExpression": "odimAttributes.optionalString",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readInterval",
+        "toSymbol": "toUtcTimestamp",
+        "callExpression": "toUtcTimestamp",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readInterval",
+        "toSymbol": "string",
+        "callExpression": "odimAttributes.string",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toSymbol": "assertGridSelection",
+        "callExpression": "assertGridSelection",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toSymbol": "readSampledNumber",
+        "callExpression": "readSampledNumber",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toSymbol": "toGridValue",
+        "callExpression": "toGridValue",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "toGridValue",
+        "toSymbol": "sameOdimNumber",
+        "callExpression": "sameOdimNumber",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readProjection",
+        "toSymbol": "string",
+        "callExpression": "odimAttributes.string",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toSymbol": "optional",
+        "callExpression": "odimAttributes.optional",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
       },
       {
         "fromSymbol": "mapMeteoSwissParametersCsv",
@@ -21726,6 +23224,30 @@
         "sourcePath": "src/features/bafu/utils/readBafuUnit.ts"
       },
       {
+        "fromSymbol": "finiteNumber",
+        "toSymbol": "number",
+        "callExpression": "number",
+        "sourcePath": "src/features/meteoswiss/utils/odimAttributes.ts"
+      },
+      {
+        "fromSymbol": "number",
+        "toSymbol": "optional",
+        "callExpression": "optional",
+        "sourcePath": "src/features/meteoswiss/utils/odimAttributes.ts"
+      },
+      {
+        "fromSymbol": "optionalString",
+        "toSymbol": "optional",
+        "callExpression": "optional",
+        "sourcePath": "src/features/meteoswiss/utils/odimAttributes.ts"
+      },
+      {
+        "fromSymbol": "string",
+        "toSymbol": "optionalString",
+        "callExpression": "optionalString",
+        "sourcePath": "src/features/meteoswiss/utils/odimAttributes.ts"
+      },
+      {
         "fromSymbol": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
         "toSymbol": "splitFields",
         "callExpression": "splitFields",
@@ -22011,6 +23533,16 @@
         "fromSymbol": "createMeteoSwissStacApi",
         "toType": "ExternalRestApiDefinition",
         "sourcePath": "src/features/meteoswiss/createMeteoSwissStacApi.ts"
+      },
+      {
+        "fromSymbol": "decodeMeteoSwissRadarAsync",
+        "toType": "MeteoSwissRadarDecodeInput",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeMeteoSwissRadarAsync",
+        "toType": "MeteoSwissRadarDecodeResult",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
       },
       {
         "fromSymbol": "mapMeteoSwissParametersCsv",
@@ -22939,12 +24471,57 @@
       },
       {
         "fromSymbol": "testEndpoint",
+        "toType": "DataContractValue",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toType": "DataSourceDiagnostic",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toType": "EndpointTestBinaryData",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toType": "EndpointTestBinaryInput",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toType": "EndpointTestBinaryResult",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toType": "EndpointTestFailure",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
         "toType": "EndpointTestInput",
         "sourcePath": "src/test-runner/index.ts"
       },
       {
         "fromSymbol": "testEndpoint",
+        "toType": "EndpointTestRequestDiagnostic",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
+        "toType": "EndpointTestResponseDiagnostic",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "testEndpoint",
         "toType": "EndpointTestResult",
+        "sourcePath": "src/test-runner/index.ts"
+      },
+      {
+        "fromSymbol": "buildEndpointTestRequest",
+        "toType": "EndpointTestBinaryInput",
         "sourcePath": "src/test-runner/index.ts"
       },
       {
@@ -22974,7 +24551,37 @@
       },
       {
         "fromSymbol": "EndpointTestFetchResponse",
+        "toType": "ArrayBuffer",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestFetchResponse",
         "toType": "Readonly",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestInputBase",
+        "toType": "ApiDefinition",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestInputBase",
+        "toType": "EndpointTestCredentialResolver",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestInputBase",
+        "toType": "EndpointTestFetch",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestInputBase",
+        "toType": "Readonly",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestInputBase",
+        "toType": "SerializableValue",
         "sourcePath": "src/test-runner/types.ts"
       },
       {
@@ -23003,6 +24610,31 @@
         "sourcePath": "src/test-runner/types.ts"
       },
       {
+        "fromSymbol": "EndpointTestBinaryInput",
+        "toType": "ApiDefinition",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryInput",
+        "toType": "EndpointTestCredentialResolver",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryInput",
+        "toType": "EndpointTestFetch",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryInput",
+        "toType": "Readonly",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryInput",
+        "toType": "SerializableValue",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
         "fromSymbol": "EndpointTestRequestDiagnostic",
         "toType": "Readonly",
         "sourcePath": "src/test-runner/types.ts"
@@ -23015,6 +24647,46 @@
       {
         "fromSymbol": "EndpointTestResponseDiagnostic",
         "toType": "SerializableValue",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryResponse",
+        "toType": "Readonly",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryData",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryData",
+        "toType": "EndpointTestBinaryResponse",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestBinaryData",
+        "toType": "Uint8Array",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestFailure",
+        "toType": "DataSourceDiagnostic",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestFailure",
+        "toType": "EndpointTestBinaryResponse",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestFailure",
+        "toType": "EndpointTestRequestDiagnostic",
+        "sourcePath": "src/test-runner/types.ts"
+      },
+      {
+        "fromSymbol": "EndpointTestFailure",
+        "toType": "EndpointTestResponseDiagnostic",
         "sourcePath": "src/test-runner/types.ts"
       },
       {
@@ -23384,6 +25056,61 @@
       },
       {
         "fromSymbol": "MeteoSwissRadarResult",
+        "toType": "MeteoSwissSource",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarGridSample",
+        "toType": "MeteoSwissRadarGridValue",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarGrid",
+        "toType": "EPSG",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeInput",
+        "toType": "ArrayBufferLike",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeInput",
+        "toType": "MeteoSwissAsset",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeInput",
+        "toType": "MeteoSwissRadarGridSelection",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeInput",
+        "toType": "Uint8Array",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeResult",
+        "toType": "MeteoSwissAsset",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeResult",
+        "toType": "MeteoSwissRadarGrid",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeResult",
+        "toType": "MeteoSwissRadarGridSample",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeResult",
+        "toType": "MeteoSwissRadarQuality",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarDecodeResult",
         "toType": "MeteoSwissSource",
         "sourcePath": "src/types/meteoSwiss.ts"
       },

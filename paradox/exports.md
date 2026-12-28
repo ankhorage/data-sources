@@ -381,12 +381,12 @@ Source: `src/types/bafu.ts:71:1`
 
 Kind: `function`
 Module: `src/test-runner/index.ts`
-Source: `src/test-runner/index.ts:65:1`
+Source: `src/test-runner/index.ts:81:1`
 
 ### Signatures
 
-- `(input: EndpointTestInput) => Promise<EndpointTestResult>`
-  - input: `EndpointTestInput`
+- `(input: EndpointTestBinaryInput | EndpointTestInput) => Promise<EndpointTestResult>`
+  - input: `EndpointTestBinaryInput | EndpointTestInput`
   - returns: `Promise<EndpointTestResult>`
 
 ## createBafuHistoricalObservationsRequest
@@ -1169,6 +1169,23 @@ Source: `src/packageInfo.ts:20:1`
 | supportedApiProtocols | property | `readonly ["graphql", "rest"]` | yes |  |
 | supportedKinds | property | `readonly ["database"]` | yes |  |
 
+## decodeMeteoSwissRadarAsync
+
+Kind: `function`
+Module: `src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts`
+Source: `src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts:29:1`
+
+Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.
+
+The decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and
+no-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.
+
+### Signatures
+
+- `(input: MeteoSwissRadarDecodeInput) => Promise<MeteoSwissRadarDecodeResult>`
+  - input: `MeteoSwissRadarDecodeInput`
+  - returns: `Promise<MeteoSwissRadarDecodeResult>`
+
 ## DEFAULT_OPENAPI_DISCOVERY_PATHS
 
 Kind: `value`
@@ -1215,6 +1232,59 @@ Kind: `unknown`
 Module: `src/discovery/index.ts`
 Source: `src/discovery/index.ts:75:1`
 
+## EndpointTestBinaryData
+
+Kind: `type`
+Module: `src/test-runner/types.ts`
+Source: `src/test-runner/types.ts:84:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| bytes | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| response | property | `EndpointTestBinaryResponse` | yes |  |
+
+## EndpointTestBinaryInput
+
+Kind: `type`
+Module: `src/test-runner/types.ts`
+Source: `src/test-runner/types.ts:54:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ApiDefinition` | yes |  |
+| credentialResolver | property | `EndpointTestCredentialResolver \| undefined` | no |  |
+| dryRun | property | `boolean \| undefined` | no |  |
+| endpointId | property | `string` | yes |  |
+| fetch | property | `EndpointTestFetch \| undefined` | no |  |
+| maxResponseBytes | property | `number` | yes |  |
+| operationId | property | `string` | yes |  |
+| responseType | property | `"binary"` | yes |  |
+| values | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>> \| undefined` | no |  |
+
+## EndpointTestBinaryResponse
+
+Kind: `type`
+Module: `src/test-runner/types.ts`
+Source: `src/test-runner/types.ts:78:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| headers | property | `Readonly<Record<string, string>> \| undefined` | no |  |
+| ok | property | `boolean` | yes |  |
+| status | property | `number` | yes |  |
+
+## EndpointTestBinaryResult
+
+Kind: `unknown`
+Module: `src/test-runner/types.ts`
+Source: `src/test-runner/types.ts:106:1`
+
 ## EndpointTestCredential
 
 Kind: `type`
@@ -1234,11 +1304,26 @@ Kind: `unknown`
 Module: `src/test-runner/types.ts`
 Source: `src/test-runner/types.ts:18:1`
 
+## EndpointTestFailure
+
+Kind: `type`
+Module: `src/test-runner/types.ts`
+Source: `src/test-runner/types.ts:89:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| diagnostics | property | `readonly DataSourceDiagnostic[]` | yes |  |
+| ok | property | `false` | yes |  |
+| request | property | `EndpointTestRequestDiagnostic \| undefined` | no |  |
+| response | property | `EndpointTestResponseDiagnostic \| EndpointTestBinaryResponse \| undefined` | no |  |
+
 ## EndpointTestFetch
 
 Kind: `unknown`
 Module: `src/test-runner/types.ts`
-Source: `src/test-runner/types.ts:34:1`
+Source: `src/test-runner/types.ts:35:1`
 
 ## EndpointTestFetchInit
 
@@ -1264,9 +1349,10 @@ Source: `src/test-runner/types.ts:28:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| arrayBuffer | method | `((maxBytes: number) => Promise<ArrayBuffer>) \| undefined` | no |  |
 | headers | property | `Readonly<Record<string, string>> \| undefined` | no |  |
 | status | property | `number` | yes |  |
-| text | method | `() => Promise<string>` | yes |  |
+| text | method | `(() => Promise<string>) \| undefined` | no |  |
 
 ## EndpointTestHeaders
 
@@ -1278,7 +1364,26 @@ Source: `src/test-runner/types.ts:11:1`
 
 Kind: `type`
 Module: `src/test-runner/types.ts`
-Source: `src/test-runner/types.ts:39:1`
+Source: `src/test-runner/types.ts:50:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| api | property | `ApiDefinition` | yes |  |
+| credentialResolver | property | `EndpointTestCredentialResolver \| undefined` | no |  |
+| dryRun | property | `boolean \| undefined` | no |  |
+| endpointId | property | `string` | yes |  |
+| fetch | property | `EndpointTestFetch \| undefined` | no |  |
+| operationId | property | `string` | yes |  |
+| responseType | property | `"text" \| undefined` | no |  |
+| values | property | `Readonly<Record<string, import("@ankhorage/contracts/dist/serializable").SerializableValue>> \| undefined` | no |  |
+
+## EndpointTestInputBase
+
+Kind: `type`
+Module: `src/test-runner/types.ts`
+Source: `src/test-runner/types.ts:40:1`
 
 ### Members
 
@@ -1302,7 +1407,7 @@ Source: `src/test-runner/types.ts:10:1`
 
 Kind: `type`
 Module: `src/test-runner/types.ts`
-Source: `src/test-runner/types.ts:49:1`
+Source: `src/test-runner/types.ts:59:1`
 
 ### Members
 
@@ -1321,7 +1426,7 @@ Source: `src/test-runner/types.ts:49:1`
 
 Kind: `type`
 Module: `src/test-runner/types.ts`
-Source: `src/test-runner/types.ts:60:1`
+Source: `src/test-runner/types.ts:70:1`
 
 ### Members
 
@@ -1337,7 +1442,7 @@ Source: `src/test-runner/types.ts:60:1`
 
 Kind: `unknown`
 Module: `src/test-runner/types.ts`
-Source: `src/test-runner/types.ts:68:1`
+Source: `src/test-runner/types.ts:96:1`
 
 ## ExternalApiFetch
 
@@ -2392,6 +2497,103 @@ Source: `src/types/meteoSwiss.ts:100:1`
 | itemId | property | `string` | yes |  |
 | updated | property | `string \| undefined` | no |  |
 
+## MeteoSwissRadarDecodeInput
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:152:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| asset | property | `MeteoSwissAsset` | yes |  |
+| bytes | property | `Uint8Array<ArrayBufferLike>` | yes |  |
+| selections | property | `readonly MeteoSwissRadarGridSelection[] \| undefined` | no |  |
+
+## MeteoSwissRadarDecodeResult
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:159:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| accumulationMinutes | property | `number \| undefined` | no |  |
+| asset | property | `MeteoSwissAsset` | yes |  |
+| grid | property | `MeteoSwissRadarGrid` | yes |  |
+| interval | property | `{ readonly end: string; readonly start: string; }` | yes |  |
+| product | property | `"combiprecip" \| "precip"` | yes |  |
+| quality | property | `readonly MeteoSwissRadarQuality[]` | yes |  |
+| samples | property | `readonly MeteoSwissRadarGridSample[]` | yes |  |
+| source | property | `MeteoSwissSource` | yes |  |
+| unit | property | `"mm" \| "mm/h"` | yes |  |
+
+## MeteoSwissRadarGrid
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:136:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| columns | property | `number` | yes |  |
+| crs | property | `"EPSG:2056"` | yes |  |
+| projection | property | `string` | yes |  |
+| rows | property | `number` | yes |  |
+| xScaleMeters | property | `number` | yes |  |
+| yScaleMeters | property | `number` | yes |  |
+
+## MeteoSwissRadarGridSample
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:131:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| column | property | `number` | yes |  |
+| row | property | `number` | yes |  |
+| value | property | `MeteoSwissRadarGridValue` | yes |  |
+
+## MeteoSwissRadarGridSelection
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:117:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| column | property | `number` | yes |  |
+| row | property | `number` | yes |  |
+
+## MeteoSwissRadarGridValue
+
+Kind: `unknown`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:123:1`
+
+## MeteoSwissRadarQuality
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:146:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string` | yes |  |
+| value | property | `string \| number` | yes |  |
+
 ## MeteoSwissRadarResult
 
 Kind: `type`
@@ -3075,13 +3277,19 @@ Source: `src/packageInfo.ts:18:1`
 
 Kind: `function`
 Module: `src/test-runner/index.ts`
-Source: `src/test-runner/index.ts:35:1`
+Source: `src/test-runner/index.ts:39:1`
 
 ### Signatures
 
+- `(input: EndpointTestBinaryInput) => Promise<EndpointTestBinaryResult>`
+  - input: `EndpointTestBinaryInput`
+  - returns: `Promise<EndpointTestBinaryResult>`
 - `(input: EndpointTestInput) => Promise<EndpointTestResult>`
   - input: `EndpointTestInput`
   - returns: `Promise<EndpointTestResult>`
+- `(input: EndpointTestBinaryInput | EndpointTestInput) => Promise<import("./types.js").EndpointTestFailure | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("./types.js").EndpointTestBinaryData; } | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("@ankhorage/contracts/data").DataContractValue; readonly response?: import("./types.js").EndpointTestResponseDiagnostic; }>`
+  - input: `EndpointTestBinaryInput | EndpointTestInput`
+  - returns: `Promise<import("./types.js").EndpointTestFailure | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("./types.js").EndpointTestBinaryData; } | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("@ankhorage/contracts/data").DataContractValue; readonly response?: import("./types.js").EndpointTestResponseDiagnostic; }>`
 
 ## validateGraphQlApi
 

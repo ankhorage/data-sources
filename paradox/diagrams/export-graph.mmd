@@ -40,11 +40,13 @@ graph LR
   module_src_features_meteoswiss_constants_meteoSwiss_ts["src/features/meteoswiss/constants/meteoSwiss.ts"]
   module_src_features_meteoswiss_createMeteoSwissSmnFileRequest_ts["src/features/meteoswiss/createMeteoSwissSmnFileRequest.ts"]
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts["src/features/meteoswiss/createMeteoSwissStacApi.ts"]
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts["src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"]
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts["src/features/meteoswiss/mapMeteoSwissParametersCsv.ts"]
   module_src_features_meteoswiss_mapMeteoSwissRadarResult_ts["src/features/meteoswiss/mapMeteoSwissRadarResult.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts["src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts["src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts["src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"]
+  module_src_features_meteoswiss_utils_odimAttributes_ts["src/features/meteoswiss/utils/odimAttributes.ts"]
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
   module_src_features_meteoswiss_utils_readStacPage_ts["src/features/meteoswiss/utils/readStacPage.ts"]
@@ -90,6 +92,7 @@ graph LR
   module_src_packageInfo_ts["src/packageInfo.ts"]
   module_src_platform_index_ts["src/platform/index.ts"]
   module_src_rest_index_ts["src/rest/index.ts"]
+  module_src_test_runner_binary_ts["src/test-runner/binary.ts"]
   module_src_test_runner_index_ts["src/test-runner/index.ts"]
   module_src_test_runner_isDataContractValue_ts["src/test-runner/isDataContractValue.ts"]
   module_src_test_runner_response_ts["src/test-runner/response.ts"]
@@ -176,6 +179,7 @@ graph LR
   module_src_types_bafu_ts --> export_BafuUnit
   export_buildEndpointTestRequest["buildEndpointTestRequest"]
   module_src_test_runner_index_ts --> export_buildEndpointTestRequest
+  export_buildEndpointTestRequest -.-> export_EndpointTestBinaryInput
   export_buildEndpointTestRequest -.-> export_EndpointTestInput
   export_buildEndpointTestRequest -.-> export_EndpointTestResult
   export_createBafuHistoricalObservationsRequest["createBafuHistoricalObservationsRequest"]
@@ -327,6 +331,10 @@ graph LR
   module_src_types_datalakes_ts --> export_DatalakesWireValue
   export_DataSourcesPackageInfo["DataSourcesPackageInfo"]
   module_src_packageInfo_ts --> export_DataSourcesPackageInfo
+  export_decodeMeteoSwissRadarAsync["decodeMeteoSwissRadarAsync"]
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> export_decodeMeteoSwissRadarAsync
+  export_decodeMeteoSwissRadarAsync -.-> export_MeteoSwissRadarDecodeInput
+  export_decodeMeteoSwissRadarAsync -.-> export_MeteoSwissRadarDecodeResult
   export_DEFAULT_OPENAPI_DISCOVERY_PATHS["DEFAULT_OPENAPI_DISCOVERY_PATHS"]
   module_src_discovery_index_ts --> export_DEFAULT_OPENAPI_DISCOVERY_PATHS
   export_discoverOpenApi["discoverOpenApi"]
@@ -338,10 +346,26 @@ graph LR
   export_DiscoverOpenApiInput -.-> export_ExternalApiFetch
   export_DiscoverOpenApiResult["DiscoverOpenApiResult"]
   module_src_discovery_index_ts --> export_DiscoverOpenApiResult
+  export_EndpointTestBinaryData["EndpointTestBinaryData"]
+  module_src_test_runner_types_ts --> export_EndpointTestBinaryData
+  export_EndpointTestBinaryData -.-> export_EndpointTestBinaryResponse
+  export_EndpointTestBinaryInput["EndpointTestBinaryInput"]
+  module_src_test_runner_types_ts --> export_EndpointTestBinaryInput
+  export_EndpointTestBinaryInput -.-> export_EndpointTestCredentialResolver
+  export_EndpointTestBinaryInput -.-> export_EndpointTestFetch
+  export_EndpointTestBinaryResponse["EndpointTestBinaryResponse"]
+  module_src_test_runner_types_ts --> export_EndpointTestBinaryResponse
+  export_EndpointTestBinaryResult["EndpointTestBinaryResult"]
+  module_src_test_runner_types_ts --> export_EndpointTestBinaryResult
   export_EndpointTestCredential["EndpointTestCredential"]
   module_src_test_runner_types_ts --> export_EndpointTestCredential
   export_EndpointTestCredentialResolver["EndpointTestCredentialResolver"]
   module_src_test_runner_types_ts --> export_EndpointTestCredentialResolver
+  export_EndpointTestFailure["EndpointTestFailure"]
+  module_src_test_runner_types_ts --> export_EndpointTestFailure
+  export_EndpointTestFailure -.-> export_EndpointTestBinaryResponse
+  export_EndpointTestFailure -.-> export_EndpointTestRequestDiagnostic
+  export_EndpointTestFailure -.-> export_EndpointTestResponseDiagnostic
   export_EndpointTestFetch["EndpointTestFetch"]
   module_src_test_runner_types_ts --> export_EndpointTestFetch
   export_EndpointTestFetchInit["EndpointTestFetchInit"]
@@ -354,6 +378,10 @@ graph LR
   module_src_test_runner_types_ts --> export_EndpointTestInput
   export_EndpointTestInput -.-> export_EndpointTestCredentialResolver
   export_EndpointTestInput -.-> export_EndpointTestFetch
+  export_EndpointTestInputBase["EndpointTestInputBase"]
+  module_src_test_runner_types_ts --> export_EndpointTestInputBase
+  export_EndpointTestInputBase -.-> export_EndpointTestCredentialResolver
+  export_EndpointTestInputBase -.-> export_EndpointTestFetch
   export_EndpointTestInputValues["EndpointTestInputValues"]
   module_src_test_runner_types_ts --> export_EndpointTestInputValues
   export_EndpointTestRequestDiagnostic["EndpointTestRequestDiagnostic"]
@@ -580,6 +608,28 @@ graph LR
   export_MeteoSwissRadarDay["MeteoSwissRadarDay"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarDay
   export_MeteoSwissRadarDay -.-> export_MeteoSwissRadarAsset
+  export_MeteoSwissRadarDecodeInput["MeteoSwissRadarDecodeInput"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarDecodeInput
+  export_MeteoSwissRadarDecodeInput -.-> export_MeteoSwissAsset
+  export_MeteoSwissRadarDecodeInput -.-> export_MeteoSwissRadarGridSelection
+  export_MeteoSwissRadarDecodeResult["MeteoSwissRadarDecodeResult"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarDecodeResult
+  export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissAsset
+  export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissRadarGrid
+  export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissRadarGridSample
+  export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissRadarQuality
+  export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissSource
+  export_MeteoSwissRadarGrid["MeteoSwissRadarGrid"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGrid
+  export_MeteoSwissRadarGridSample["MeteoSwissRadarGridSample"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGridSample
+  export_MeteoSwissRadarGridSample -.-> export_MeteoSwissRadarGridValue
+  export_MeteoSwissRadarGridSelection["MeteoSwissRadarGridSelection"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGridSelection
+  export_MeteoSwissRadarGridValue["MeteoSwissRadarGridValue"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGridValue
+  export_MeteoSwissRadarQuality["MeteoSwissRadarQuality"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarQuality
   export_MeteoSwissRadarResult["MeteoSwissRadarResult"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarResult
   export_MeteoSwissRadarResult -.-> export_MeteoSwissRadarDay
@@ -732,7 +782,13 @@ graph LR
   module_src_packageInfo_ts --> export_SupportedApiOrigin
   export_testEndpoint["testEndpoint"]
   module_src_test_runner_index_ts --> export_testEndpoint
+  export_testEndpoint -.-> export_EndpointTestBinaryData
+  export_testEndpoint -.-> export_EndpointTestBinaryInput
+  export_testEndpoint -.-> export_EndpointTestBinaryResult
+  export_testEndpoint -.-> export_EndpointTestFailure
   export_testEndpoint -.-> export_EndpointTestInput
+  export_testEndpoint -.-> export_EndpointTestRequestDiagnostic
+  export_testEndpoint -.-> export_EndpointTestResponseDiagnostic
   export_testEndpoint -.-> export_EndpointTestResult
   export_validateGraphQlApi["validateGraphQlApi"]
   module_src_graphql_index_ts --> export_validateGraphQlApi
