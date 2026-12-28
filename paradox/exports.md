@@ -551,6 +551,19 @@ official Datalakes web application apply.
 - `() => ExternalRestApiDefinition`
   - returns: `ExternalRestApiDefinition`
 
+## createEawagEricApi
+
+Kind: `function`
+Module: `src/features/eawagEric/createEawagEricApi.ts`
+Source: `src/features/eawagEric/createEawagEricApi.ts:6:1`
+
+Create the read-only Eawag ERIC CKAN descriptor for published resource discovery.
+
+### Signatures
+
+- `() => ExternalRestApiDefinition`
+  - returns: `ExternalRestApiDefinition`
+
 ## createFlowApiOperationOwner
 
 Kind: `function`
@@ -737,6 +750,20 @@ anonymous reads, so no credential reference is attached and no metadata write ac
 
 - `() => ExternalRestApiDefinition`
   - returns: `ExternalRestApiDefinition`
+
+## createUwoFieldObservationSelection
+
+Kind: `function`
+Module: `src/features/eawagEric/createUwoFieldObservationSelection.ts`
+Source: `src/features/eawagEric/createUwoFieldObservationSelection.ts:4:1`
+
+Build the documented, parameterized and bounded UWO SQLite observation selection for one site and time interval.
+
+### Signatures
+
+- `(input: { readonly end: string; readonly limit: number; readonly site: string; readonly start: string; }) => UwoFieldObservationSelection | undefined`
+  - input: `{ readonly end: string; readonly limit: number; readonly site: string; readonly start: string; }`
+  - returns: `UwoFieldObservationSelection | undefined`
 
 ## createZefixPublicRestApi
 
@@ -1231,6 +1258,91 @@ Source: `src/discovery/index.ts:63:1`
 Kind: `unknown`
 Module: `src/discovery/index.ts`
 Source: `src/discovery/index.ts:75:1`
+
+## EawagEricDataset
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| citation | property | `string \| null \| undefined` | no |  |
+| doi | property | `string \| null \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| license_title | property | `string \| null \| undefined` | no |  |
+| license_url | property | `string \| null \| undefined` | no |  |
+| maintainer | property | `string \| null \| undefined` | no |  |
+| maintainer_email | property | `string \| null \| undefined` | no |  |
+| metadata_created | property | `string \| undefined` | no |  |
+| metadata_modified | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| notes | property | `string \| null \| undefined` | no |  |
+| resources | property | `readonly EawagEricResource[] \| undefined` | no |  |
+| title | property | `string \| undefined` | no |  |
+| url | property | `string \| null \| undefined` | no |  |
+| version | property | `string \| null \| undefined` | no |  |
+
+## EawagEricDatasetResult
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:41:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `{ readonly id: string; readonly landingPage: string; readonly resources: readonly EawagEricResourceResult[]; readonly title: string; readonly citation?: string; readonly contact?: { readonly email?: string; readonly name?: string; }; readonly description?: string; readonly doi?: string; readonly license?: { readonly name?: string; readonly url?: string; }; readonly metadataCreated?: string; readonly metadataModified?: string; readonly sourceUrl?: string; readonly version?: string; }` | yes |  |
+| provider | property | `"eawag-eric"` | yes |  |
+| wire | property | `EawagEricDataset` | yes |  |
+
+## EawagEricResource
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| created | property | `string \| undefined` | no |  |
+| description | property | `string \| null \| undefined` | no |  |
+| format | property | `string \| undefined` | no |  |
+| id | property | `string \| undefined` | no |  |
+| last_modified | property | `string \| undefined` | no |  |
+| mimetype | property | `string \| null \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| size | property | `number \| null \| undefined` | no |  |
+| url | property | `string \| undefined` | no |  |
+
+## EawagEricResourceKind
+
+Kind: `unknown`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:33:1`
+
+## EawagEricResourceResult
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:61:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| created | property | `string \| undefined` | no |  |
+| format | property | `string \| undefined` | no |  |
+| id | property | `string` | yes |  |
+| kind | property | `EawagEricResourceKind` | yes |  |
+| modified | property | `string \| undefined` | no |  |
+| name | property | `string \| undefined` | no |  |
+| sizeBytes | property | `number \| undefined` | no |  |
+| url | property | `string` | yes |  |
 
 ## EndpointTestBinaryData
 
@@ -2236,6 +2348,20 @@ Map one Datalakes dataset parameter into a variable with its unit, sensor and qu
   - wire: `DatalakesDatasetParameter`
   - returns: `DatalakesVariableResult | undefined`
 
+## mapEawagEricDatasetResult
+
+Kind: `function`
+Module: `src/features/eawagEric/mapEawagEricDatasetResult.ts`
+Source: `src/features/eawagEric/mapEawagEricDatasetResult.ts:10:1`
+
+Map Eawag ERIC CKAN metadata while retaining published identity, attribution and resource roles.
+
+### Signatures
+
+- `(wire: EawagEricDataset) => EawagEricDatasetResult | undefined`
+  - wire: `EawagEricDataset`
+  - returns: `EawagEricDatasetResult | undefined`
+
 ## mapGeoAdminFeature
 
 Kind: `function`
@@ -2352,6 +2478,20 @@ freshness judgement. The result describes a dataset; it contains no measurements
 - `(wire: OpenDataSwissDataset) => OpenDataSwissDatasetResult | undefined`
   - wire: `OpenDataSwissDataset`
   - returns: `OpenDataSwissDatasetResult | undefined`
+
+## mapUwoFieldObservation
+
+Kind: `function`
+Module: `src/features/eawagEric/mapUwoFieldObservation.ts`
+Source: `src/features/eawagEric/mapUwoFieldObservation.ts:21:1`
+
+Map the documented UWO SQLite selection row with its published dataset quality context.
+
+### Signatures
+
+- `(row: Readonly<Record<string, unknown>>) => UwoFieldObservation | undefined`
+  - row: `Readonly<Record<string, unknown>>`
+  - returns: `UwoFieldObservation | undefined`
 
 ## mapZefixCompanyResult
 
@@ -3290,6 +3430,51 @@ Source: `src/test-runner/index.ts:39:1`
 - `(input: EndpointTestBinaryInput | EndpointTestInput) => Promise<import("./types.js").EndpointTestFailure | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("./types.js").EndpointTestBinaryData; } | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("@ankhorage/contracts/data").DataContractValue; readonly response?: import("./types.js").EndpointTestResponseDiagnostic; }>`
   - input: `EndpointTestBinaryInput | EndpointTestInput`
   - returns: `Promise<import("./types.js").EndpointTestFailure | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("./types.js").EndpointTestBinaryData; } | { readonly diagnostics: readonly DataSourceDiagnostic[]; readonly ok: true; readonly request: EndpointTestRequestDiagnostic; readonly data?: import("@ankhorage/contracts/data").DataContractValue; readonly response?: import("./types.js").EndpointTestResponseDiagnostic; }>`
+
+## UwoFieldObservation
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:79:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| quality | property | `UwoFieldObservationQuality` | yes |  |
+| site | property | `string` | yes |  |
+| source | property | `{ readonly id: string; readonly sensorType: string; }` | yes |  |
+| timestamp | property | `string` | yes |  |
+| unit | property | `string` | yes |  |
+| value | property | `unknown` | yes |  |
+| variable | property | `string` | yes |  |
+
+## UwoFieldObservationQuality
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:94:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataset | property | `{ readonly assessment: "basic-quality-checks-reported"; readonly provenanceUrl: "https://doi.org/10.5194/essd-18-5187-2026"; readonly temporalScope: { readonly endsOn: "2021-12-31"; readonly startsOn: "2019-01-01"; }; }` | yes |  |
+| observationFlag | property | `{ readonly availability: "not-exposed-by-published-sqlite-access"; readonly provenanceUrl: "https://doi.org/10.5281/zenodo.19071302"; }` | yes |  |
+| operatorConfidence | property | `{ readonly availability: "not-exposed-by-published-sqlite-access"; readonly provenanceUrl: "https://doi.org/10.5194/essd-18-5187-2026-supplement"; readonly scope: "metadata-event-in-original-postgresql-datapool"; }` | yes |  |
+
+## UwoFieldObservationSelection
+
+Kind: `type`
+Module: `src/types/eawagEric.ts`
+Source: `src/types/eawagEric.ts:73:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| parameters | property | `readonly string[]` | yes |  |
+| sql | property | `string` | yes |  |
 
 ## validateGraphQlApi
 

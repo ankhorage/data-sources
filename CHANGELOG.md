@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.14.0
+
+### Minor Changes
+
+- 6e22c19: Add provider-owned Eawag ERIC discovery, metadata mapping, resource classification, and bounded UWO SQLite observation selection helpers, including published quality context that distinguishes original Datapool metadata from the public SQLite access projection.
+
 ## 2.13.1
 
 ### Patch Changes

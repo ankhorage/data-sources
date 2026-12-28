@@ -146,6 +146,18 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_features_datalakes_utils_toDatalakesValue_ts
   module_src_features_datalakes_utils_toDatalakesValue_ts --> module_src_features_datalakes_constants_datalakes_ts
   module_src_features_datalakes_utils_toDatalakesValue_ts --> module_src_types_datalakes_ts
+  module_src_features_eawagEric_createEawagEricApi_ts["src/features/eawagEric/createEawagEricApi.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_eawagEric_createEawagEricApi_ts
+  module_src_features_eawagEric_createEawagEricApi_ts --> module_src_rest_index_ts
+  module_src_features_eawagEric_createUwoFieldObservationSelection_ts["src/features/eawagEric/createUwoFieldObservationSelection.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_eawagEric_createUwoFieldObservationSelection_ts
+  module_src_features_eawagEric_createUwoFieldObservationSelection_ts --> module_src_types_eawagEric_ts
+  module_src_features_eawagEric_mapEawagEricDatasetResult_ts["src/features/eawagEric/mapEawagEricDatasetResult.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_eawagEric_mapEawagEricDatasetResult_ts
+  module_src_features_eawagEric_mapEawagEricDatasetResult_ts --> module_src_types_eawagEric_ts
+  module_src_features_eawagEric_mapUwoFieldObservation_ts["src/features/eawagEric/mapUwoFieldObservation.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_eawagEric_mapUwoFieldObservation_ts
+  module_src_features_eawagEric_mapUwoFieldObservation_ts --> module_src_types_eawagEric_ts
   module_src_features_geodata_createGeoAdminRestApi_ts["src/features/geodata/createGeoAdminRestApi.ts"]
   package__ankhorage_data_sources -.-> module_src_features_geodata_createGeoAdminRestApi_ts
   module_src_features_geodata_createGeoAdminRestApi_ts --> module_src_rest_index_ts
@@ -398,6 +410,8 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_types_bafuNawaTrend_ts
   module_src_types_datalakes_ts["src/types/datalakes.ts"]
   package__ankhorage_data_sources -.-> module_src_types_datalakes_ts
+  module_src_types_eawagEric_ts["src/types/eawagEric.ts"]
+  package__ankhorage_data_sources -.-> module_src_types_eawagEric_ts
   module_src_types_geodata_ts["src/types/geodata.ts"]
   package__ankhorage_data_sources -.-> module_src_types_geodata_ts
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]

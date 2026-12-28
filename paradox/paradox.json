@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.13.1",
+      "value": "v2.14.0",
       "color": "cb3837"
     },
     {
@@ -638,6 +638,46 @@
       ],
       "exports": [
         "toDatalakesValue"
+      ]
+    },
+    {
+      "path": "src/features/eawagEric/createEawagEricApi.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/rest/index.ts"
+      ],
+      "exports": [
+        "createEawagEricApi"
+      ]
+    },
+    {
+      "path": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/eawagEric.ts"
+      ],
+      "exports": [
+        "createUwoFieldObservationSelection"
+      ]
+    },
+    {
+      "path": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/eawagEric.ts"
+      ],
+      "exports": [
+        "mapEawagEricDatasetResult"
+      ]
+    },
+    {
+      "path": "src/features/eawagEric/mapUwoFieldObservation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/eawagEric.ts"
+      ],
+      "exports": [
+        "mapUwoFieldObservation"
       ]
     },
     {
@@ -1299,6 +1339,7 @@
         "createBafuNawaTrendStationsRequest",
         "createBafuStationMetadataRequest",
         "createDatalakesApi",
+        "createEawagEricApi",
         "createFlowApiOperationOwner",
         "createGeoAdminRestApi",
         "createGeoAdminWmsApi",
@@ -1311,6 +1352,7 @@
         "createMeteoSwissStacApi",
         "createOpenApiDiscoveryCandidates",
         "createOpenDataSwissCkanApi",
+        "createUwoFieldObservationSelection",
         "createZefixPublicRestApi",
         "createZurichHydrometricStationsApi",
         "DATA_SOURCES_PACKAGE_NAME",
@@ -1345,6 +1387,11 @@
         "discoverOpenApi",
         "DiscoverOpenApiInput",
         "DiscoverOpenApiResult",
+        "EawagEricDataset",
+        "EawagEricDatasetResult",
+        "EawagEricResource",
+        "EawagEricResourceKind",
+        "EawagEricResourceResult",
         "EndpointTestBinaryData",
         "EndpointTestBinaryInput",
         "EndpointTestBinaryResponse",
@@ -1420,6 +1467,7 @@
         "mapDatalakesLatestValueResult",
         "mapDatalakesObservationResult",
         "mapDatalakesVariableResult",
+        "mapEawagEricDatasetResult",
         "mapGeoAdminFeature",
         "mapMeteoSwissParametersCsv",
         "mapMeteoSwissRadarResult",
@@ -1427,6 +1475,7 @@
         "mapMeteoSwissSmnReadingsCsv",
         "mapMeteoSwissSmnStationsResult",
         "mapOpenDataSwissDatasetResult",
+        "mapUwoFieldObservation",
         "mapZefixCompanyResult",
         "mapZefixLegalFormResult",
         "mapZurichHydrometricStation",
@@ -1494,6 +1543,9 @@
         "SUPPORTED_DATA_SOURCE_KINDS",
         "SupportedApiOrigin",
         "testEndpoint",
+        "UwoFieldObservation",
+        "UwoFieldObservationQuality",
+        "UwoFieldObservationSelection",
         "validateGraphQlApi",
         "validateManualRestApi",
         "verifyZefixAuthenticationAsync",
@@ -1671,6 +1723,7 @@
         "createBafuNawaTrendStationsRequest",
         "createBafuStationMetadataRequest",
         "createDatalakesApi",
+        "createEawagEricApi",
         "createGeoAdminRestApi",
         "createGeoAdminWmsApi",
         "createGraphQlApi",
@@ -1682,6 +1735,7 @@
         "createMeteoSwissStacApi",
         "createOpenApiDiscoveryCandidates",
         "createOpenDataSwissCkanApi",
+        "createUwoFieldObservationSelection",
         "createZefixPublicRestApi",
         "createZurichHydrometricStationsApi",
         "DATA_SOURCES_PACKAGE_NAME",
@@ -1715,6 +1769,11 @@
         "discoverOpenApi",
         "DiscoverOpenApiInput",
         "DiscoverOpenApiResult",
+        "EawagEricDataset",
+        "EawagEricDatasetResult",
+        "EawagEricResource",
+        "EawagEricResourceKind",
+        "EawagEricResourceResult",
         "EndpointTestBinaryData",
         "EndpointTestBinaryInput",
         "EndpointTestBinaryResponse",
@@ -1776,6 +1835,7 @@
         "mapDatalakesLatestValueResult",
         "mapDatalakesObservationResult",
         "mapDatalakesVariableResult",
+        "mapEawagEricDatasetResult",
         "mapGeoAdminFeature",
         "mapMeteoSwissParametersCsv",
         "mapMeteoSwissRadarResult",
@@ -1783,6 +1843,7 @@
         "mapMeteoSwissSmnReadingsCsv",
         "mapMeteoSwissSmnStationsResult",
         "mapOpenDataSwissDatasetResult",
+        "mapUwoFieldObservation",
         "mapZefixCompanyResult",
         "mapZefixLegalFormResult",
         "mapZurichHydrometricStation",
@@ -1849,6 +1910,9 @@
         "SUPPORTED_DATA_SOURCE_KINDS",
         "SupportedApiOrigin",
         "testEndpoint",
+        "UwoFieldObservation",
+        "UwoFieldObservationQuality",
+        "UwoFieldObservationSelection",
         "validateGraphQlApi",
         "validateManualRestApi",
         "verifyZefixAuthenticationAsync",
@@ -2089,6 +2153,21 @@
         "DatalakesVariable",
         "DatalakesVariableResult",
         "DatalakesWireValue"
+      ]
+    },
+    {
+      "path": "src/types/eawagEric.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "EawagEricDataset",
+        "EawagEricDatasetResult",
+        "EawagEricResource",
+        "EawagEricResourceKind",
+        "EawagEricResourceResult",
+        "UwoFieldObservation",
+        "UwoFieldObservationQuality",
+        "UwoFieldObservationSelection"
       ]
     },
     {
@@ -4030,6 +4109,35 @@
       "structuredRows": []
     },
     {
+      "name": "createEawagEricApi",
+      "title": null,
+      "description": "Create the read-only Eawag ERIC CKAN descriptor for published resource discovery.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/eawagEric/createEawagEricApi.ts",
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/createEawagEricApi.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "() => ExternalRestApiDefinition",
+          "parameters": [],
+          "returnType": "ExternalRestApiDefinition",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "createFlowApiOperationOwner",
       "title": null,
       "description": "Projects one server-resolved API operation into a credential-free Flow capability descriptor.\n\nThe projection retains only typed public declarations. It never copies unclassified metadata,\nURLs, credentials, defaults, headers, cookies, or executable values.",
@@ -4435,6 +4543,44 @@
           "label": "() => ExternalRestApiDefinition",
           "parameters": [],
           "returnType": "ExternalRestApiDefinition",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createUwoFieldObservationSelection",
+      "title": null,
+      "description": "Build the documented, parameterized and bounded UWO SQLite observation selection for one site and time interval.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwoFieldObservationSelection"
+      ],
+      "signatures": [
+        {
+          "label": "(input: { readonly end: string; readonly limit: number; readonly site: string; readonly start: string; }) => UwoFieldObservationSelection | undefined",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "{ readonly end: string; readonly limit: number; readonly site: string; readonly start: string; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "UwoFieldObservationSelection | undefined",
           "returnDescription": null
         }
       ],
@@ -6267,6 +6413,372 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "EawagEricDataset",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EawagEricResource"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "citation",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "doi",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "license_title",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "license_url",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maintainer",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "maintainer_email",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "metadata_created",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "metadata_modified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "notes",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resources",
+          "kind": "property",
+          "type": "readonly EawagEricResource[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "title",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "version",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EawagEricDatasetResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 41,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EawagEricDataset",
+        "EawagEricResourceResult"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dataset",
+          "kind": "property",
+          "type": "{ readonly id: string; readonly landingPage: string; readonly resources: readonly EawagEricResourceResult[]; readonly title: string; readonly citation?: string; readonly contact?: { readonly email?: string; readonly name?: string; }; readonly description?: string; readonly doi?: string; readonly license?: { readonly name?: string; readonly url?: string; }; readonly metadataCreated?: string; readonly metadataModified?: string; readonly sourceUrl?: string; readonly version?: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"eawag-eric\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "wire",
+          "kind": "property",
+          "type": "EawagEricDataset",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EawagEricResource",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "created",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "description",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "last_modified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "mimetype",
+          "kind": "property",
+          "type": "string | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "size",
+          "kind": "property",
+          "type": "number | null | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "EawagEricResourceKind",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "EawagEricResourceResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EawagEricResourceKind"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "created",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "format",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "EawagEricResourceKind",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "modified",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sizeBytes",
+          "kind": "property",
+          "type": "number | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "url",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -9705,6 +10217,45 @@
       "structuredRows": []
     },
     {
+      "name": "mapEawagEricDatasetResult",
+      "title": null,
+      "description": "Map Eawag ERIC CKAN metadata while retaining published identity, attribution and resource roles.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 10,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "EawagEricDataset",
+        "EawagEricDatasetResult"
+      ],
+      "signatures": [
+        {
+          "label": "(wire: EawagEricDataset) => EawagEricDatasetResult | undefined",
+          "parameters": [
+            {
+              "name": "wire",
+              "type": "EawagEricDataset",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "EawagEricDatasetResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "mapGeoAdminFeature",
       "title": null,
       "description": "Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.\n\n`spatialReference` must be the `sr` value of the request, because the feature does not state it.\nReturns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.",
@@ -9968,6 +10519,44 @@
             }
           ],
           "returnType": "OpenDataSwissDatasetResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapUwoFieldObservation",
+      "title": null,
+      "description": "Map the documented UWO SQLite selection row with its published dataset quality context.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwoFieldObservation"
+      ],
+      "signatures": [
+        {
+          "label": "(row: Readonly<Record<string, unknown>>) => UwoFieldObservation | undefined",
+          "parameters": [
+            {
+              "name": "row",
+              "type": "Readonly<Record<string, unknown>>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "UwoFieldObservation | undefined",
           "returnDescription": null
         }
       ],
@@ -13390,6 +13979,161 @@
       "structuredRows": []
     },
     {
+      "name": "UwoFieldObservation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 79,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "UwoFieldObservationQuality"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "quality",
+          "kind": "property",
+          "type": "UwoFieldObservationQuality",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "site",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "source",
+          "kind": "property",
+          "type": "{ readonly id: string; readonly sensorType: string; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "timestamp",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "unit",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "unknown",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "variable",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwoFieldObservationQuality",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 94,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "dataset",
+          "kind": "property",
+          "type": "{ readonly assessment: \"basic-quality-checks-reported\"; readonly provenanceUrl: \"https://doi.org/10.5194/essd-18-5187-2026\"; readonly temporalScope: { readonly endsOn: \"2021-12-31\"; readonly startsOn: \"2019-01-01\"; }; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "observationFlag",
+          "kind": "property",
+          "type": "{ readonly availability: \"not-exposed-by-published-sqlite-access\"; readonly provenanceUrl: \"https://doi.org/10.5281/zenodo.19071302\"; }",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operatorConfidence",
+          "kind": "property",
+          "type": "{ readonly availability: \"not-exposed-by-published-sqlite-access\"; readonly provenanceUrl: \"https://doi.org/10.5194/essd-18-5187-2026-supplement\"; readonly scope: \"metadata-event-in-original-postgresql-datapool\"; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "UwoFieldObservationSelection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/eawagEric.ts",
+      "sourceLocation": {
+        "filePath": "src/types/eawagEric.ts",
+        "line": 73,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "parameters",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "sql",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "validateGraphQlApi",
       "title": null,
       "description": null,
@@ -15996,6 +16740,127 @@
       "sourceLocation": {
         "filePath": "src/features/datalakes/utils/toDatalakesValue.ts",
         "line": 5,
+        "column": 1
+      }
+    },
+    {
+      "name": "createEawagEricApi",
+      "description": "Create the read-only Eawag ERIC CKAN descriptor for published resource discovery.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/createEawagEricApi.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUwoFieldObservationSelection",
+      "description": "Build the documented, parameterized and bounded UWO SQLite observation selection for one site and time interval.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapEawagEricDatasetResult",
+      "description": "Map Eawag ERIC CKAN metadata while retaining published identity, attribution and resource roles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "resource",
+      "description": "Classify resources only from their published package role and file representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "kind",
+      "description": "Keeps SWMM archives distinct from measurements and marks SQLite annual slices as observations.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "text",
+      "description": "Keeps non-blank provider text and never converts absent metadata to a value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 76,
+        "column": 1
+      }
+    },
+    {
+      "name": "positive",
+      "description": "Keeps only a published positive byte size.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 80,
+        "column": 1
+      }
+    },
+    {
+      "name": "defined",
+      "description": "Omits undefined properties from a curated provider result.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "nonEmpty",
+      "description": "Returns undefined for an empty metadata object.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "mapUwoFieldObservation",
+      "description": "Map the documented UWO SQLite selection row with its published dataset quality context.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "text",
+      "description": "Reads a non-blank SQLite text field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "line": 51,
         "column": 1
       }
     },
@@ -18823,6 +19688,14 @@
     },
     {
       "kind": "export",
+      "name": "createEawagEricApi",
+      "sourcePath": "src/features/eawagEric/createEawagEricApi.ts",
+      "symbolName": "createEawagEricApi",
+      "description": "Create the read-only Eawag ERIC CKAN descriptor for published resource discovery.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createFlowApiOperationOwner",
       "sourcePath": "src/flow/index.ts",
       "symbolName": "createFlowApiOperationOwner",
@@ -18915,6 +19788,14 @@
       "sourcePath": "src/features/openDataSwiss/createOpenDataSwissCkanApi.ts",
       "symbolName": "createOpenDataSwissCkanApi",
       "description": "Create the public, read-only CKAN descriptor for opendata.swiss dataset discovery.\n\nThe descriptor exposes only the CKAN `package_search` and `package_show` actions. Both are\nanonymous reads, so no credential reference is attached and no metadata write action exists.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createUwoFieldObservationSelection",
+      "sourcePath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+      "symbolName": "createUwoFieldObservationSelection",
+      "description": "Build the documented, parameterized and bounded UWO SQLite observation selection for one site and time interval.",
       "isReadme": false
     },
     {
@@ -19087,6 +19968,14 @@
     },
     {
       "kind": "export",
+      "name": "mapEawagEricDatasetResult",
+      "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+      "symbolName": "mapEawagEricDatasetResult",
+      "description": "Map Eawag ERIC CKAN metadata while retaining published identity, attribution and resource roles.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "mapGeoAdminFeature",
       "sourcePath": "src/features/geodata/mapGeoAdminFeature.ts",
       "symbolName": "mapGeoAdminFeature",
@@ -19139,6 +20028,14 @@
       "sourcePath": "src/features/openDataSwiss/mapOpenDataSwissDatasetResult.ts",
       "symbolName": "mapOpenDataSwissDatasetResult",
       "description": "Map one opendata.swiss catalogue record into a portable, provenance-preserving discovery result.\n\nReturns `undefined` without a stable CKAN id. Missing, empty, and invalid values are omitted, so\nan unknown byte size never reads as zero. Timestamps stay as published, without conversion or a\nfreshness judgement. The result describes a dataset; it contains no measurements.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapUwoFieldObservation",
+      "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+      "symbolName": "mapUwoFieldObservation",
+      "description": "Map the documented UWO SQLite selection row with its published dataset quality context.",
       "isReadme": false
     },
     {
@@ -19357,6 +20254,26 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/eawagEric/createEawagEricApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/features/geodata/createGeoAdminRestApi.ts",
         "sourcePath": "src/index.ts"
       },
@@ -19538,6 +20455,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/types/datalakes.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/eawagEric.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -19852,6 +20774,26 @@
       },
       {
         "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/eawagEric/createEawagEricApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
         "toPath": "src/features/geodata/createGeoAdminRestApi.ts",
         "sourcePath": "src/platform/index.ts"
       },
@@ -20023,6 +20965,11 @@
       {
         "fromPath": "src/platform/index.ts",
         "toPath": "src/types/datalakes.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/types/eawagEric.ts",
         "sourcePath": "src/platform/index.ts"
       },
       {
@@ -20359,6 +21306,26 @@
         "fromPath": "src/features/datalakes/mapDatalakesVariableResult.ts",
         "toPath": "src/features/datalakes/constants/datalakes.ts",
         "sourcePath": "src/features/datalakes/mapDatalakesVariableResult.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/createEawagEricApi.ts",
+        "toPath": "src/rest/index.ts",
+        "sourcePath": "src/features/eawagEric/createEawagEricApi.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "toPath": "src/types/eawagEric.ts",
+        "sourcePath": "src/features/eawagEric/createUwoFieldObservationSelection.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/mapEawagEricDatasetResult.ts",
+        "toPath": "src/types/eawagEric.ts",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "toPath": "src/types/eawagEric.ts",
+        "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts"
       },
       {
         "fromPath": "src/features/geodata/createGeoAdminRestApi.ts",
@@ -22480,6 +23447,60 @@
         "sourcePath": "src/features/datalakes/mapDatalakesVariableResult.ts"
       },
       {
+        "fromSymbol": "createEawagEricApi",
+        "toSymbol": "normalizeManualRestApi",
+        "callExpression": "normalizeManualRestApi",
+        "sourcePath": "src/features/eawagEric/createEawagEricApi.ts"
+      },
+      {
+        "fromSymbol": "mapEawagEricDatasetResult",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapEawagEricDatasetResult",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapEawagEricDatasetResult",
+        "toSymbol": "nonEmpty",
+        "callExpression": "nonEmpty",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "resource",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "resource",
+        "toSymbol": "kind",
+        "callExpression": "kind",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "resource",
+        "toSymbol": "defined",
+        "callExpression": "defined",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "resource",
+        "toSymbol": "positive",
+        "callExpression": "positive",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapUwoFieldObservation",
+        "toSymbol": "text",
+        "callExpression": "text",
+        "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts"
+      },
+      {
         "fromSymbol": "createGeoAdminRestApi",
         "toSymbol": "normalizeManualRestApi",
         "callExpression": "normalizeManualRestApi",
@@ -23483,6 +24504,36 @@
         "fromSymbol": "mapDatalakesVariableResult",
         "toType": "DatalakesVariableResult",
         "sourcePath": "src/features/datalakes/mapDatalakesVariableResult.ts"
+      },
+      {
+        "fromSymbol": "createEawagEricApi",
+        "toType": "ExternalRestApiDefinition",
+        "sourcePath": "src/features/eawagEric/createEawagEricApi.ts"
+      },
+      {
+        "fromSymbol": "createUwoFieldObservationSelection",
+        "toType": "UwoFieldObservationSelection",
+        "sourcePath": "src/features/eawagEric/createUwoFieldObservationSelection.ts"
+      },
+      {
+        "fromSymbol": "mapEawagEricDatasetResult",
+        "toType": "EawagEricDataset",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapEawagEricDatasetResult",
+        "toType": "EawagEricDatasetResult",
+        "sourcePath": "src/features/eawagEric/mapEawagEricDatasetResult.ts"
+      },
+      {
+        "fromSymbol": "mapUwoFieldObservation",
+        "toType": "Readonly",
+        "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts"
+      },
+      {
+        "fromSymbol": "mapUwoFieldObservation",
+        "toType": "UwoFieldObservation",
+        "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts"
       },
       {
         "fromSymbol": "createGeoAdminRestApi",
@@ -24933,6 +25984,31 @@
         "fromSymbol": "DatalakesLatestValueResult",
         "toType": "DatalakesVariable",
         "sourcePath": "src/types/datalakes.ts"
+      },
+      {
+        "fromSymbol": "EawagEricDataset",
+        "toType": "EawagEricResource",
+        "sourcePath": "src/types/eawagEric.ts"
+      },
+      {
+        "fromSymbol": "EawagEricDatasetResult",
+        "toType": "EawagEricDataset",
+        "sourcePath": "src/types/eawagEric.ts"
+      },
+      {
+        "fromSymbol": "EawagEricDatasetResult",
+        "toType": "EawagEricResourceResult",
+        "sourcePath": "src/types/eawagEric.ts"
+      },
+      {
+        "fromSymbol": "EawagEricResourceResult",
+        "toType": "EawagEricResourceKind",
+        "sourcePath": "src/types/eawagEric.ts"
+      },
+      {
+        "fromSymbol": "UwoFieldObservation",
+        "toType": "UwoFieldObservationQuality",
+        "sourcePath": "src/types/eawagEric.ts"
       },
       {
         "fromSymbol": "GeoAdminFeature",

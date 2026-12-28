@@ -32,6 +32,10 @@ graph LR
   module_src_features_datalakes_mapDatalakesVariableResult_ts["src/features/datalakes/mapDatalakesVariableResult.ts"]
   module_src_features_datalakes_utils_deriveDatalakesFreshness_ts["src/features/datalakes/utils/deriveDatalakesFreshness.ts"]
   module_src_features_datalakes_utils_toDatalakesValue_ts["src/features/datalakes/utils/toDatalakesValue.ts"]
+  module_src_features_eawagEric_createEawagEricApi_ts["src/features/eawagEric/createEawagEricApi.ts"]
+  module_src_features_eawagEric_createUwoFieldObservationSelection_ts["src/features/eawagEric/createUwoFieldObservationSelection.ts"]
+  module_src_features_eawagEric_mapEawagEricDatasetResult_ts["src/features/eawagEric/mapEawagEricDatasetResult.ts"]
+  module_src_features_eawagEric_mapUwoFieldObservation_ts["src/features/eawagEric/mapUwoFieldObservation.ts"]
   module_src_features_geodata_createGeoAdminRestApi_ts["src/features/geodata/createGeoAdminRestApi.ts"]
   module_src_features_geodata_createGeoAdminWmsApi_ts["src/features/geodata/createGeoAdminWmsApi.ts"]
   module_src_features_geodata_createZurichHydrometricStationsApi_ts["src/features/geodata/createZurichHydrometricStationsApi.ts"]
@@ -102,6 +106,7 @@ graph LR
   module_src_types_bafu_ts["src/types/bafu.ts"]
   module_src_types_bafuNawaTrend_ts["src/types/bafuNawaTrend.ts"]
   module_src_types_datalakes_ts["src/types/datalakes.ts"]
+  module_src_types_eawagEric_ts["src/types/eawagEric.ts"]
   module_src_types_geodata_ts["src/types/geodata.ts"]
   module_src_types_lindasZefix_ts["src/types/lindasZefix.ts"]
   module_src_types_meteoSwiss_ts["src/types/meteoSwiss.ts"]
@@ -215,6 +220,8 @@ graph LR
   export_createBafuStationMetadataRequest -.-> export_BafuStationMetadataInput
   export_createDatalakesApi["createDatalakesApi"]
   module_src_features_datalakes_createDatalakesApi_ts --> export_createDatalakesApi
+  export_createEawagEricApi["createEawagEricApi"]
+  module_src_features_eawagEric_createEawagEricApi_ts --> export_createEawagEricApi
   export_createFlowApiOperationOwner["createFlowApiOperationOwner"]
   module_src_flow_index_ts --> export_createFlowApiOperationOwner
   export_createFlowApiOperationOwner -.-> export_FlowApiOperationOwner
@@ -247,6 +254,9 @@ graph LR
   module_src_discovery_index_ts --> export_createOpenApiDiscoveryCandidates
   export_createOpenDataSwissCkanApi["createOpenDataSwissCkanApi"]
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts --> export_createOpenDataSwissCkanApi
+  export_createUwoFieldObservationSelection["createUwoFieldObservationSelection"]
+  module_src_features_eawagEric_createUwoFieldObservationSelection_ts --> export_createUwoFieldObservationSelection
+  export_createUwoFieldObservationSelection -.-> export_UwoFieldObservationSelection
   export_createZefixPublicRestApi["createZefixPublicRestApi"]
   module_src_features_zefix_createZefixPublicRestApi_ts --> export_createZefixPublicRestApi
   export_createZurichHydrometricStationsApi["createZurichHydrometricStationsApi"]
@@ -346,6 +356,20 @@ graph LR
   export_DiscoverOpenApiInput -.-> export_ExternalApiFetch
   export_DiscoverOpenApiResult["DiscoverOpenApiResult"]
   module_src_discovery_index_ts --> export_DiscoverOpenApiResult
+  export_EawagEricDataset["EawagEricDataset"]
+  module_src_types_eawagEric_ts --> export_EawagEricDataset
+  export_EawagEricDataset -.-> export_EawagEricResource
+  export_EawagEricDatasetResult["EawagEricDatasetResult"]
+  module_src_types_eawagEric_ts --> export_EawagEricDatasetResult
+  export_EawagEricDatasetResult -.-> export_EawagEricDataset
+  export_EawagEricDatasetResult -.-> export_EawagEricResourceResult
+  export_EawagEricResource["EawagEricResource"]
+  module_src_types_eawagEric_ts --> export_EawagEricResource
+  export_EawagEricResourceKind["EawagEricResourceKind"]
+  module_src_types_eawagEric_ts --> export_EawagEricResourceKind
+  export_EawagEricResourceResult["EawagEricResourceResult"]
+  module_src_types_eawagEric_ts --> export_EawagEricResourceResult
+  export_EawagEricResourceResult -.-> export_EawagEricResourceKind
   export_EndpointTestBinaryData["EndpointTestBinaryData"]
   module_src_test_runner_types_ts --> export_EndpointTestBinaryData
   export_EndpointTestBinaryData -.-> export_EndpointTestBinaryResponse
@@ -559,6 +583,10 @@ graph LR
   module_src_features_datalakes_mapDatalakesVariableResult_ts --> export_mapDatalakesVariableResult
   export_mapDatalakesVariableResult -.-> export_DatalakesDatasetParameter
   export_mapDatalakesVariableResult -.-> export_DatalakesVariableResult
+  export_mapEawagEricDatasetResult["mapEawagEricDatasetResult"]
+  module_src_features_eawagEric_mapEawagEricDatasetResult_ts --> export_mapEawagEricDatasetResult
+  export_mapEawagEricDatasetResult -.-> export_EawagEricDataset
+  export_mapEawagEricDatasetResult -.-> export_EawagEricDatasetResult
   export_mapGeoAdminFeature["mapGeoAdminFeature"]
   module_src_features_geodata_mapGeoAdminFeature_ts --> export_mapGeoAdminFeature
   export_mapGeoAdminFeature -.-> export_GeoAdminFeatureResult
@@ -584,6 +612,9 @@ graph LR
   module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> export_mapOpenDataSwissDatasetResult
   export_mapOpenDataSwissDatasetResult -.-> export_OpenDataSwissDataset
   export_mapOpenDataSwissDatasetResult -.-> export_OpenDataSwissDatasetResult
+  export_mapUwoFieldObservation["mapUwoFieldObservation"]
+  module_src_features_eawagEric_mapUwoFieldObservation_ts --> export_mapUwoFieldObservation
+  export_mapUwoFieldObservation -.-> export_UwoFieldObservation
   export_mapZefixCompanyResult["mapZefixCompanyResult"]
   module_src_features_zefix_mapZefixCompanyResult_ts --> export_mapZefixCompanyResult
   export_mapZefixCompanyResult -.-> export_ZefixCompanyFull
@@ -790,6 +821,13 @@ graph LR
   export_testEndpoint -.-> export_EndpointTestRequestDiagnostic
   export_testEndpoint -.-> export_EndpointTestResponseDiagnostic
   export_testEndpoint -.-> export_EndpointTestResult
+  export_UwoFieldObservation["UwoFieldObservation"]
+  module_src_types_eawagEric_ts --> export_UwoFieldObservation
+  export_UwoFieldObservation -.-> export_UwoFieldObservationQuality
+  export_UwoFieldObservationQuality["UwoFieldObservationQuality"]
+  module_src_types_eawagEric_ts --> export_UwoFieldObservationQuality
+  export_UwoFieldObservationSelection["UwoFieldObservationSelection"]
+  module_src_types_eawagEric_ts --> export_UwoFieldObservationSelection
   export_validateGraphQlApi["validateGraphQlApi"]
   module_src_graphql_index_ts --> export_validateGraphQlApi
   export_validateGraphQlApi -.-> export_GraphQlApiDefinition

@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_defined as defined
+  participant participant_mapEawagEricDatasetResult as mapEawagEricDatasetResult
+  participant participant_nonEmpty as nonEmpty
+  participant participant_text as text
+  participant_mapEawagEricDatasetResult->>participant_text: text()
+  participant_text-->>participant_mapEawagEricDatasetResult: return
+  participant_mapEawagEricDatasetResult->>participant_defined: defined()
+  participant_defined-->>participant_mapEawagEricDatasetResult: return
+  participant_mapEawagEricDatasetResult->>participant_nonEmpty: nonEmpty()
+  participant_nonEmpty-->>participant_mapEawagEricDatasetResult: return

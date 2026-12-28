@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createEawagEricApi as createEawagEricApi
+  participant participant_normalizeManualRestApi as normalizeManualRestApi
+  participant_createEawagEricApi->>participant_normalizeManualRestApi: normalizeManualRestApi()
+  participant_normalizeManualRestApi-->>participant_createEawagEricApi: return
