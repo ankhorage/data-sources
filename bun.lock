@@ -6,6 +6,7 @@
       "name": "@ankhorage/data-sources",
       "dependencies": {
         "@ankhorage/contracts": "^31.6.0",
+        "h5wasm": "^0.11.1",
       },
       "devDependencies": {
         "@ankhorage/ankh": "^0.13.58",
@@ -1346,6 +1347,8 @@
     "gopd": ["gopd@1.2.0", "", {}, "sha512-ZUKRh6/kUFoAiTAtTYPZJ3hw9wNxx+BIBOijnlG9PnrJsCcSjs1wyyD6vJpaYtgnzDrKYRSqf3OO6Rfa93xsRg=="],
 
     "graceful-fs": ["graceful-fs@4.2.12", "", {}, "sha512-iuyGF2E4oafQfPsRrG2wtY2ILupMhvtdrhzrxB+0VcjsPpSPttpfYdjnGFGsTi5MaJFjI1jOKHPQ6UTbTj9TAw=="],
+
+    "h5wasm": ["h5wasm@0.11.1", "", { "peerDependencies": { "h5wasm-plugins": "^0.4.0" }, "optionalPeers": ["h5wasm-plugins"] }, "sha512-Q1dGlEFah+ulsRn1tMUjhnIk1jknhRsWMxNtkvCDFW9T5tsr7bOcFhPQ82wIpqCaIfyW524jn3/DmWtnoJEGPg=="],
 
     "has-bigints": ["has-bigints@1.1.0", "", {}, "sha512-R3pbpkcIqv2Pm3dUwgjclDRVmWpTJW2DcMzcIhEXEx1oh/CEMObMm3KLmRJOdvhM7o4uQBnwr8pzRK2sJWIqfg=="],
 
