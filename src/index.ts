@@ -11,6 +11,10 @@ export { mapDatalakesDatasetResult } from './features/datalakes/mapDatalakesData
 export { mapDatalakesLatestValueResult } from './features/datalakes/mapDatalakesLatestValueResult.js';
 export { mapDatalakesObservationResult } from './features/datalakes/mapDatalakesObservationResult.js';
 export { mapDatalakesVariableResult } from './features/datalakes/mapDatalakesVariableResult.js';
+export { createEawagEricApi } from './features/eawagEric/createEawagEricApi.js';
+export { createUwoFieldObservationSelection } from './features/eawagEric/createUwoFieldObservationSelection.js';
+export { mapEawagEricDatasetResult } from './features/eawagEric/mapEawagEricDatasetResult.js';
+export { mapUwoFieldObservation } from './features/eawagEric/mapUwoFieldObservation.js';
 export { createGeoAdminRestApi } from './features/geodata/createGeoAdminRestApi.js';
 export { createGeoAdminWmsApi } from './features/geodata/createGeoAdminWmsApi.js';
 export { createZurichHydrometricStationsApi } from './features/geodata/createZurichHydrometricStationsApi.js';
@@ -62,6 +66,7 @@ export * from './test-runner/index.js';
 export type * from './types/bafu.js';
 export type * from './types/bafuNawaTrend.js';
 export type * from './types/datalakes.js';
+export type * from './types/eawagEric.js';
 export type * from './types/geodata.js';
 export type * from './types/lindasZefix.js';
 export type * from './types/meteoSwiss.js';
