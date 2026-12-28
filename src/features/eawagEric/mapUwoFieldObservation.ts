@@ -1,6 +1,23 @@
 import type { UwoFieldObservation } from '../../types/eawagEric.js';
 
-/*** Map the documented UWO SQLite selection row without modifying its timestamp, unit or value. */
+const quality = {
+  dataset: {
+    assessment: 'basic-quality-checks-reported',
+    provenanceUrl: 'https://doi.org/10.5194/essd-18-5187-2026',
+    temporalScope: { endsOn: '2021-12-31', startsOn: '2019-01-01' },
+  },
+  observationFlag: {
+    availability: 'not-exposed-by-published-sqlite-access',
+    provenanceUrl: 'https://doi.org/10.5281/zenodo.19071302',
+  },
+  operatorConfidence: {
+    availability: 'not-exposed-by-published-sqlite-access',
+    provenanceUrl: 'https://doi.org/10.5194/essd-18-5187-2026-supplement',
+    scope: 'metadata-event-in-original-postgresql-datapool',
+  },
+} as const;
+
+/*** Map the documented UWO SQLite selection row with its published dataset quality context. */
 export function mapUwoFieldObservation(
   row: Readonly<Record<string, unknown>>,
 ): undefined | UwoFieldObservation {
@@ -20,7 +37,15 @@ export function mapUwoFieldObservation(
     !('value' in row)
   )
     return undefined;
-  return { timestamp, unit, variable, site, value: row.value, source: { id: source, sensorType } };
+  return {
+    quality,
+    timestamp,
+    unit,
+    variable,
+    site,
+    value: row.value,
+    source: { id: source, sensorType },
+  };
 }
 /*** Reads a non-blank SQLite text field. */
 function text(value: unknown): string | undefined {

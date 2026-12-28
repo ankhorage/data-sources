@@ -73,6 +73,22 @@ it('builds a bounded parameterized UWO selection and preserves documented row fi
       site_name: '11e_russikerstr',
     }),
   ).toEqual({
+    quality: {
+      dataset: {
+        assessment: 'basic-quality-checks-reported',
+        provenanceUrl: 'https://doi.org/10.5194/essd-18-5187-2026',
+        temporalScope: { endsOn: '2021-12-31', startsOn: '2019-01-01' },
+      },
+      observationFlag: {
+        availability: 'not-exposed-by-published-sqlite-access',
+        provenanceUrl: 'https://doi.org/10.5281/zenodo.19071302',
+      },
+      operatorConfidence: {
+        availability: 'not-exposed-by-published-sqlite-access',
+        provenanceUrl: 'https://doi.org/10.5194/essd-18-5187-2026-supplement',
+        scope: 'metadata-event-in-original-postgresql-datapool',
+      },
+    },
     timestamp: '2021-09-29T01:00:00Z',
     value: 0,
     unit: 'mm',

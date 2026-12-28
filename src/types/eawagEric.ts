@@ -77,10 +77,33 @@ export interface UwoFieldObservationSelection {
 
 /** The documented observation projection from the UWO sample query. */
 export interface UwoFieldObservation {
+  /**
+   * The published quality context. The public SQLite access material does not expose an
+   * observation-level quality flag; this must not be read as an accepted observation.
+   */
+  readonly quality: UwoFieldObservationQuality;
   readonly site: string;
   readonly source: { readonly id: string; readonly sensorType: string };
   readonly timestamp: string;
   readonly unit: string;
   readonly value: unknown;
   readonly variable: string;
+}
+
+/** Quality information Eawag publishes for the UWO field-observation SQLite slices. */
+export interface UwoFieldObservationQuality {
+  readonly dataset: {
+    readonly assessment: 'basic-quality-checks-reported';
+    readonly provenanceUrl: 'https://doi.org/10.5194/essd-18-5187-2026';
+    readonly temporalScope: { readonly endsOn: '2021-12-31'; readonly startsOn: '2019-01-01' };
+  };
+  readonly observationFlag: {
+    readonly availability: 'not-exposed-by-published-sqlite-access';
+    readonly provenanceUrl: 'https://doi.org/10.5281/zenodo.19071302';
+  };
+  readonly operatorConfidence: {
+    readonly availability: 'not-exposed-by-published-sqlite-access';
+    readonly provenanceUrl: 'https://doi.org/10.5194/essd-18-5187-2026-supplement';
+    readonly scope: 'metadata-event-in-original-postgresql-datapool';
+  };
 }
