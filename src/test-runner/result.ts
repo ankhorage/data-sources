@@ -1,14 +1,15 @@
 import type { DataSourceDiagnostic } from '@ankhorage/contracts/data';
 
 import type {
-  EndpointTestInput,
+  EndpointTestBinaryResponse,
+  EndpointTestFailure,
+  EndpointTestInputBase,
   EndpointTestRequestDiagnostic,
   EndpointTestResponseDiagnostic,
-  EndpointTestResult,
 } from './types.js';
 
 export function createDiagnostic(
-  input: EndpointTestInput,
+  input: EndpointTestInputBase,
   code: string,
   message: string,
 ): DataSourceDiagnostic {
@@ -25,8 +26,8 @@ export function createDiagnostic(
 export function failure(
   request: EndpointTestRequestDiagnostic | undefined,
   diagnostics: readonly DataSourceDiagnostic[],
-  response?: EndpointTestResponseDiagnostic,
-): EndpointTestResult {
+  response?: EndpointTestBinaryResponse | EndpointTestResponseDiagnostic,
+): EndpointTestFailure {
   return { ok: false, request, response, diagnostics };
 }
 
