@@ -18,6 +18,7 @@ export { mapGeoAdminFeature } from './features/geodata/mapGeoAdminFeature.js';
 export { mapZurichHydrometricStation } from './features/geodata/mapZurichHydrometricStation.js';
 export { createMeteoSwissSmnFileRequest } from './features/meteoswiss/createMeteoSwissSmnFileRequest.js';
 export { createMeteoSwissStacApi } from './features/meteoswiss/createMeteoSwissStacApi.js';
+export { decodeMeteoSwissRadarAsync } from './features/meteoswiss/decodeMeteoSwissRadarAsync.js';
 export { mapMeteoSwissParametersCsv } from './features/meteoswiss/mapMeteoSwissParametersCsv.js';
 export { mapMeteoSwissRadarResult } from './features/meteoswiss/mapMeteoSwissRadarResult.js';
 export { mapMeteoSwissSmnMetadataResult } from './features/meteoswiss/mapMeteoSwissSmnMetadataResult.js';

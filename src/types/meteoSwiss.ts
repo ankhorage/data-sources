@@ -112,3 +112,61 @@ export interface MeteoSwissRadarResult {
   readonly source: MeteoSwissSource;
   readonly nextCursor?: string;
 }
+
+/** One requested cell in the ODIM data matrix, with row zero at the published raster origin. */
+export interface MeteoSwissRadarGridSelection {
+  readonly column: number;
+  readonly row: number;
+}
+
+/** A decoded cell retains ODIM's distinct no-data and below-detection-limit markers. */
+export type MeteoSwissRadarGridValue =
+  | { readonly raw: number; readonly status: 'invalid' }
+  | { readonly status: 'measured'; readonly value: number }
+  | { readonly status: 'missing' }
+  | { readonly status: 'undetect' }
+  | { readonly status: 'zero'; readonly value: 0 };
+
+/** A bounded sample from the ODIM matrix; coordinates are matrix indices, not WGS84 positions. */
+export interface MeteoSwissRadarGridSample extends MeteoSwissRadarGridSelection {
+  readonly value: MeteoSwissRadarGridValue;
+}
+
+/** Spatial metadata published by MeteoSwiss in the ODIM `/where` group. */
+export interface MeteoSwissRadarGrid {
+  readonly columns: number;
+  readonly crs: 'EPSG:2056';
+  readonly projection: string;
+  readonly rows: number;
+  readonly xScaleMeters: number;
+  readonly yScaleMeters: number;
+}
+
+/** One quality value preserved from the product-specific ODIM `/how/MeteoSwiss` metadata. */
+export interface MeteoSwissRadarQuality {
+  readonly name: string;
+  readonly value: number | string;
+}
+
+/** Caller-owned bytes and source asset supplied to the server-side ODIM decoder. */
+export interface MeteoSwissRadarDecodeInput {
+  readonly asset: MeteoSwissAsset;
+  readonly bytes: Uint8Array;
+  readonly selections?: readonly MeteoSwissRadarGridSelection[];
+}
+
+/** Metadata and bounded cell samples decoded from one MeteoSwiss precipitation ODIM HDF5 asset. */
+export interface MeteoSwissRadarDecodeResult {
+  readonly asset: MeteoSwissAsset;
+  readonly grid: MeteoSwissRadarGrid;
+  readonly interval: {
+    readonly end: string;
+    readonly start: string;
+  };
+  readonly product: 'combiprecip' | 'precip';
+  readonly quality: readonly MeteoSwissRadarQuality[];
+  readonly samples: readonly MeteoSwissRadarGridSample[];
+  readonly source: MeteoSwissSource;
+  readonly unit: 'mm' | 'mm/h';
+  readonly accumulationMinutes?: number;
+}
