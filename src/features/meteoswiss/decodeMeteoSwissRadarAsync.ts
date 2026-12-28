@@ -5,12 +5,13 @@ import type {
   MeteoSwissRadarDecodeResult,
   MeteoSwissRadarGrid,
   MeteoSwissRadarGridSample,
-  MeteoSwissRadarGridSelection,
   MeteoSwissRadarGridValue,
   MeteoSwissRadarQuality,
+  MeteoSwissRadarWgs84Selection,
 } from '../../types/meteoSwiss.js';
 
 import { METEOSWISS_SOURCE } from './constants/meteoSwiss.js';
+import { resolveMeteoSwissRadarSelections } from './resolveMeteoSwissRadarSelections.js';
 import { odimAttributes } from './utils/odimAttributes.js';
 
 const DATASET_PATH = '/dataset1/data1/data';
@@ -24,7 +25,7 @@ const MAX_SELECTIONS = 100;
  * Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.
  *
  * The decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and
- * no-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.
+ * no-data semantics. Selections are bounded matrix cells or WGS84 locations in the published grid.
  */
 export async function decodeMeteoSwissRadarAsync(
   input: MeteoSwissRadarDecodeInput,
@@ -67,6 +68,7 @@ function decodeFile(
   const [rows, columns] = requireRasterShape(data.shape);
   assertGridDimensions(where, rows, columns);
   const grid = readGrid(where, rows, columns);
+  const selections = resolveMeteoSwissRadarSelections(grid, input.selections ?? []);
   const product = readProduct(how);
   const unit = readUnit(dataWhat, how, product);
   const gain = odimAttributes.finiteNumber(dataWhat, 'gain');
@@ -74,12 +76,10 @@ function decodeFile(
   const nodata = odimAttributes.number(dataWhat, 'nodata');
   const undetect = odimAttributes.number(dataWhat, 'undetect');
   const interval = readInterval(datasetWhat);
-  const samples = readSamples(data, input.selections ?? [], {
-    columns,
+  const samples = readSamples(data, selections, {
     gain,
     nodata,
     offset,
-    rows,
     undetect,
   });
   return {
@@ -146,12 +146,29 @@ function readGrid(where: h5wasm.Group, rows: number, columns: number): MeteoSwis
   return {
     columns,
     crs: 'EPSG:2056',
+    corners: {
+      lowerLeft: readCorner(where, 'LL'),
+      lowerRight: readCorner(where, 'LR'),
+      upperLeft: readCorner(where, 'UL'),
+      upperRight: readCorner(where, 'UR'),
+    },
     projection: readProjection(where),
     rows,
     xScaleMeters: odimAttributes.finiteNumber(where, 'xscale'),
     yScaleMeters: odimAttributes.finiteNumber(where, 'yscale'),
   };
 }
+
+/*** Read one ODIM WGS84 raster corner without replacing absent or invalid metadata. */
+function readCorner(where: h5wasm.Group, name: string): MeteoSwissRadarWgs84Selection {
+  const latitude = odimAttributes.finiteNumber(where, `${name}_lat`);
+  const longitude = odimAttributes.finiteNumber(where, `${name}_lon`);
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+    throw new TypeError(`ODIM ${name} corner is not a WGS84 position.`);
+  }
+  return { latitude, longitude };
+}
+
 /*** Read one positive, safely representable ODIM grid dimension. */
 function readDimension(where: h5wasm.Group, name: string): number {
   const value = odimAttributes.optional(where, name);
@@ -229,18 +246,19 @@ function toUtcTimestamp(date: string, time: string): string {
 /*** Read only bounded HDF5 cell slices and apply the documented gain and offset. */
 function readSamples(
   data: h5wasm.Dataset,
-  selections: readonly MeteoSwissRadarGridSelection[],
+  selections: readonly {
+    readonly column: number;
+    readonly row: number;
+    readonly location?: MeteoSwissRadarWgs84Selection;
+  }[],
   context: {
-    readonly columns: number;
     readonly gain: number;
     readonly nodata: number;
     readonly offset: number;
-    readonly rows: number;
     readonly undetect: number;
   },
 ): readonly MeteoSwissRadarGridSample[] {
   return selections.map((selection) => {
-    assertGridSelection(selection, context);
     const sampled = data.slice([
       [selection.row, selection.row + 1],
       [selection.column, selection.column + 1],
@@ -248,23 +266,6 @@ function readSamples(
     const raw = readSampledNumber(sampled);
     return { ...selection, value: toGridValue(raw, context) };
   });
-}
-
-/*** Reject non-integer or out-of-coverage matrix selections before slicing the raster. */
-function assertGridSelection(
-  selection: MeteoSwissRadarGridSelection,
-  context: { readonly columns: number; readonly rows: number },
-): void {
-  if (
-    !Number.isSafeInteger(selection.row) ||
-    !Number.isSafeInteger(selection.column) ||
-    selection.row < 0 ||
-    selection.row >= context.rows ||
-    selection.column < 0 ||
-    selection.column >= context.columns
-  ) {
-    throw new RangeError('Radar grid selection is outside published coverage.');
-  }
 }
 
 /*** Convert the one-element HDF5 selection to a JavaScript number. */
@@ -301,7 +302,7 @@ function toGridValue(
   if (!Number.isFinite(raw)) return { raw, status: 'invalid' };
   const value = raw * context.gain + context.offset;
   if (!Number.isFinite(value)) return { raw, status: 'invalid' };
-  return value === 0 ? { status: 'zero', value } : { status: 'measured', value };
+  return value === 0 ? { raw, status: 'zero', value } : { raw, status: 'measured', value };
 }
 
 /*** Compare ODIM numeric sentinel values while preserving NaN sentinels. */
