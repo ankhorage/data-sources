@@ -119,22 +119,38 @@ export interface MeteoSwissRadarGridSelection {
   readonly row: number;
 }
 
+/** A monitoring location in WGS84 longitude and latitude. */
+export interface MeteoSwissRadarWgs84Selection {
+  readonly latitude: number;
+  readonly longitude: number;
+}
+
+/** Select either an already known matrix cell or a WGS84 monitoring location. */
+export type MeteoSwissRadarSelection = MeteoSwissRadarGridSelection | MeteoSwissRadarWgs84Selection;
+
 /** A decoded cell retains ODIM's distinct no-data and below-detection-limit markers. */
 export type MeteoSwissRadarGridValue =
   | { readonly raw: number; readonly status: 'invalid' }
-  | { readonly status: 'measured'; readonly value: number }
+  | { readonly raw: number; readonly status: 'measured'; readonly value: number }
+  | { readonly raw: number; readonly status: 'zero'; readonly value: 0 }
   | { readonly status: 'missing' }
-  | { readonly status: 'undetect' }
-  | { readonly status: 'zero'; readonly value: 0 };
+  | { readonly status: 'undetect' };
 
-/** A bounded sample from the ODIM matrix; coordinates are matrix indices, not WGS84 positions. */
+/** A bounded ODIM matrix sample with its requested WGS84 location when supplied. */
 export interface MeteoSwissRadarGridSample extends MeteoSwissRadarGridSelection {
   readonly value: MeteoSwissRadarGridValue;
+  readonly location?: MeteoSwissRadarWgs84Selection;
 }
 
 /** Spatial metadata published by MeteoSwiss in the ODIM `/where` group. */
 export interface MeteoSwissRadarGrid {
   readonly columns: number;
+  readonly corners: {
+    readonly lowerLeft: MeteoSwissRadarWgs84Selection;
+    readonly lowerRight: MeteoSwissRadarWgs84Selection;
+    readonly upperLeft: MeteoSwissRadarWgs84Selection;
+    readonly upperRight: MeteoSwissRadarWgs84Selection;
+  };
   readonly crs: 'EPSG:2056';
   readonly projection: string;
   readonly rows: number;
@@ -152,7 +168,7 @@ export interface MeteoSwissRadarQuality {
 export interface MeteoSwissRadarDecodeInput {
   readonly asset: MeteoSwissAsset;
   readonly bytes: Uint8Array;
-  readonly selections?: readonly MeteoSwissRadarGridSelection[];
+  readonly selections?: readonly MeteoSwissRadarSelection[];
 }
 
 /** Metadata and bounded cell samples decoded from one MeteoSwiss precipitation ODIM HDF5 asset. */
