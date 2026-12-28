@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.14.1",
+      "value": "v2.15.0",
       "color": "cb3837"
     },
     {
@@ -772,6 +772,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/meteoswiss/constants/meteoSwiss.ts",
+        "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
         "src/features/meteoswiss/utils/odimAttributes.ts",
         "src/types/meteoSwiss.ts"
       ],
@@ -841,6 +842,16 @@
       ],
       "exports": [
         "mapMeteoSwissSmnStationsResult"
+      ]
+    },
+    {
+      "path": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/meteoSwiss.ts"
+      ],
+      "exports": [
+        "resolveMeteoSwissRadarSelections"
       ]
     },
     {
@@ -1492,6 +1503,8 @@
         "MeteoSwissRadarGridValue",
         "MeteoSwissRadarQuality",
         "MeteoSwissRadarResult",
+        "MeteoSwissRadarSelection",
+        "MeteoSwissRadarWgs84Selection",
         "MeteoSwissSmnReading",
         "MeteoSwissSmnReadingsResult",
         "MeteoSwissSmnStation",
@@ -1860,6 +1873,8 @@
         "MeteoSwissRadarGridValue",
         "MeteoSwissRadarQuality",
         "MeteoSwissRadarResult",
+        "MeteoSwissRadarSelection",
+        "MeteoSwissRadarWgs84Selection",
         "MeteoSwissSmnReading",
         "MeteoSwissSmnReadingsResult",
         "MeteoSwissSmnStation",
@@ -2212,6 +2227,8 @@
         "MeteoSwissRadarGridValue",
         "MeteoSwissRadarQuality",
         "MeteoSwissRadarResult",
+        "MeteoSwissRadarSelection",
+        "MeteoSwissRadarWgs84Selection",
         "MeteoSwissSmnReading",
         "MeteoSwissSmnReadingsResult",
         "MeteoSwissSmnStation",
@@ -6208,7 +6225,7 @@
     {
       "name": "decodeMeteoSwissRadarAsync",
       "title": null,
-      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
+      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells or WGS84 locations in the published grid.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -6216,7 +6233,7 @@
       "modulePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -11067,7 +11084,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 152,
+        "line": 168,
         "column": 1
       },
       "exportPaths": [
@@ -11075,7 +11092,7 @@
       ],
       "relatedSymbols": [
         "MeteoSwissAsset",
-        "MeteoSwissRadarGridSelection"
+        "MeteoSwissRadarSelection"
       ],
       "signatures": [],
       "members": [
@@ -11096,7 +11113,7 @@
         {
           "name": "selections",
           "kind": "property",
-          "type": "readonly MeteoSwissRadarGridSelection[] | undefined",
+          "type": "readonly MeteoSwissRadarSelection[] | undefined",
           "required": false,
           "description": null
         }
@@ -11114,7 +11131,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 159,
+        "line": 175,
         "column": 1
       },
       "exportPaths": [
@@ -11206,19 +11223,28 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 136,
+        "line": 146,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "MeteoSwissRadarWgs84Selection"
+      ],
       "signatures": [],
       "members": [
         {
           "name": "columns",
           "kind": "property",
           "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "corners",
+          "kind": "property",
+          "type": "{ readonly lowerLeft: MeteoSwissRadarWgs84Selection; readonly lowerRight: MeteoSwissRadarWgs84Selection; readonly upperLeft: MeteoSwissRadarWgs84Selection; readonly upperRight: MeteoSwissRadarWgs84Selection; }",
           "required": true,
           "description": null
         },
@@ -11271,14 +11297,15 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 131,
+        "line": 140,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "MeteoSwissRadarGridValue"
+        "MeteoSwissRadarGridValue",
+        "MeteoSwissRadarWgs84Selection"
       ],
       "signatures": [],
       "members": [
@@ -11287,6 +11314,13 @@
           "kind": "property",
           "type": "number",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "location",
+          "kind": "property",
+          "type": "MeteoSwissRadarWgs84Selection | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -11354,7 +11388,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 123,
+        "line": 132,
         "column": 1
       },
       "exportPaths": [
@@ -11376,7 +11410,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 146,
+        "line": 162,
         "column": 1
       },
       "exportPaths": [
@@ -11450,6 +11484,65 @@
           "name": "source",
           "kind": "property",
           "type": "MeteoSwissSource",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarSelection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 129,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MeteoSwissRadarWgs84Selection",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/meteoSwiss.ts",
+      "sourceLocation": {
+        "filePath": "src/types/meteoSwiss.ts",
+        "line": 123,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "latitude",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "longitude",
+          "kind": "property",
+          "type": "number",
           "required": true,
           "description": null
         }
@@ -16987,12 +17080,12 @@
     },
     {
       "name": "decodeMeteoSwissRadarAsync",
-      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
+      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells or WGS84 locations in the published grid.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       }
     },
@@ -17003,7 +17096,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 58,
+        "line": 59,
         "column": 1
       }
     },
@@ -17074,13 +17167,24 @@
       }
     },
     {
+      "name": "readCorner",
+      "description": "Read one ODIM WGS84 raster corner without replacing absent or invalid metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
       "name": "readDimension",
       "description": "Read one positive, safely representable ODIM grid dimension.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 156,
+        "line": 173,
         "column": 1
       }
     },
@@ -17091,7 +17195,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 165,
+        "line": 182,
         "column": 1
       }
     },
@@ -17102,7 +17206,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 172,
+        "line": 189,
         "column": 1
       }
     },
@@ -17113,7 +17217,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 195,
+        "line": 212,
         "column": 1
       }
     },
@@ -17124,7 +17228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 210,
+        "line": 227,
         "column": 1
       }
     },
@@ -17135,18 +17239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 230,
-        "column": 1
-      }
-    },
-    {
-      "name": "assertGridSelection",
-      "description": "Reject non-integer or out-of-coverage matrix selections before slicing the raster.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 254,
+        "line": 247,
         "column": 1
       }
     },
@@ -17157,7 +17250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 271,
+        "line": 272,
         "column": 1
       }
     },
@@ -17168,7 +17261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 290,
+        "line": 291,
         "column": 1
       }
     },
@@ -17179,7 +17272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 308,
+        "line": 309,
         "column": 1
       }
     },
@@ -17190,7 +17283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 313,
+        "line": 314,
         "column": 1
       }
     },
@@ -17201,7 +17294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "line": 320,
+        "line": 321,
         "column": 1
       }
     },
@@ -17356,6 +17449,61 @@
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
         "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMeteoSwissRadarSelections",
+      "description": "Resolve ODIM grid cells and WGS84 locations from the asset's projected corner metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "readGridOrigin",
+      "description": "Validate the projected ODIM corners and infer the raster's upper-left boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectWgs84",
+      "description": "Project one WGS84 position with proj4 and reject unsupported projection metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLocation",
+      "description": "Resolve a WGS84 monitoring position to its ODIM row and column.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertGridSelection",
+      "description": "Reject non-integer or out-of-coverage matrix selections before slicing the raster.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "line": 115,
         "column": 1
       }
     },
@@ -19819,7 +19967,7 @@
       "name": "decodeMeteoSwissRadarAsync",
       "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
       "symbolName": "decodeMeteoSwissRadarAsync",
-      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
+      "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells or WGS84 locations in the published grid.",
       "isReadme": false
     },
     {
@@ -21389,6 +21537,11 @@
       },
       {
         "fromPath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
+        "toPath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
         "toPath": "src/features/meteoswiss/utils/odimAttributes.ts",
         "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
       },
@@ -21486,6 +21639,11 @@
         "fromPath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts",
         "toPath": "src/features/meteoswiss/utils/readStacPage.ts",
         "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromPath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "toPath": "src/types/meteoSwiss.ts",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
       },
       {
         "fromPath": "src/features/nawaTrend/createBafuNawaTrendApi.ts",
@@ -23610,6 +23768,12 @@
       },
       {
         "fromSymbol": "decodeFile",
+        "toSymbol": "resolveMeteoSwissRadarSelections",
+        "callExpression": "resolveMeteoSwissRadarSelections",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "decodeFile",
         "toSymbol": "readProduct",
         "callExpression": "readProduct",
         "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
@@ -23658,12 +23822,24 @@
       },
       {
         "fromSymbol": "readGrid",
+        "toSymbol": "readCorner",
+        "callExpression": "readCorner",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readGrid",
         "toSymbol": "readProjection",
         "callExpression": "readProjection",
         "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
       },
       {
         "fromSymbol": "readGrid",
+        "toSymbol": "finiteNumber",
+        "callExpression": "odimAttributes.finiteNumber",
+        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
+      },
+      {
+        "fromSymbol": "readCorner",
         "toSymbol": "finiteNumber",
         "callExpression": "odimAttributes.finiteNumber",
         "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
@@ -23702,12 +23878,6 @@
         "fromSymbol": "readInterval",
         "toSymbol": "string",
         "callExpression": "odimAttributes.string",
-        "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
-      },
-      {
-        "fromSymbol": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-        "toSymbol": "assertGridSelection",
-        "callExpression": "assertGridSelection",
         "sourcePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts"
       },
       {
@@ -23853,6 +24023,48 @@
         "toSymbol": "readStacAssets",
         "callExpression": "readStacAssets",
         "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"
+      },
+      {
+        "fromSymbol": "resolveMeteoSwissRadarSelections",
+        "toSymbol": "readGridOrigin",
+        "callExpression": "readGridOrigin",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "toSymbol": "resolveLocation",
+        "callExpression": "resolveLocation",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "toSymbol": "assertGridSelection",
+        "callExpression": "assertGridSelection",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
+      },
+      {
+        "fromSymbol": "readGridOrigin",
+        "toSymbol": "projectWgs84",
+        "callExpression": "projectWgs84",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
+      },
+      {
+        "fromSymbol": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts",
+        "toSymbol": "projectWgs84",
+        "callExpression": "projectWgs84",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
+      },
+      {
+        "fromSymbol": "projectWgs84",
+        "toSymbol": "proj4",
+        "callExpression": "proj4",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
+      },
+      {
+        "fromSymbol": "resolveLocation",
+        "toSymbol": "projectWgs84",
+        "callExpression": "projectWgs84",
+        "sourcePath": "src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"
       },
       {
         "fromSymbol": "createBafuNawaTrendApi",
@@ -26141,8 +26353,18 @@
         "sourcePath": "src/types/meteoSwiss.ts"
       },
       {
+        "fromSymbol": "MeteoSwissRadarGridSample",
+        "toType": "MeteoSwissRadarWgs84Selection",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
         "fromSymbol": "MeteoSwissRadarGrid",
         "toType": "EPSG",
+        "sourcePath": "src/types/meteoSwiss.ts"
+      },
+      {
+        "fromSymbol": "MeteoSwissRadarGrid",
+        "toType": "MeteoSwissRadarWgs84Selection",
         "sourcePath": "src/types/meteoSwiss.ts"
       },
       {
@@ -26157,7 +26379,7 @@
       },
       {
         "fromSymbol": "MeteoSwissRadarDecodeInput",
-        "toType": "MeteoSwissRadarGridSelection",
+        "toType": "MeteoSwissRadarSelection",
         "sourcePath": "src/types/meteoSwiss.ts"
       },
       {

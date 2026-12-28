@@ -1200,12 +1200,12 @@ Source: `src/packageInfo.ts:20:1`
 
 Kind: `function`
 Module: `src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts`
-Source: `src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts:29:1`
+Source: `src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts:30:1`
 
 Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.
 
 The decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and
-no-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.
+no-data semantics. Selections are bounded matrix cells or WGS84 locations in the published grid.
 
 ### Signatures
 
@@ -2641,7 +2641,7 @@ Source: `src/types/meteoSwiss.ts:100:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:152:1`
+Source: `src/types/meteoSwiss.ts:168:1`
 
 ### Members
 
@@ -2649,13 +2649,13 @@ Source: `src/types/meteoSwiss.ts:152:1`
 | --- | --- | --- | --- | --- |
 | asset | property | `MeteoSwissAsset` | yes |  |
 | bytes | property | `Uint8Array<ArrayBufferLike>` | yes |  |
-| selections | property | `readonly MeteoSwissRadarGridSelection[] \| undefined` | no |  |
+| selections | property | `readonly MeteoSwissRadarSelection[] \| undefined` | no |  |
 
 ## MeteoSwissRadarDecodeResult
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:159:1`
+Source: `src/types/meteoSwiss.ts:175:1`
 
 ### Members
 
@@ -2675,13 +2675,14 @@ Source: `src/types/meteoSwiss.ts:159:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:136:1`
+Source: `src/types/meteoSwiss.ts:146:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | columns | property | `number` | yes |  |
+| corners | property | `{ readonly lowerLeft: MeteoSwissRadarWgs84Selection; readonly lowerRight: MeteoSwissRadarWgs84Selection; readonly upperLeft: MeteoSwissRadarWgs84Selection; readonly upperRight: MeteoSwissRadarWgs84Selection; }` | yes |  |
 | crs | property | `"EPSG:2056"` | yes |  |
 | projection | property | `string` | yes |  |
 | rows | property | `number` | yes |  |
@@ -2692,13 +2693,14 @@ Source: `src/types/meteoSwiss.ts:136:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:131:1`
+Source: `src/types/meteoSwiss.ts:140:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | column | property | `number` | yes |  |
+| location | property | `MeteoSwissRadarWgs84Selection \| undefined` | no |  |
 | row | property | `number` | yes |  |
 | value | property | `MeteoSwissRadarGridValue` | yes |  |
 
@@ -2719,13 +2721,13 @@ Source: `src/types/meteoSwiss.ts:117:1`
 
 Kind: `unknown`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:123:1`
+Source: `src/types/meteoSwiss.ts:132:1`
 
 ## MeteoSwissRadarQuality
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:146:1`
+Source: `src/types/meteoSwiss.ts:162:1`
 
 ### Members
 
@@ -2748,6 +2750,25 @@ Source: `src/types/meteoSwiss.ts:109:1`
 | nextCursor | property | `string \| undefined` | no |  |
 | rejectedItemCount | property | `number` | yes |  |
 | source | property | `MeteoSwissSource` | yes |  |
+
+## MeteoSwissRadarSelection
+
+Kind: `unknown`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:129:1`
+
+## MeteoSwissRadarWgs84Selection
+
+Kind: `type`
+Module: `src/types/meteoSwiss.ts`
+Source: `src/types/meteoSwiss.ts:123:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| latitude | property | `number` | yes |  |
+| longitude | property | `number` | yes |  |
 
 ## MeteoSwissSmnReading
 

@@ -50,6 +50,7 @@ graph LR
   module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts["src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts["src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts["src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"]
+  module_src_features_meteoswiss_resolveMeteoSwissRadarSelections_ts["src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"]
   module_src_features_meteoswiss_utils_odimAttributes_ts["src/features/meteoswiss/utils/odimAttributes.ts"]
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
@@ -642,7 +643,7 @@ graph LR
   export_MeteoSwissRadarDecodeInput["MeteoSwissRadarDecodeInput"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarDecodeInput
   export_MeteoSwissRadarDecodeInput -.-> export_MeteoSwissAsset
-  export_MeteoSwissRadarDecodeInput -.-> export_MeteoSwissRadarGridSelection
+  export_MeteoSwissRadarDecodeInput -.-> export_MeteoSwissRadarSelection
   export_MeteoSwissRadarDecodeResult["MeteoSwissRadarDecodeResult"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarDecodeResult
   export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissAsset
@@ -652,9 +653,11 @@ graph LR
   export_MeteoSwissRadarDecodeResult -.-> export_MeteoSwissSource
   export_MeteoSwissRadarGrid["MeteoSwissRadarGrid"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGrid
+  export_MeteoSwissRadarGrid -.-> export_MeteoSwissRadarWgs84Selection
   export_MeteoSwissRadarGridSample["MeteoSwissRadarGridSample"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGridSample
   export_MeteoSwissRadarGridSample -.-> export_MeteoSwissRadarGridValue
+  export_MeteoSwissRadarGridSample -.-> export_MeteoSwissRadarWgs84Selection
   export_MeteoSwissRadarGridSelection["MeteoSwissRadarGridSelection"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarGridSelection
   export_MeteoSwissRadarGridValue["MeteoSwissRadarGridValue"]
@@ -665,6 +668,10 @@ graph LR
   module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarResult
   export_MeteoSwissRadarResult -.-> export_MeteoSwissRadarDay
   export_MeteoSwissRadarResult -.-> export_MeteoSwissSource
+  export_MeteoSwissRadarSelection["MeteoSwissRadarSelection"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarSelection
+  export_MeteoSwissRadarWgs84Selection["MeteoSwissRadarWgs84Selection"]
+  module_src_types_meteoSwiss_ts --> export_MeteoSwissRadarWgs84Selection
   export_MeteoSwissSmnReading["MeteoSwissSmnReading"]
   module_src_types_meteoSwiss_ts --> export_MeteoSwissSmnReading
   export_MeteoSwissSmnReading -.-> export_MeteoSwissValue

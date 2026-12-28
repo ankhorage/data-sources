@@ -50,6 +50,7 @@ graph LR
   module_src_features_meteoswiss_mapMeteoSwissSmnMetadataResult_ts["src/features/meteoswiss/mapMeteoSwissSmnMetadataResult.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnReadingsCsv_ts["src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts"]
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts["src/features/meteoswiss/mapMeteoSwissSmnStationsResult.ts"]
+  module_src_features_meteoswiss_resolveMeteoSwissRadarSelections_ts["src/features/meteoswiss/resolveMeteoSwissRadarSelections.ts"]
   module_src_features_meteoswiss_utils_odimAttributes_ts["src/features/meteoswiss/utils/odimAttributes.ts"]
   module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts["src/features/meteoswiss/utils/parseMeteoSwissCsv.ts"]
   module_src_features_meteoswiss_utils_readStacAssets_ts["src/features/meteoswiss/utils/readStacAssets.ts"]
@@ -206,6 +207,7 @@ graph LR
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
   module_src_features_meteoswiss_createMeteoSwissStacApi_ts --> module_src_rest_index_ts
   module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_constants_meteoSwiss_ts
+  module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_resolveMeteoSwissRadarSelections_ts
   module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_features_meteoswiss_utils_odimAttributes_ts
   module_src_features_meteoswiss_decodeMeteoSwissRadarAsync_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> module_src_features_meteoswiss_utils_parseMeteoSwissCsv_ts
@@ -227,6 +229,7 @@ graph LR
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_features_meteoswiss_utils_readStacPage_ts
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_flow_dataContractGuards_ts
   module_src_features_meteoswiss_mapMeteoSwissSmnStationsResult_ts --> module_src_types_meteoSwiss_ts
+  module_src_features_meteoswiss_resolveMeteoSwissRadarSelections_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_flow_dataContractGuards_ts
   module_src_features_meteoswiss_utils_readStacAssets_ts --> module_src_types_meteoSwiss_ts
   module_src_features_meteoswiss_utils_readStacPage_ts --> module_src_flow_dataContractGuards_ts

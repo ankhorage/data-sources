@@ -3940,7 +3940,7 @@
   {
     "name": "decodeMeteoSwissRadarAsync",
     "title": null,
-    "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells in the published EPSG:2056 grid.",
+    "description": "Decode caller-supplied ODIM HDF5 bytes for one MeteoSwiss PRECIP or CombiPrecip product.\n\nThe decoder uses HDF5 metadata, rather than the file name, for product, scale, time, and\nno-data semantics. Selections are bounded matrix cells or WGS84 locations in the published grid.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -3948,7 +3948,7 @@
     "modulePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/meteoswiss/decodeMeteoSwissRadarAsync.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -8799,7 +8799,7 @@
     "modulePath": "src/types/meteoSwiss.ts",
     "sourceLocation": {
       "filePath": "src/types/meteoSwiss.ts",
-      "line": 152,
+      "line": 168,
       "column": 1
     },
     "exportPaths": [
@@ -8807,7 +8807,7 @@
     ],
     "relatedSymbols": [
       "MeteoSwissAsset",
-      "MeteoSwissRadarGridSelection"
+      "MeteoSwissRadarSelection"
     ],
     "signatures": [],
     "members": [
@@ -8828,7 +8828,7 @@
       {
         "name": "selections",
         "kind": "property",
-        "type": "readonly MeteoSwissRadarGridSelection[] | undefined",
+        "type": "readonly MeteoSwissRadarSelection[] | undefined",
         "required": false,
         "description": null
       }
@@ -8846,7 +8846,7 @@
     "modulePath": "src/types/meteoSwiss.ts",
     "sourceLocation": {
       "filePath": "src/types/meteoSwiss.ts",
-      "line": 159,
+      "line": 175,
       "column": 1
     },
     "exportPaths": [
@@ -8938,19 +8938,28 @@
     "modulePath": "src/types/meteoSwiss.ts",
     "sourceLocation": {
       "filePath": "src/types/meteoSwiss.ts",
-      "line": 136,
+      "line": 146,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "MeteoSwissRadarWgs84Selection"
+    ],
     "signatures": [],
     "members": [
       {
         "name": "columns",
         "kind": "property",
         "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "corners",
+        "kind": "property",
+        "type": "{ readonly lowerLeft: MeteoSwissRadarWgs84Selection; readonly lowerRight: MeteoSwissRadarWgs84Selection; readonly upperLeft: MeteoSwissRadarWgs84Selection; readonly upperRight: MeteoSwissRadarWgs84Selection; }",
         "required": true,
         "description": null
       },
@@ -9003,14 +9012,15 @@
     "modulePath": "src/types/meteoSwiss.ts",
     "sourceLocation": {
       "filePath": "src/types/meteoSwiss.ts",
-      "line": 131,
+      "line": 140,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
-      "MeteoSwissRadarGridValue"
+      "MeteoSwissRadarGridValue",
+      "MeteoSwissRadarWgs84Selection"
     ],
     "signatures": [],
     "members": [
@@ -9019,6 +9029,13 @@
         "kind": "property",
         "type": "number",
         "required": true,
+        "description": null
+      },
+      {
+        "name": "location",
+        "kind": "property",
+        "type": "MeteoSwissRadarWgs84Selection | undefined",
+        "required": false,
         "description": null
       },
       {
@@ -9086,7 +9103,7 @@
     "modulePath": "src/types/meteoSwiss.ts",
     "sourceLocation": {
       "filePath": "src/types/meteoSwiss.ts",
-      "line": 123,
+      "line": 132,
       "column": 1
     },
     "exportPaths": [
@@ -9108,7 +9125,7 @@
     "modulePath": "src/types/meteoSwiss.ts",
     "sourceLocation": {
       "filePath": "src/types/meteoSwiss.ts",
-      "line": 146,
+      "line": 162,
       "column": 1
     },
     "exportPaths": [
@@ -9182,6 +9199,65 @@
         "name": "source",
         "kind": "property",
         "type": "MeteoSwissSource",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissRadarSelection",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 129,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "MeteoSwissRadarWgs84Selection",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/meteoSwiss.ts",
+    "sourceLocation": {
+      "filePath": "src/types/meteoSwiss.ts",
+      "line": 123,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "latitude",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "longitude",
+        "kind": "property",
+        "type": "number",
         "required": true,
         "description": null
       }
