@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.12.5
+
+### Patch Changes
+
+- 1861c98: Deduplicate the endpoint test runner data contract value guard.
+
 ## 2.12.4
 
 ### Patch Changes

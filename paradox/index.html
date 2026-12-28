@@ -523,9 +523,14 @@
       <small>10 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/test-runner/isDataContractValue.ts">
+      src/test-runner/isDataContractValue.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/test-runner/response.ts">
       src/test-runner/response.ts
-      <small>3 functions</small>
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/test-runner/result.ts">
@@ -535,7 +540,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/test-runner/serialization.ts">
       src/test-runner/serialization.ts
-      <small>13 functions</small>
+      <small>12 functions</small>
     </button>
   </li>
           </ul>
@@ -549,7 +554,7 @@
       <div class="summary">
         <div><strong>251</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>104</strong><span class="muted">modules</span></div>
+        <div><strong>105</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -1128,20 +1133,25 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/test-runner/response.ts</code>, <code>src/test-runner/result.ts</code>, <code>src/test-runner/serialization.ts</code>, <code>src/test-runner/types.ts</code></p>
     <p><strong>Exports:</strong> <code>buildEndpointTestRequest</code>, <code>EndpointTestCredential</code>, <code>EndpointTestCredentialResolver</code>, <code>EndpointTestFetch</code>, <code>EndpointTestFetchInit</code>, <code>EndpointTestFetchResponse</code>, <code>EndpointTestHeaders</code>, <code>EndpointTestInput</code>, <code>EndpointTestInputValues</code>, <code>EndpointTestRequestDiagnostic</code>, <code>EndpointTestResponseDiagnostic</code>, <code>EndpointTestResult</code>, <code>testEndpoint</code></p>
-  </article><article class="item" data-search="src/test-runner/response.ts src/test-runner/types.ts createResponseDiagnostic">
+  </article><article class="item" data-search="src/test-runner/isDataContractValue.ts isDataContractValue">
+    <h3>src/test-runner/isDataContractValue.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>isDataContractValue</code></p>
+  </article><article class="item" data-search="src/test-runner/response.ts src/test-runner/isDataContractValue.ts src/test-runner/types.ts createResponseDiagnostic">
     <h3>src/test-runner/response.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/test-runner/types.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/test-runner/isDataContractValue.ts</code>, <code>src/test-runner/types.ts</code></p>
     <p><strong>Exports:</strong> <code>createResponseDiagnostic</code></p>
   </article><article class="item" data-search="src/test-runner/result.ts src/test-runner/types.ts createDiagnostic createNetworkErrorMessage failure">
     <h3>src/test-runner/result.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/test-runner/types.ts</code></p>
     <p><strong>Exports:</strong> <code>createDiagnostic</code>, <code>createNetworkErrorMessage</code>, <code>failure</code></p>
-  </article><article class="item" data-search="src/test-runner/serialization.ts src/test-runner/result.ts src/test-runner/types.ts appendQuery collectHeaders collectQuery createHttpBody getRecordValue getStringMetadataValue getStringValue interpolatePath joinUrl">
+  </article><article class="item" data-search="src/test-runner/serialization.ts src/test-runner/isDataContractValue.ts src/test-runner/result.ts src/test-runner/types.ts appendQuery collectHeaders collectQuery createHttpBody getRecordValue getStringMetadataValue getStringValue interpolatePath joinUrl">
     <h3>src/test-runner/serialization.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/test-runner/result.ts</code>, <code>src/test-runner/types.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/test-runner/isDataContractValue.ts</code>, <code>src/test-runner/result.ts</code>, <code>src/test-runner/types.ts</code></p>
     <p><strong>Exports:</strong> <code>appendQuery</code>, <code>collectHeaders</code>, <code>collectQuery</code>, <code>createHttpBody</code>, <code>getRecordValue</code>, <code>getStringMetadataValue</code>, <code>getStringValue</code>, <code>interpolatePath</code>, <code>joinUrl</code></p>
   </article><article class="item" data-search="src/test-runner/types.ts EndpointTestCredential EndpointTestCredentialResolver EndpointTestFetch EndpointTestFetchInit EndpointTestFetchResponse EndpointTestHeaders EndpointTestInput EndpointTestInputValues EndpointTestRequestDiagnostic EndpointTestResponseDiagnostic EndpointTestResult">
     <h3>src/test-runner/types.ts</h3>
@@ -10773,14 +10783,18 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_test_runner_index_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_serialization_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_types_ts
+  module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
+  package__ankhorage_data_sources -.-&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_response_ts[&quot;src/test-runner/response.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_response_ts
+  module_src_test_runner_response_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_response_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_result_ts[&quot;src/test-runner/result.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_result_ts
   module_src_test_runner_result_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_serialization_ts[&quot;src/test-runner/serialization.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_serialization_ts
+  module_src_test_runner_serialization_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_types_ts[&quot;src/test-runner/types.ts&quot;]
@@ -11170,14 +11184,18 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_test_runner_index_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_serialization_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_types_ts
+  module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
+  package__ankhorage_data_sources -.-&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_response_ts[&quot;src/test-runner/response.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_response_ts
+  module_src_test_runner_response_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_response_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_result_ts[&quot;src/test-runner/result.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_result_ts
   module_src_test_runner_result_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_serialization_ts[&quot;src/test-runner/serialization.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_serialization_ts
+  module_src_test_runner_serialization_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_types_ts[&quot;src/test-runner/types.ts&quot;]
@@ -11296,6 +11314,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
+  module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
   module_src_test_runner_response_ts[&quot;src/test-runner/response.ts&quot;]
   module_src_test_runner_result_ts[&quot;src/test-runner/result.ts&quot;]
   module_src_test_runner_serialization_ts[&quot;src/test-runner/serialization.ts&quot;]
@@ -11487,8 +11506,10 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_test_runner_index_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_serialization_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_types_ts
+  module_src_test_runner_response_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_response_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_result_ts --&gt; module_src_test_runner_types_ts
+  module_src_test_runner_serialization_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_types_ts
 </div>
@@ -11587,6 +11608,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
+  module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
   module_src_test_runner_response_ts[&quot;src/test-runner/response.ts&quot;]
   module_src_test_runner_result_ts[&quot;src/test-runner/result.ts&quot;]
   module_src_test_runner_serialization_ts[&quot;src/test-runner/serialization.ts&quot;]
@@ -11778,8 +11800,10 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_test_runner_index_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_serialization_ts
   module_src_test_runner_index_ts --&gt; module_src_test_runner_types_ts
+  module_src_test_runner_response_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_response_ts --&gt; module_src_test_runner_types_ts
   module_src_test_runner_result_ts --&gt; module_src_test_runner_types_ts
+  module_src_test_runner_serialization_ts --&gt; module_src_test_runner_isDataContractValue_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_result_ts
   module_src_test_runner_serialization_ts --&gt; module_src_test_runner_types_ts
 </pre>
@@ -11880,6 +11904,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
+  module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
   module_src_test_runner_response_ts[&quot;src/test-runner/response.ts&quot;]
   module_src_test_runner_result_ts[&quot;src/test-runner/result.ts&quot;]
   module_src_test_runner_serialization_ts[&quot;src/test-runner/serialization.ts&quot;]
@@ -12733,6 +12758,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
+  module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
   module_src_test_runner_response_ts[&quot;src/test-runner/response.ts&quot;]
   module_src_test_runner_result_ts[&quot;src/test-runner/result.ts&quot;]
   module_src_test_runner_serialization_ts[&quot;src/test-runner/serialization.ts&quot;]
@@ -16307,20 +16333,25 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
     <p class="empty">No description available.</p>
 </article>
     </section>
+  </section><section id="view-src-test-runner-isdatacontractvalue-ts" class="view" data-view="src/test-runner/isDataContractValue.ts" hidden>
+    <section class="panel">
+      <h2>src/test-runner/isDataContractValue.ts</h2>
+      <article class="item" data-search="isDataContractValue src/test-runner/isDataContractValue.ts Determine whether an unknown value recursively conforms to the data contract.">
+    <h3>isDataContractValue</h3>
+    <p class="muted"><code>src/test-runner/isDataContractValue.ts:4:1</code></p>
+    <p>Determine whether an unknown value recursively conforms to the data contract.</p>
+</article>
+    </section>
   </section><section id="view-src-test-runner-response-ts" class="view" data-view="src/test-runner/response.ts" hidden>
     <section class="panel">
       <h2>src/test-runner/response.ts</h2>
       <article class="item" data-search="createResponseDiagnostic src/test-runner/response.ts ">
     <h3>createResponseDiagnostic</h3>
-    <p class="muted"><code>src/test-runner/response.ts:5:1</code></p>
+    <p class="muted"><code>src/test-runner/response.ts:6:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="parseResponseBody src/test-runner/response.ts ">
     <h3>parseResponseBody</h3>
-    <p class="muted"><code>src/test-runner/response.ts:18:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="isDataContractValue src/test-runner/response.ts ">
-    <h3>isDataContractValue</h3>
-    <p class="muted"><code>src/test-runner/response.ts:28:1</code></p>
+    <p class="muted"><code>src/test-runner/response.ts:19:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -16346,55 +16377,51 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
       <h2>src/test-runner/serialization.ts</h2>
       <article class="item" data-search="interpolatePath src/test-runner/serialization.ts ">
     <h3>interpolatePath</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:11:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:12:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="collectQuery src/test-runner/serialization.ts ">
     <h3>collectQuery</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:39:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:40:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="collectHeaders src/test-runner/serialization.ts ">
     <h3>collectHeaders</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:52:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:53:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="createHttpBody src/test-runner/serialization.ts ">
     <h3>createHttpBody</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:65:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:66:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="appendQuery src/test-runner/serialization.ts ">
     <h3>appendQuery</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:87:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:88:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="joinUrl src/test-runner/serialization.ts ">
     <h3>joinUrl</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:99:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:100:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getStringValue src/test-runner/serialization.ts ">
     <h3>getStringValue</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:105:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:106:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getRecordValue src/test-runner/serialization.ts ">
     <h3>getRecordValue</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:113:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:114:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="getStringMetadataValue src/test-runner/serialization.ts ">
     <h3>getStringMetadataValue</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:121:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:122:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="serializeEndpointUrlValue src/test-runner/serialization.ts ">
     <h3>serializeEndpointUrlValue</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:130:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:131:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="readValue src/test-runner/serialization.ts ">
     <h3>readValue</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:137:1</code></p>
-    <p class="empty">No description available.</p>
-</article><article class="item" data-search="isDataContractValue src/test-runner/serialization.ts ">
-    <h3>isDataContractValue</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:144:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:138:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="isDataContractRecord src/test-runner/serialization.ts ">
     <h3>isDataContractRecord</h3>
-    <p class="muted"><code>src/test-runner/serialization.ts:150:1</code></p>
+    <p class="muted"><code>src/test-runner/serialization.ts:145:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

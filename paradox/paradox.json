@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.12.4",
+      "value": "v2.12.5",
       "color": "cb3837"
     },
     {
@@ -1879,9 +1879,18 @@
       ]
     },
     {
+      "path": "src/test-runner/isDataContractValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isDataContractValue"
+      ]
+    },
+    {
       "path": "src/test-runner/response.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/test-runner/isDataContractValue.ts",
         "src/test-runner/types.ts"
       ],
       "exports": [
@@ -1904,6 +1913,7 @@
       "path": "src/test-runner/serialization.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/test-runner/isDataContractValue.ts",
         "src/test-runner/result.ts",
         "src/test-runner/types.ts"
       ],
@@ -17327,13 +17337,24 @@
       }
     },
     {
+      "name": "isDataContractValue",
+      "description": "Determine whether an unknown value recursively conforms to the data contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/test-runner/isDataContractValue.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "createResponseDiagnostic",
       "description": null,
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/response.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       }
     },
@@ -17344,18 +17365,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/response.ts",
-        "line": 18,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractValue",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/test-runner/response.ts",
-        "line": 28,
+        "line": 19,
         "column": 1
       }
     },
@@ -17399,7 +17409,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -17410,7 +17420,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 39,
+        "line": 40,
         "column": 1
       }
     },
@@ -17421,7 +17431,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -17432,7 +17442,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 65,
+        "line": 66,
         "column": 1
       }
     },
@@ -17443,7 +17453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 87,
+        "line": 88,
         "column": 1
       }
     },
@@ -17454,7 +17464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 99,
+        "line": 100,
         "column": 1
       }
     },
@@ -17465,7 +17475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -17476,7 +17486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 113,
+        "line": 114,
         "column": 1
       }
     },
@@ -17487,7 +17497,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 121,
+        "line": 122,
         "column": 1
       }
     },
@@ -17498,7 +17508,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 130,
+        "line": 131,
         "column": 1
       }
     },
@@ -17509,18 +17519,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 137,
-        "column": 1
-      }
-    },
-    {
-      "name": "isDataContractValue",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/test-runner/serialization.ts",
-        "line": 144,
+        "line": 138,
         "column": 1
       }
     },
@@ -17531,7 +17530,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/test-runner/serialization.ts",
-        "line": 150,
+        "line": 145,
         "column": 1
       }
     }
@@ -18863,6 +18862,11 @@
       },
       {
         "fromPath": "src/test-runner/response.ts",
+        "toPath": "src/test-runner/isDataContractValue.ts",
+        "sourcePath": "src/test-runner/response.ts"
+      },
+      {
+        "fromPath": "src/test-runner/response.ts",
         "toPath": "src/test-runner/types.ts",
         "sourcePath": "src/test-runner/response.ts"
       },
@@ -18870,6 +18874,11 @@
         "fromPath": "src/test-runner/result.ts",
         "toPath": "src/test-runner/types.ts",
         "sourcePath": "src/test-runner/result.ts"
+      },
+      {
+        "fromPath": "src/test-runner/serialization.ts",
+        "toPath": "src/test-runner/isDataContractValue.ts",
+        "sourcePath": "src/test-runner/serialization.ts"
       },
       {
         "fromPath": "src/test-runner/serialization.ts",
