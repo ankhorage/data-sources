@@ -16,6 +16,11 @@ import { readBafuUnit } from './utils/readBafuUnit.js';
 /***
  * Maps a live response. Values are uncorrected and therefore provisional.
  *
+ * `rawValue` is the parsed JSON field, not its original numeric wire spelling. Keep the
+ * executor's `response.bodyText` separately for original wire evidence. `sourceIdentity`
+ * retains the live table/station/parameter/time coordinates; the selected provider contract
+ * supplies no record ID or revision identifier. No identifier is synthesized.
+ *
  * A value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.
  */
 export function mapBafuLiveObservationsResult(
@@ -35,6 +40,7 @@ export function mapBafuLiveObservationsResult(
         (unit) => isDataContractRecord(unit) && unit.parameterName === record.parameterName,
       );
       const observation = mapBafuObservation(row, {
+        table: 'data_live',
         stationNo: record.stationNo,
         validationStatus: record.releaseStatus === 0 ? 'provisional' : 'unknown',
         unit: readBafuUnit(unitRow),

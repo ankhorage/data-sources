@@ -100,11 +100,11 @@ describe('MeteoSwiss ODIM radar location and raw samples', () => {
 
 describe('MeteoSwiss ODIM radar decoder failures', () => {
   it('rejects invalid content and selections outside documented raster coverage', async () => {
-    expect(
+    await expect(
       decodeMeteoSwissRadarAsync({ asset: RADAR_ASSET, bytes: new Uint8Array([1, 2, 3]) }),
     ).rejects.toThrow('Invalid MeteoSwiss ODIM HDF5 asset');
 
-    expect(
+    await expect(
       decodeMeteoSwissRadarAsync({
         asset: RADAR_ASSET,
         bytes: await fixtureBytes('rzc263480000vl.001.h5'),
@@ -112,7 +112,7 @@ describe('MeteoSwiss ODIM radar decoder failures', () => {
       }),
     ).rejects.toThrow('outside published coverage');
 
-    expect(
+    await expect(
       decodeMeteoSwissRadarAsync({
         asset: RADAR_ASSET,
         bytes: await fixtureBytes('rzc263480000vl.001.h5'),
@@ -120,7 +120,7 @@ describe('MeteoSwiss ODIM radar decoder failures', () => {
       }),
     ).rejects.toThrow('outside published coverage');
 
-    expect(
+    await expect(
       decodeMeteoSwissRadarAsync({
         asset: RADAR_ASSET,
         bytes: await fixtureBytes('rzc263480000vl.001.h5'),

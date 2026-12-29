@@ -59,6 +59,11 @@ export interface MeteoSwissParameter {
 export type MeteoSwissValue = {
   readonly parameterId: string;
   readonly description?: string;
+  /** Exact CSV field token, including whitespace/quoting; omitted when the column is absent. */
+  readonly rawValue?: {
+    readonly representation: 'csv-field';
+    readonly value: string;
+  };
   readonly unit?: string;
 } & (
   | { readonly raw: string; readonly status: 'invalid' }

@@ -1,7 +1,7 @@
 import type { DataContractValue } from '@ankhorage/contracts/data';
 
 import { isDataContractRecord } from '../../../flow/dataContractGuards.js';
-import type { BafuObservation, BafuUnit } from '../../../types/bafu.js';
+import type { BafuAggregation, BafuObservation, BafuUnit } from '../../../types/bafu.js';
 import { BAFU_PARAMETERS } from '../constants/bafu.js';
 
 /*** Maps one provider row, returning nothing when it cannot be attributed to a measurement. */
@@ -20,6 +20,8 @@ export function mapBafuObservation(
   const { unit, validationStatus } = details;
   return {
     stationNo,
+    sourceIdentity: { table: details.table, stationNo, parameterName: parameter, timestamp },
+    ...(value === undefined ? {} : { rawValue: { representation: 'parsed-json', value } as const }),
     parameter,
     timestamp,
     value: measured ? value : null,
@@ -36,6 +38,7 @@ function readUnmeasuredState(value: DataContractValue | undefined): 'invalid' | 
 
 interface BafuObservationDetails {
   readonly stationNo: DataContractValue | undefined;
+  readonly table: 'data_live' | BafuAggregation;
   readonly unit: BafuUnit | undefined;
   readonly validationStatus: BafuObservation['validationStatus'];
 }

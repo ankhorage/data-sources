@@ -82,6 +82,18 @@ export interface BafuObservation {
   /** `null` unless `valueState` is `measured`; absent data is never reported as zero. */
   readonly value: null | number;
   readonly valueState: 'invalid' | 'measured' | 'missing';
+  /** Parsed JSON value, never an original JSON numeric token; omitted for an absent field. */
+  readonly rawValue?: {
+    readonly representation: 'parsed-json';
+    readonly value: DataContractValue;
+  };
+  /** Source coordinates, not a provider-assigned record ID or revision identifier. */
+  readonly sourceIdentity?: {
+    readonly parameterName: BafuParameter;
+    readonly stationNo: string;
+    readonly table: 'data_live' | BafuAggregation;
+    readonly timestamp: string;
+  };
   /** Unit exactly as published; omitted when the provider supplied none. */
   readonly unit?: BafuUnit;
 }
