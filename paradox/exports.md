@@ -813,7 +813,7 @@ Source: `src/packageInfo.ts:8:14`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:150:1`
+Source: `src/types/datalakes.ts:151:1`
 
 ### Members
 
@@ -823,13 +823,14 @@ Source: `src/types/datalakes.ts:150:1`
 | datasetUrl | property | `string` | yes |  |
 | datasource | property | `string \| undefined` | no |  |
 | organisation | property | `DatalakesOrganisation \| undefined` | no |  |
+| sourceReference | property | `string \| undefined` | no |  |
 | sourceUrl | property | `string \| undefined` | no |  |
 
 ## DatalakesDataKind
 
 Kind: `unknown`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:143:1`
+Source: `src/types/datalakes.ts:144:1`
 
 ## DatalakesDataset
 
@@ -885,7 +886,7 @@ Source: `src/types/datalakes.ts:41:1`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:176:1`
+Source: `src/types/datalakes.ts:179:1`
 
 ### Members
 
@@ -899,7 +900,7 @@ Source: `src/types/datalakes.ts:176:1`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:158:1`
+Source: `src/types/datalakes.ts:161:1`
 
 ### Members
 
@@ -933,6 +934,7 @@ Source: `src/types/datalakes.ts:112:1`
 | data | property | `Readonly<Record<string, DatalakesWireValue>>` | yes |  |
 | dataset | property | `{ readonly file_id: number; readonly id: number; readonly end?: null \| string; readonly start?: null \| string; readonly title?: string; }` | yes |  |
 | format_version | property | `number \| undefined` | no |  |
+| missing_value | property | `string \| number \| null \| undefined` | no |  |
 | parameters | property | `Readonly<Record<string, DatalakesDownloadParameter>>` | yes |  |
 | time_encoding | property | `string \| undefined` | no |  |
 
@@ -978,7 +980,7 @@ Source: `src/types/datalakes.ts:55:1`
 
 Kind: `unknown`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:141:1`
+Source: `src/types/datalakes.ts:142:1`
 
 ## DatalakesLake
 
@@ -997,7 +999,7 @@ Source: `src/types/datalakes.ts:76:1`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:127:1`
+Source: `src/types/datalakes.ts:128:1`
 
 ### Members
 
@@ -1010,7 +1012,7 @@ Source: `src/types/datalakes.ts:127:1`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:225:1`
+Source: `src/types/datalakes.ts:230:1`
 
 ### Members
 
@@ -1038,11 +1040,39 @@ Source: `src/types/datalakes.ts:70:1`
 | link | property | `string \| null \| undefined` | no |  |
 | name | property | `string \| undefined` | no |  |
 
+## DatalakesObservationCell
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:241:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| rawValue | property | `string \| number \| null` | yes |  |
+| value | property | `DatalakesValue` | yes |  |
+| variable | property | `DatalakesVariable` | yes |  |
+
+## DatalakesObservationProjection
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:285:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| issues | property | `readonly DatalakesProjectionIssue[]` | yes |  |
+| rows | property | `readonly DatalakesObservationRow[]` | yes |  |
+| status | property | `"complete" \| "partial" \| "unresolved"` | yes |  |
+
 ## DatalakesObservationResult
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:214:1`
+Source: `src/types/datalakes.ts:217:1`
 
 ### Members
 
@@ -1051,17 +1081,39 @@ Source: `src/types/datalakes.ts:214:1`
 | dataset | property | `DatalakesDatasetSummary` | yes |  |
 | fileId | property | `number` | yes |  |
 | freshness | property | `DatalakesFreshness` | yes |  |
+| projection | property | `DatalakesObservationProjection` | yes |  |
 | provider | property | `"datalakes"` | yes |  |
 | series | property | `readonly DatalakesObservationSeries[]` | yes |  |
 | timeEncoding | property | `string \| undefined` | no |  |
 | timeSpan | property | `DatalakesTimeSpan` | yes |  |
 | wire | property | `DatalakesDownload` | yes |  |
 
+## DatalakesObservationRow
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:248:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| coordinates | property | `readonly DatalakesObservationCell[]` | yes |  |
+| dataset | property | `DatalakesDatasetSummary` | yes |  |
+| fileId | property | `number` | yes |  |
+| quality | property | `readonly DatalakesObservationCell[]` | yes |  |
+| rawValue | property | `string \| number \| null` | yes |  |
+| sampleIndex | property | `number` | yes |  |
+| site | property | `{ readonly latitude: number; readonly longitude: number; readonly source: "dataset"; }` | yes |  |
+| time | property | `{ readonly axis: string; readonly encoding: string; readonly observedAt: string; readonly rawValue: number; }` | yes |  |
+| value | property | `DatalakesValue` | yes |  |
+| variable | property | `DatalakesVariable` | yes |  |
+
 ## DatalakesObservationSeries
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:204:1`
+Source: `src/types/datalakes.ts:207:1`
 
 ### Members
 
@@ -1103,6 +1155,20 @@ Source: `src/types/datalakes.ts:87:1`
 | id | property | `number \| undefined` | no |  |
 | name | property | `string \| undefined` | no |  |
 
+## DatalakesProjectionIssue
+
+Kind: `type`
+Module: `src/types/datalakes.ts`
+Source: `src/types/datalakes.ts:270:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| axis | property | `string \| undefined` | no |  |
+| reason | property | `"ambiguous-time-axis" \| "conflicting-variable-metadata" \| "invalid-time" \| "unaligned-dimensions" \| "unresolved-site" \| "unresolved-variable" \| "unsupported-format" \| "unsupported-time-encoding"` | yes |  |
+| sampleIndex | property | `number \| undefined` | no |  |
+
 ## DatalakesSensor
 
 Kind: `type`
@@ -1122,7 +1188,7 @@ Source: `src/types/datalakes.ts:93:1`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:145:1`
+Source: `src/types/datalakes.ts:146:1`
 
 ### Members
 
@@ -1135,19 +1201,19 @@ Source: `src/types/datalakes.ts:145:1`
 
 Kind: `unknown`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:133:1`
+Source: `src/types/datalakes.ts:134:1`
 
 ## DatalakesValueSeries
 
 Kind: `unknown`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:138:1`
+Source: `src/types/datalakes.ts:139:1`
 
 ## DatalakesVariable
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:182:1`
+Source: `src/types/datalakes.ts:185:1`
 
 ### Members
 
@@ -1169,7 +1235,7 @@ Source: `src/types/datalakes.ts:182:1`
 
 Kind: `type`
 Module: `src/types/datalakes.ts`
-Source: `src/types/datalakes.ts:198:1`
+Source: `src/types/datalakes.ts:201:1`
 
 ### Members
 
@@ -2335,9 +2401,15 @@ Returns `undefined` when the variable belongs to a different dataset than the su
 
 Kind: `function`
 Module: `src/features/datalakes/mapDatalakesObservationResult.ts`
-Source: `src/features/datalakes/mapDatalakesObservationResult.ts:19:1`
+Source: `src/features/datalakes/mapDatalakesObservationResult.ts:26:1`
 
 Map one Datalakes JSON file download into series that keep the dataset's attribution.
+
+Projects format-2 flat tables only when site, time and variable metadata are unambiguous.
+Nested or mismatched dimensions remain explicitly unresolved; array lengths never establish
+a matrix's dimension order. Repeated timestamps retain their source index and depth coordinates.
+Rows retain decoded raw scalars, quality masks, units and dataset attribution. Model output stays
+classified as model output; format_version is not a model version.
 
 Source timestamps and units are unchanged. Returns `undefined` when the download belongs to a
 different dataset than the supplied metadata.

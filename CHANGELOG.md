@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.17.0
+
+### Minor Changes
+
+- 1cb7f06: Project verified Datalakes format-2 flat tables into attributable site/time/variable observation rows. Preserve decoded raw values, units, source references, depth coordinates, linked quality masks, licence and measured/modelled provenance. Report unsupported dimensions, metadata and timestamps explicitly without inventing model versions or flattening ambiguous grids.
+
 ## 2.16.0
 
 ### Minor Changes

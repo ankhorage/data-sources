@@ -1,5 +1,20 @@
 sequenceDiagram
+  participant participant_createDatalakesObservationRows as createDatalakesObservationRows
   participant participant_deriveDatalakesFreshness as deriveDatalakesFreshness
+  participant participant_issue as issue
   participant participant_mapDatalakesObservationResult as mapDatalakesObservationResult
+  participant participant_projectDatalakesObservations as projectDatalakesObservations
+  participant participant_validateDatalakesProjection as validateDatalakesProjection
+  participant participant_validPosition as validPosition
   participant_mapDatalakesObservationResult->>participant_deriveDatalakesFreshness: deriveDatalakesFreshness()
   participant_deriveDatalakesFreshness-->>participant_mapDatalakesObservationResult: return
+  participant_mapDatalakesObservationResult->>participant_projectDatalakesObservations: projectDatalakesObservations()
+  participant_projectDatalakesObservations->>participant_validateDatalakesProjection: validateDatalakesProjection()
+  participant_validateDatalakesProjection->>participant_issue: issue()
+  participant_issue-->>participant_validateDatalakesProjection: return
+  participant_validateDatalakesProjection->>participant_validPosition: validPosition()
+  participant_validPosition-->>participant_validateDatalakesProjection: return
+  participant_validateDatalakesProjection-->>participant_projectDatalakesObservations: return
+  participant_projectDatalakesObservations->>participant_createDatalakesObservationRows: createDatalakesObservationRows()
+  participant_createDatalakesObservationRows-->>participant_projectDatalakesObservations: return
+  participant_projectDatalakesObservations-->>participant_mapDatalakesObservationResult: return

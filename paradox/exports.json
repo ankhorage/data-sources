@@ -2440,7 +2440,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 150,
+      "line": 151,
       "column": 1
     },
     "exportPaths": [
@@ -2480,6 +2480,13 @@
         "description": null
       },
       {
+        "name": "sourceReference",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "sourceUrl",
         "kind": "property",
         "type": "string | undefined",
@@ -2500,7 +2507,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 143,
+      "line": 144,
       "column": 1
     },
     "exportPaths": [
@@ -2764,7 +2771,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 176,
+      "line": 179,
       "column": 1
     },
     "exportPaths": [
@@ -2811,7 +2818,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 158,
+      "line": 161,
       "column": 1
     },
     "exportPaths": [
@@ -2969,6 +2976,13 @@
         "name": "format_version",
         "kind": "property",
         "type": "number | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "missing_value",
+        "kind": "property",
+        "type": "string | number | null | undefined",
         "required": false,
         "description": null
       },
@@ -3158,7 +3172,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 141,
+      "line": 142,
       "column": 1
     },
     "exportPaths": [
@@ -3217,7 +3231,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 127,
+      "line": 128,
       "column": 1
     },
     "exportPaths": [
@@ -3254,7 +3268,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 225,
+      "line": 230,
       "column": 1
     },
     "exportPaths": [
@@ -3366,6 +3380,100 @@
     "structuredRows": []
   },
   {
+    "name": "DatalakesObservationCell",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 241,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesValue",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "rawValue",
+        "kind": "property",
+        "type": "string | number | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "DatalakesValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "DatalakesObservationProjection",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 285,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesObservationRow",
+      "DatalakesProjectionIssue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "issues",
+        "kind": "property",
+        "type": "readonly DatalakesProjectionIssue[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rows",
+        "kind": "property",
+        "type": "readonly DatalakesObservationRow[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"complete\" | \"partial\" | \"unresolved\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "DatalakesObservationResult",
     "title": null,
     "description": null,
@@ -3376,7 +3484,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 214,
+      "line": 217,
       "column": 1
     },
     "exportPaths": [
@@ -3386,6 +3494,7 @@
       "DatalakesDatasetSummary",
       "DatalakesDownload",
       "DatalakesFreshness",
+      "DatalakesObservationProjection",
       "DatalakesObservationSeries",
       "DatalakesTimeSpan"
     ],
@@ -3409,6 +3518,13 @@
         "name": "freshness",
         "kind": "property",
         "type": "DatalakesFreshness",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projection",
+        "kind": "property",
+        "type": "DatalakesObservationProjection",
         "required": true,
         "description": null
       },
@@ -3451,6 +3567,104 @@
     "structuredRows": []
   },
   {
+    "name": "DatalakesObservationRow",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 248,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "DatalakesDatasetSummary",
+      "DatalakesObservationCell",
+      "DatalakesValue",
+      "DatalakesVariable"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "coordinates",
+        "kind": "property",
+        "type": "readonly DatalakesObservationCell[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "dataset",
+        "kind": "property",
+        "type": "DatalakesDatasetSummary",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "fileId",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "quality",
+        "kind": "property",
+        "type": "readonly DatalakesObservationCell[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rawValue",
+        "kind": "property",
+        "type": "string | number | null",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sampleIndex",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "site",
+        "kind": "property",
+        "type": "{ readonly latitude: number; readonly longitude: number; readonly source: \"dataset\"; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "time",
+        "kind": "property",
+        "type": "{ readonly axis: string; readonly encoding: string; readonly observedAt: string; readonly rawValue: number; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "DatalakesValue",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variable",
+        "kind": "property",
+        "type": "DatalakesVariable",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "DatalakesObservationSeries",
     "title": null,
     "description": null,
@@ -3461,7 +3675,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 204,
+      "line": 207,
       "column": 1
     },
     "exportPaths": [
@@ -3614,6 +3828,50 @@
     "structuredRows": []
   },
   {
+    "name": "DatalakesProjectionIssue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/datalakes.ts",
+    "sourceLocation": {
+      "filePath": "src/types/datalakes.ts",
+      "line": 270,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "axis",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "\"ambiguous-time-axis\" | \"conflicting-variable-metadata\" | \"invalid-time\" | \"unaligned-dimensions\" | \"unresolved-site\" | \"unresolved-variable\" | \"unsupported-format\" | \"unsupported-time-encoding\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "sampleIndex",
+        "kind": "property",
+        "type": "number | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "DatalakesSensor",
     "title": null,
     "description": null,
@@ -3675,7 +3933,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 145,
+      "line": 146,
       "column": 1
     },
     "exportPaths": [
@@ -3712,7 +3970,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 133,
+      "line": 134,
       "column": 1
     },
     "exportPaths": [
@@ -3734,7 +3992,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 138,
+      "line": 139,
       "column": 1
     },
     "exportPaths": [
@@ -3756,7 +4014,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 182,
+      "line": 185,
       "column": 1
     },
     "exportPaths": [
@@ -3858,7 +4116,7 @@
     "modulePath": "src/types/datalakes.ts",
     "sourceLocation": {
       "filePath": "src/types/datalakes.ts",
-      "line": 198,
+      "line": 201,
       "column": 1
     },
     "exportPaths": [
@@ -7895,7 +8153,7 @@
   {
     "name": "mapDatalakesObservationResult",
     "title": null,
-    "description": "Map one Datalakes JSON file download into series that keep the dataset's attribution.\n\nSource timestamps and units are unchanged. Returns `undefined` when the download belongs to a\ndifferent dataset than the supplied metadata.",
+    "description": "Map one Datalakes JSON file download into series that keep the dataset's attribution.\n\nProjects format-2 flat tables only when site, time and variable metadata are unambiguous.\nNested or mismatched dimensions remain explicitly unresolved; array lengths never establish\na matrix's dimension order. Repeated timestamps retain their source index and depth coordinates.\nRows retain decoded raw scalars, quality masks, units and dataset attribution. Model output stays\nclassified as model output; format_version is not a model version.\n\nSource timestamps and units are unchanged. Returns `undefined` when the download belongs to a\ndifferent dataset than the supplied metadata.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -7903,7 +8161,7 @@
     "modulePath": "src/features/datalakes/mapDatalakesObservationResult.ts",
     "sourceLocation": {
       "filePath": "src/features/datalakes/mapDatalakesObservationResult.ts",
-      "line": 19,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [

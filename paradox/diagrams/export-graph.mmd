@@ -26,12 +26,15 @@ graph LR
   module_src_features_bafu_utils_readBafuUnit_ts["src/features/bafu/utils/readBafuUnit.ts"]
   module_src_features_datalakes_constants_datalakes_ts["src/features/datalakes/constants/datalakes.ts"]
   module_src_features_datalakes_createDatalakesApi_ts["src/features/datalakes/createDatalakesApi.ts"]
+  module_src_features_datalakes_createDatalakesObservationRows_ts["src/features/datalakes/createDatalakesObservationRows.ts"]
   module_src_features_datalakes_mapDatalakesDatasetResult_ts["src/features/datalakes/mapDatalakesDatasetResult.ts"]
   module_src_features_datalakes_mapDatalakesLatestValueResult_ts["src/features/datalakes/mapDatalakesLatestValueResult.ts"]
   module_src_features_datalakes_mapDatalakesObservationResult_ts["src/features/datalakes/mapDatalakesObservationResult.ts"]
   module_src_features_datalakes_mapDatalakesVariableResult_ts["src/features/datalakes/mapDatalakesVariableResult.ts"]
+  module_src_features_datalakes_projectDatalakesObservations_ts["src/features/datalakes/projectDatalakesObservations.ts"]
   module_src_features_datalakes_utils_deriveDatalakesFreshness_ts["src/features/datalakes/utils/deriveDatalakesFreshness.ts"]
   module_src_features_datalakes_utils_toDatalakesValue_ts["src/features/datalakes/utils/toDatalakesValue.ts"]
+  module_src_features_datalakes_validateDatalakesProjection_ts["src/features/datalakes/validateDatalakesProjection.ts"]
   module_src_features_eawagEric_createEawagEricApi_ts["src/features/eawagEric/createEawagEricApi.ts"]
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts["src/features/eawagEric/createUwoFieldObservationSelection.ts"]
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts["src/features/eawagEric/mapEawagEricDatasetResult.ts"]
@@ -310,13 +313,28 @@ graph LR
   export_DatalakesLatestValueResult -.-> export_DatalakesVariable
   export_DatalakesLicense["DatalakesLicense"]
   module_src_types_datalakes_ts --> export_DatalakesLicense
+  export_DatalakesObservationCell["DatalakesObservationCell"]
+  module_src_types_datalakes_ts --> export_DatalakesObservationCell
+  export_DatalakesObservationCell -.-> export_DatalakesValue
+  export_DatalakesObservationCell -.-> export_DatalakesVariable
+  export_DatalakesObservationProjection["DatalakesObservationProjection"]
+  module_src_types_datalakes_ts --> export_DatalakesObservationProjection
+  export_DatalakesObservationProjection -.-> export_DatalakesObservationRow
+  export_DatalakesObservationProjection -.-> export_DatalakesProjectionIssue
   export_DatalakesObservationResult["DatalakesObservationResult"]
   module_src_types_datalakes_ts --> export_DatalakesObservationResult
   export_DatalakesObservationResult -.-> export_DatalakesDatasetSummary
   export_DatalakesObservationResult -.-> export_DatalakesDownload
   export_DatalakesObservationResult -.-> export_DatalakesFreshness
+  export_DatalakesObservationResult -.-> export_DatalakesObservationProjection
   export_DatalakesObservationResult -.-> export_DatalakesObservationSeries
   export_DatalakesObservationResult -.-> export_DatalakesTimeSpan
+  export_DatalakesObservationRow["DatalakesObservationRow"]
+  module_src_types_datalakes_ts --> export_DatalakesObservationRow
+  export_DatalakesObservationRow -.-> export_DatalakesDatasetSummary
+  export_DatalakesObservationRow -.-> export_DatalakesObservationCell
+  export_DatalakesObservationRow -.-> export_DatalakesValue
+  export_DatalakesObservationRow -.-> export_DatalakesVariable
   export_DatalakesObservationSeries["DatalakesObservationSeries"]
   module_src_types_datalakes_ts --> export_DatalakesObservationSeries
   export_DatalakesObservationSeries -.-> export_DatalakesValueSeries
@@ -325,6 +343,8 @@ graph LR
   module_src_types_datalakes_ts --> export_DatalakesOrganisation
   export_DatalakesParameter["DatalakesParameter"]
   module_src_types_datalakes_ts --> export_DatalakesParameter
+  export_DatalakesProjectionIssue["DatalakesProjectionIssue"]
+  module_src_types_datalakes_ts --> export_DatalakesProjectionIssue
   export_DatalakesSensor["DatalakesSensor"]
   module_src_types_datalakes_ts --> export_DatalakesSensor
   export_DatalakesTimeSpan["DatalakesTimeSpan"]

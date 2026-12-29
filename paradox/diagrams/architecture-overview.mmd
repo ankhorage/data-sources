@@ -119,6 +119,11 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_features_datalakes_createDatalakesApi_ts
   module_src_features_datalakes_createDatalakesApi_ts --> module_src_features_datalakes_constants_datalakes_ts
   module_src_features_datalakes_createDatalakesApi_ts --> module_src_rest_index_ts
+  module_src_features_datalakes_createDatalakesObservationRows_ts["src/features/datalakes/createDatalakesObservationRows.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_datalakes_createDatalakesObservationRows_ts
+  module_src_features_datalakes_createDatalakesObservationRows_ts --> module_src_features_datalakes_utils_toDatalakesValue_ts
+  module_src_features_datalakes_createDatalakesObservationRows_ts --> module_src_features_datalakes_validateDatalakesProjection_ts
+  module_src_features_datalakes_createDatalakesObservationRows_ts --> module_src_types_datalakes_ts
   module_src_features_datalakes_mapDatalakesDatasetResult_ts["src/features/datalakes/mapDatalakesDatasetResult.ts"]
   package__ankhorage_data_sources -.-> module_src_features_datalakes_mapDatalakesDatasetResult_ts
   module_src_features_datalakes_mapDatalakesDatasetResult_ts --> module_src_features_datalakes_constants_datalakes_ts
@@ -132,6 +137,7 @@ graph TD
   module_src_features_datalakes_mapDatalakesLatestValueResult_ts --> module_src_types_datalakes_ts
   module_src_features_datalakes_mapDatalakesObservationResult_ts["src/features/datalakes/mapDatalakesObservationResult.ts"]
   package__ankhorage_data_sources -.-> module_src_features_datalakes_mapDatalakesObservationResult_ts
+  module_src_features_datalakes_mapDatalakesObservationResult_ts --> module_src_features_datalakes_projectDatalakesObservations_ts
   module_src_features_datalakes_mapDatalakesObservationResult_ts --> module_src_features_datalakes_utils_deriveDatalakesFreshness_ts
   module_src_features_datalakes_mapDatalakesObservationResult_ts --> module_src_features_datalakes_utils_toDatalakesValue_ts
   module_src_features_datalakes_mapDatalakesObservationResult_ts --> module_src_types_datalakes_ts
@@ -139,6 +145,11 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_features_datalakes_mapDatalakesVariableResult_ts
   module_src_features_datalakes_mapDatalakesVariableResult_ts --> module_src_features_datalakes_constants_datalakes_ts
   module_src_features_datalakes_mapDatalakesVariableResult_ts --> module_src_types_datalakes_ts
+  module_src_features_datalakes_projectDatalakesObservations_ts["src/features/datalakes/projectDatalakesObservations.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_datalakes_projectDatalakesObservations_ts
+  module_src_features_datalakes_projectDatalakesObservations_ts --> module_src_features_datalakes_createDatalakesObservationRows_ts
+  module_src_features_datalakes_projectDatalakesObservations_ts --> module_src_features_datalakes_validateDatalakesProjection_ts
+  module_src_features_datalakes_projectDatalakesObservations_ts --> module_src_types_datalakes_ts
   module_src_features_datalakes_utils_deriveDatalakesFreshness_ts["src/features/datalakes/utils/deriveDatalakesFreshness.ts"]
   package__ankhorage_data_sources -.-> module_src_features_datalakes_utils_deriveDatalakesFreshness_ts
   module_src_features_datalakes_utils_deriveDatalakesFreshness_ts --> module_src_types_datalakes_ts
@@ -146,6 +157,9 @@ graph TD
   package__ankhorage_data_sources -.-> module_src_features_datalakes_utils_toDatalakesValue_ts
   module_src_features_datalakes_utils_toDatalakesValue_ts --> module_src_features_datalakes_constants_datalakes_ts
   module_src_features_datalakes_utils_toDatalakesValue_ts --> module_src_types_datalakes_ts
+  module_src_features_datalakes_validateDatalakesProjection_ts["src/features/datalakes/validateDatalakesProjection.ts"]
+  package__ankhorage_data_sources -.-> module_src_features_datalakes_validateDatalakesProjection_ts
+  module_src_features_datalakes_validateDatalakesProjection_ts --> module_src_types_datalakes_ts
   module_src_features_eawagEric_createEawagEricApi_ts["src/features/eawagEric/createEawagEricApi.ts"]
   package__ankhorage_data_sources -.-> module_src_features_eawagEric_createEawagEricApi_ts
   module_src_features_eawagEric_createEawagEricApi_ts --> module_src_rest_index_ts
