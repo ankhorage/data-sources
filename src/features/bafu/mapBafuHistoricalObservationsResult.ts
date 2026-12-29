@@ -13,7 +13,15 @@ import { mapBafuObservation } from './utils/mapBafuObservation.js';
 import { readBafuTable } from './utils/readBafuTable.js';
 import { readBafuUnit } from './utils/readBafuUnit.js';
 
-/*** Maps a historical response, preserving units, timestamps and validation status. */
+/***
+ * Maps a historical response, preserving units, timestamps, validation status and source coordinates.
+ *
+ * `rawValue` retains the parsed JSON field, including null and invalid values. JSON numeric
+ * spelling and precision already lost by parsing cannot be recovered: retain the existing
+ * executor's `response.bodyText` separately when original wire evidence is required.
+ * `sourceIdentity` identifies table/station/parameter/time, not a provider-assigned ID or revision.
+ * The selected provider contract supplies neither a record ID nor a revision identifier.
+ */
 export function mapBafuHistoricalObservationsResult(
   response: DataContractValue | undefined,
   options: MapBafuHistoricalOptions,
@@ -26,6 +34,7 @@ export function mapBafuHistoricalObservationsResult(
       const record = isDataContractRecord(row) ? row : {};
       const { station = null } = record;
       return mapBafuObservation(row, {
+        table: options.aggregation,
         stationNo: isDataContractRecord(station) ? station.no : undefined,
         validationStatus: readValidationStatus(record.releaseState),
         unit: readBafuUnit(row),

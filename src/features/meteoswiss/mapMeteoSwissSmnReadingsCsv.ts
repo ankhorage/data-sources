@@ -16,6 +16,10 @@ import { parseMeteoSwissCsv } from './utils/parseMeteoSwissCsv.js';
  * measure. The files publish no per-value quality flag, so none is derived. Returns `undefined`
  * when the file or its asset is not a SwissMetNet station data file.
  *
+ * Every present value keeps its exact CSV token in `rawValue` before unquoting, trimming or
+ * numeric conversion, including empty and invalid tokens. Absent columns have no raw value.
+ * The existing invalid `raw` field remains the trimmed, decoded text.
+ *
  * Staleness is evaluated only with `freshness`, against the published reference time.
  */
 export function mapMeteoSwissSmnReadingsCsv(input: {
@@ -33,7 +37,7 @@ export function mapMeteoSwissSmnReadingsCsv(input: {
 
   const staleBefore = toStaleBefore(input.freshness);
   const parameters = new Map(input.parameters?.map((item) => [item.parameterId, item]));
-  const results = rows.map(({ fields, line }) => {
+  const results = rows.map(({ fields, rawFields, line }) => {
     const [stationAbbreviation = '', timestamp = '', ...values] = fields;
     const time = toUtcTime(timestamp);
     if (stationAbbreviation === '' || time === undefined) return line;
@@ -41,7 +45,9 @@ export function mapMeteoSwissSmnReadingsCsv(input: {
       stationAbbreviation,
       referenceTime: new Date(time).toISOString(),
       freshness: toFreshness(time, staleBefore),
-      values: parameterIds.map((id, index) => toValue(id, values.at(index), parameters.get(id))),
+      values: parameterIds.map((id, index) =>
+        toValue(id, values.at(index), rawFields.at(index + 2), parameters.get(id)),
+      ),
     } satisfies MeteoSwissSmnReading;
   });
   const etag = readHeader(input.headers, 'etag');
@@ -106,10 +112,14 @@ function toUtcTime(timestamp: string): number | undefined {
 function toValue(
   parameterId: string,
   field: string | undefined,
+  rawField: string | undefined,
   parameter: MeteoSwissParameter | undefined,
 ): MeteoSwissValue {
   const identity = {
     parameterId,
+    ...(rawField === undefined
+      ? {}
+      : { rawValue: { representation: 'csv-field', value: rawField } as const }),
     ...(parameter?.description === undefined ? {} : { description: parameter.description }),
     ...(parameter?.unit === undefined ? {} : { unit: parameter.unit }),
   };
