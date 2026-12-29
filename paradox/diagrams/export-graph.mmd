@@ -121,6 +121,7 @@ graph LR
   export_BafuHistoricalObservationsInput -.-> export_BafuParameter
   export_BafuLiveObservation["BafuLiveObservation"]
   module_src_types_bafu_ts --> export_BafuLiveObservation
+  export_BafuLiveObservation -.-> export_BafuAggregation
   export_BafuLiveObservation -.-> export_BafuParameter
   export_BafuLiveObservation -.-> export_BafuUnit
   export_BafuLiveObservationsInput["BafuLiveObservationsInput"]
@@ -161,6 +162,7 @@ graph LR
   module_src_types_bafuNawaTrend_ts --> export_BafuNawaTrendValue
   export_BafuObservation["BafuObservation"]
   module_src_types_bafu_ts --> export_BafuObservation
+  export_BafuObservation -.-> export_BafuAggregation
   export_BafuObservation -.-> export_BafuParameter
   export_BafuObservation -.-> export_BafuUnit
   export_BafuObservationsResult["BafuObservationsResult"]

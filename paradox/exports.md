@@ -26,13 +26,15 @@ Source: `src/types/bafu.ts:25:1`
 
 Kind: `type`
 Module: `src/types/bafu.ts`
-Source: `src/types/bafu.ts:89:1`
+Source: `src/types/bafu.ts:101:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | parameter | property | `BafuParameter` | yes |  |
+| rawValue | property | `{ readonly representation: "parsed-json"; readonly value: DataContractValue; } \| undefined` | no |  |
+| sourceIdentity | property | `{ readonly parameterName: BafuParameter; readonly stationNo: string; readonly table: "data_live" \| BafuAggregation; readonly timestamp: string; } \| undefined` | no |  |
 | stale | property | `boolean` | yes |  |
 | stationNo | property | `string` | yes |  |
 | timestamp | property | `string` | yes |  |
@@ -255,6 +257,8 @@ Source: `src/types/bafu.ts:76:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | parameter | property | `BafuParameter` | yes |  |
+| rawValue | property | `{ readonly representation: "parsed-json"; readonly value: DataContractValue; } \| undefined` | no |  |
+| sourceIdentity | property | `{ readonly parameterName: BafuParameter; readonly stationNo: string; readonly table: "data_live" \| BafuAggregation; readonly timestamp: string; } \| undefined` | no |  |
 | stationNo | property | `string` | yes |  |
 | timestamp | property | `string` | yes |  |
 | unit | property | `BafuUnit \| undefined` | no |  |
@@ -266,7 +270,7 @@ Source: `src/types/bafu.ts:76:1`
 
 Kind: `type`
 Module: `src/types/bafu.ts`
-Source: `src/types/bafu.ts:98:1`
+Source: `src/types/bafu.ts:110:1`
 
 ### Members
 
@@ -355,7 +359,7 @@ Source: `src/types/bafu.ts:20:1`
 
 Kind: `type`
 Module: `src/types/bafu.ts`
-Source: `src/types/bafu.ts:93:1`
+Source: `src/types/bafu.ts:105:1`
 
 ### Members
 
@@ -2224,9 +2228,15 @@ Source: `src/rest/index.ts:24:1`
 
 Kind: `function`
 Module: `src/features/bafu/mapBafuHistoricalObservationsResult.ts`
-Source: `src/features/bafu/mapBafuHistoricalObservationsResult.ts:17:1`
+Source: `src/features/bafu/mapBafuHistoricalObservationsResult.ts:25:1`
 
-Maps a historical response, preserving units, timestamps and validation status.
+Maps a historical response, preserving units, timestamps, validation status and source coordinates.
+
+`rawValue` retains the parsed JSON field, including null and invalid values. JSON numeric
+spelling and precision already lost by parsing cannot be recovered: retain the existing
+executor's `response.bodyText` separately when original wire evidence is required.
+`sourceIdentity` identifies table/station/parameter/time, not a provider-assigned ID or revision.
+The selected provider contract supplies neither a record ID nor a revision identifier.
 
 ### Signatures
 
@@ -2239,9 +2249,14 @@ Maps a historical response, preserving units, timestamps and validation status.
 
 Kind: `function`
 Module: `src/features/bafu/mapBafuLiveObservationsResult.ts`
-Source: `src/features/bafu/mapBafuLiveObservationsResult.ts:21:1`
+Source: `src/features/bafu/mapBafuLiveObservationsResult.ts:26:1`
 
 Maps a live response. Values are uncorrected and therefore provisional.
+
+`rawValue` is the parsed JSON field, not its original numeric wire spelling. Keep the
+executor's `response.bodyText` separately for original wire evidence. `sourceIdentity`
+retains the live table/station/parameter/time coordinates; the selected provider contract
+supplies no record ID or revision identifier. No identifier is synthesized.
 
 A value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.
 
@@ -2431,13 +2446,17 @@ Map the SwissMetNet STAC collection into its station, parameter, and data-invent
 
 Kind: `function`
 Module: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts`
-Source: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts:21:1`
+Source: `src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts:25:1`
 
 Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.
 
 Empty fields are `missing`, which MeteoSwiss also uses for parameters a station does not
 measure. The files publish no per-value quality flag, so none is derived. Returns `undefined`
 when the file or its asset is not a SwissMetNet station data file.
+
+Every present value keeps its exact CSV token in `rawValue` before unquoting, trimming or
+numeric conversion, including empty and invalid tokens. Absent columns have no raw value.
+The existing invalid `raw` field remains the trimmed, decoded text.
 
 Staleness is evaluated only with `freshness`, against the published reference time.
 
@@ -2604,7 +2623,7 @@ Source: `src/types/meteoSwiss.ts:48:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:90:1`
+Source: `src/types/meteoSwiss.ts:95:1`
 
 ### Members
 
@@ -2626,7 +2645,7 @@ Source: `src/types/meteoSwiss.ts:90:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:100:1`
+Source: `src/types/meteoSwiss.ts:105:1`
 
 ### Members
 
@@ -2641,7 +2660,7 @@ Source: `src/types/meteoSwiss.ts:100:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:168:1`
+Source: `src/types/meteoSwiss.ts:173:1`
 
 ### Members
 
@@ -2655,7 +2674,7 @@ Source: `src/types/meteoSwiss.ts:168:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:175:1`
+Source: `src/types/meteoSwiss.ts:180:1`
 
 ### Members
 
@@ -2675,7 +2694,7 @@ Source: `src/types/meteoSwiss.ts:175:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:146:1`
+Source: `src/types/meteoSwiss.ts:151:1`
 
 ### Members
 
@@ -2693,7 +2712,7 @@ Source: `src/types/meteoSwiss.ts:146:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:140:1`
+Source: `src/types/meteoSwiss.ts:145:1`
 
 ### Members
 
@@ -2708,7 +2727,7 @@ Source: `src/types/meteoSwiss.ts:140:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:117:1`
+Source: `src/types/meteoSwiss.ts:122:1`
 
 ### Members
 
@@ -2721,13 +2740,13 @@ Source: `src/types/meteoSwiss.ts:117:1`
 
 Kind: `unknown`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:132:1`
+Source: `src/types/meteoSwiss.ts:137:1`
 
 ## MeteoSwissRadarQuality
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:162:1`
+Source: `src/types/meteoSwiss.ts:167:1`
 
 ### Members
 
@@ -2740,7 +2759,7 @@ Source: `src/types/meteoSwiss.ts:162:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:109:1`
+Source: `src/types/meteoSwiss.ts:114:1`
 
 ### Members
 
@@ -2755,13 +2774,13 @@ Source: `src/types/meteoSwiss.ts:109:1`
 
 Kind: `unknown`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:129:1`
+Source: `src/types/meteoSwiss.ts:134:1`
 
 ## MeteoSwissRadarWgs84Selection
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:123:1`
+Source: `src/types/meteoSwiss.ts:128:1`
 
 ### Members
 
@@ -2774,7 +2793,7 @@ Source: `src/types/meteoSwiss.ts:123:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:69:1`
+Source: `src/types/meteoSwiss.ts:74:1`
 
 ### Members
 
@@ -2789,7 +2808,7 @@ Source: `src/types/meteoSwiss.ts:69:1`
 
 Kind: `type`
 Module: `src/types/meteoSwiss.ts`
-Source: `src/types/meteoSwiss.ts:78:1`
+Source: `src/types/meteoSwiss.ts:83:1`
 
 ### Members
 

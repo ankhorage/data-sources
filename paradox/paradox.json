@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.15.0",
+      "value": "v2.16.0",
       "color": "cb3837"
     },
     {
@@ -2378,13 +2378,14 @@
       "modulePath": "src/types/bafu.ts",
       "sourceLocation": {
         "filePath": "src/types/bafu.ts",
-        "line": 89,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BafuAggregation",
         "BafuParameter",
         "BafuUnit"
       ],
@@ -2395,6 +2396,20 @@
           "kind": "property",
           "type": "BafuParameter",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "rawValue",
+          "kind": "property",
+          "type": "{ readonly representation: \"parsed-json\"; readonly value: DataContractValue; } | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sourceIdentity",
+          "kind": "property",
+          "type": "{ readonly parameterName: BafuParameter; readonly stationNo: string; readonly table: \"data_live\" | BafuAggregation; readonly timestamp: string; } | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -3256,6 +3271,7 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "BafuAggregation",
         "BafuParameter",
         "BafuUnit"
       ],
@@ -3266,6 +3282,20 @@
           "kind": "property",
           "type": "BafuParameter",
           "required": true,
+          "description": null
+        },
+        {
+          "name": "rawValue",
+          "kind": "property",
+          "type": "{ readonly representation: \"parsed-json\"; readonly value: DataContractValue; } | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "sourceIdentity",
+          "kind": "property",
+          "type": "{ readonly parameterName: BafuParameter; readonly stationNo: string; readonly table: \"data_live\" | BafuAggregation; readonly timestamp: string; } | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -3324,7 +3354,7 @@
       "modulePath": "src/types/bafu.ts",
       "sourceLocation": {
         "filePath": "src/types/bafu.ts",
-        "line": 98,
+        "line": 110,
         "column": 1
       },
       "exportPaths": [
@@ -3660,7 +3690,7 @@
       "modulePath": "src/types/bafu.ts",
       "sourceLocation": {
         "filePath": "src/types/bafu.ts",
-        "line": 93,
+        "line": 105,
         "column": 1
       },
       "exportPaths": [
@@ -9897,7 +9927,7 @@
     {
       "name": "mapBafuHistoricalObservationsResult",
       "title": null,
-      "description": "Maps a historical response, preserving units, timestamps and validation status.",
+      "description": "Maps a historical response, preserving units, timestamps, validation status and source coordinates.\n\n`rawValue` retains the parsed JSON field, including null and invalid values. JSON numeric\nspelling and precision already lost by parsing cannot be recovered: retain the existing\nexecutor's `response.bodyText` separately when original wire evidence is required.\n`sourceIdentity` identifies table/station/parameter/time, not a provider-assigned ID or revision.\nThe selected provider contract supplies neither a record ID nor a revision identifier.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -9905,7 +9935,7 @@
       "modulePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
       "sourceLocation": {
         "filePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
-        "line": 17,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -9942,7 +9972,7 @@
     {
       "name": "mapBafuLiveObservationsResult",
       "title": null,
-      "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
+      "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\n`rawValue` is the parsed JSON field, not its original numeric wire spelling. Keep the\nexecutor's `response.bodyText` separately for original wire evidence. `sourceIdentity`\nretains the live table/station/parameter/time coordinates; the selected provider contract\nsupplies no record ID or revision identifier. No identifier is synthesized.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -9950,7 +9980,7 @@
       "modulePath": "src/features/bafu/mapBafuLiveObservationsResult.ts",
       "sourceLocation": {
         "filePath": "src/features/bafu/mapBafuLiveObservationsResult.ts",
-        "line": 21,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -10428,7 +10458,7 @@
     {
       "name": "mapMeteoSwissSmnReadingsCsv",
       "title": null,
-      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nEvery present value keeps its exact CSV token in `rawValue` before unquoting, trimming or\nnumeric conversion, including empty and invalid tokens. Absent columns have no raw value.\nThe existing invalid `raw` field remains the trimmed, decoded text.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -10436,7 +10466,7 @@
       "modulePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 21,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -10931,7 +10961,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 90,
+        "line": 95,
         "column": 1
       },
       "exportPaths": [
@@ -11031,7 +11061,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 100,
+        "line": 105,
         "column": 1
       },
       "exportPaths": [
@@ -11084,7 +11114,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 168,
+        "line": 173,
         "column": 1
       },
       "exportPaths": [
@@ -11131,7 +11161,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 175,
+        "line": 180,
         "column": 1
       },
       "exportPaths": [
@@ -11223,7 +11253,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 146,
+        "line": 151,
         "column": 1
       },
       "exportPaths": [
@@ -11297,7 +11327,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 140,
+        "line": 145,
         "column": 1
       },
       "exportPaths": [
@@ -11351,7 +11381,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 117,
+        "line": 122,
         "column": 1
       },
       "exportPaths": [
@@ -11388,7 +11418,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 132,
+        "line": 137,
         "column": 1
       },
       "exportPaths": [
@@ -11410,7 +11440,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 162,
+        "line": 167,
         "column": 1
       },
       "exportPaths": [
@@ -11447,7 +11477,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 109,
+        "line": 114,
         "column": 1
       },
       "exportPaths": [
@@ -11501,7 +11531,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 129,
+        "line": 134,
         "column": 1
       },
       "exportPaths": [
@@ -11523,7 +11553,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 123,
+        "line": 128,
         "column": 1
       },
       "exportPaths": [
@@ -11560,7 +11590,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 69,
+        "line": 74,
         "column": 1
       },
       "exportPaths": [
@@ -11613,7 +11643,7 @@
       "modulePath": "src/types/meteoSwiss.ts",
       "sourceLocation": {
         "filePath": "src/types/meteoSwiss.ts",
-        "line": 78,
+        "line": 83,
         "column": 1
       },
       "exportPaths": [
@@ -16475,12 +16505,12 @@
     },
     {
       "name": "mapBafuHistoricalObservationsResult",
-      "description": "Maps a historical response, preserving units, timestamps and validation status.",
+      "description": "Maps a historical response, preserving units, timestamps, validation status and source coordinates.\n\n`rawValue` retains the parsed JSON field, including null and invalid values. JSON numeric\nspelling and precision already lost by parsing cannot be recovered: retain the existing\nexecutor's `response.bodyText` separately when original wire evidence is required.\n`sourceIdentity` identifies table/station/parameter/time, not a provider-assigned ID or revision.\nThe selected provider contract supplies neither a record ID nor a revision identifier.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
-        "line": 17,
+        "line": 25,
         "column": 1
       }
     },
@@ -16491,18 +16521,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
-        "line": 39,
+        "line": 48,
         "column": 1
       }
     },
     {
       "name": "mapBafuLiveObservationsResult",
-      "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
+      "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\n`rawValue` is the parsed JSON field, not its original numeric wire spelling. Keep the\nexecutor's `response.bodyText` separately for original wire evidence. `sourceIdentity`\nretains the live table/station/parameter/time coordinates; the selected provider contract\nsupplies no record ID or revision identifier. No identifier is synthesized.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bafu/mapBafuLiveObservationsResult.ts",
-        "line": 21,
+        "line": 26,
         "column": 1
       }
     },
@@ -16612,7 +16642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/bafu/utils/mapBafuObservation.ts",
-        "line": 33,
+        "line": 35,
         "column": 1
       }
     },
@@ -17355,12 +17385,12 @@
     },
     {
       "name": "mapMeteoSwissSmnReadingsCsv",
-      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nEvery present value keeps its exact CSV token in `rawValue` before unquoting, trimming or\nnumeric conversion, including empty and invalid tokens. Absent columns have no raw value.\nThe existing invalid `raw` field remains the trimmed, decoded text.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 21,
+        "line": 25,
         "column": 1
       }
     },
@@ -17371,7 +17401,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 68,
+        "line": 74,
         "column": 1
       }
     },
@@ -17382,7 +17412,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 75,
+        "line": 81,
         "column": 1
       }
     },
@@ -17393,7 +17423,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 87,
+        "line": 93,
         "column": 1
       }
     },
@@ -17404,7 +17434,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 96,
+        "line": 102,
         "column": 1
       }
     },
@@ -17415,7 +17445,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 106,
+        "line": 112,
         "column": 1
       }
     },
@@ -17426,7 +17456,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
-        "line": 126,
+        "line": 136,
         "column": 1
       }
     },
@@ -17564,12 +17594,12 @@
     },
     {
       "name": "splitFields",
-      "description": "Separates one line and removes the quoting of each field.",
+      "description": "Separates one line, retaining original field tokens alongside their decoded contents.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/meteoswiss/utils/parseMeteoSwissCsv.ts",
-        "line": 19,
+        "line": 21,
         "column": 1
       }
     },
@@ -20055,7 +20085,7 @@
       "name": "mapBafuHistoricalObservationsResult",
       "sourcePath": "src/features/bafu/mapBafuHistoricalObservationsResult.ts",
       "symbolName": "mapBafuHistoricalObservationsResult",
-      "description": "Maps a historical response, preserving units, timestamps and validation status.",
+      "description": "Maps a historical response, preserving units, timestamps, validation status and source coordinates.\n\n`rawValue` retains the parsed JSON field, including null and invalid values. JSON numeric\nspelling and precision already lost by parsing cannot be recovered: retain the existing\nexecutor's `response.bodyText` separately when original wire evidence is required.\n`sourceIdentity` identifies table/station/parameter/time, not a provider-assigned ID or revision.\nThe selected provider contract supplies neither a record ID nor a revision identifier.",
       "isReadme": false
     },
     {
@@ -20063,7 +20093,7 @@
       "name": "mapBafuLiveObservationsResult",
       "sourcePath": "src/features/bafu/mapBafuLiveObservationsResult.ts",
       "symbolName": "mapBafuLiveObservationsResult",
-      "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
+      "description": "Maps a live response. Values are uncorrected and therefore provisional.\n\n`rawValue` is the parsed JSON field, not its original numeric wire spelling. Keep the\nexecutor's `response.bodyText` separately for original wire evidence. `sourceIdentity`\nretains the live table/station/parameter/time coordinates; the selected provider contract\nsupplies no record ID or revision identifier. No identifier is synthesized.\n\nA value is stale when it is older than `maxAgeMinutes` at `asOf`; the caller owns both.",
       "isReadme": false
     },
     {
@@ -20159,7 +20189,7 @@
       "name": "mapMeteoSwissSmnReadingsCsv",
       "sourcePath": "src/features/meteoswiss/mapMeteoSwissSmnReadingsCsv.ts",
       "symbolName": "mapMeteoSwissSmnReadingsCsv",
-      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
+      "description": "Map one retrieved SwissMetNet station CSV into timestamped readings of every published column.\n\nEmpty fields are `missing`, which MeteoSwiss also uses for parameters a station does not\nmeasure. The files publish no per-value quality flag, so none is derived. Returns `undefined`\nwhen the file or its asset is not a SwissMetNet station data file.\n\nEvery present value keeps its exact CSV token in `rawValue` before unquoting, trimming or\nnumeric conversion, including empty and invalid tokens. Absent columns have no raw value.\nThe existing invalid `raw` field remains the trimmed, decoded text.\n\nStaleness is evaluated only with `freshness`, against the published reference time.",
       "isReadme": false
     },
     {
@@ -25979,6 +26009,11 @@
       },
       {
         "fromSymbol": "BafuObservation",
+        "toType": "BafuAggregation",
+        "sourcePath": "src/types/bafu.ts"
+      },
+      {
+        "fromSymbol": "BafuObservation",
         "toType": "BafuParameter",
         "sourcePath": "src/types/bafu.ts"
       },
@@ -25988,6 +26023,16 @@
         "sourcePath": "src/types/bafu.ts"
       },
       {
+        "fromSymbol": "BafuObservation",
+        "toType": "DataContractValue",
+        "sourcePath": "src/types/bafu.ts"
+      },
+      {
+        "fromSymbol": "BafuLiveObservation",
+        "toType": "BafuAggregation",
+        "sourcePath": "src/types/bafu.ts"
+      },
+      {
         "fromSymbol": "BafuLiveObservation",
         "toType": "BafuParameter",
         "sourcePath": "src/types/bafu.ts"
@@ -25995,6 +26040,11 @@
       {
         "fromSymbol": "BafuLiveObservation",
         "toType": "BafuUnit",
+        "sourcePath": "src/types/bafu.ts"
+      },
+      {
+        "fromSymbol": "BafuLiveObservation",
+        "toType": "DataContractValue",
         "sourcePath": "src/types/bafu.ts"
       },
       {
