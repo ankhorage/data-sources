@@ -1,0 +1,140 @@
+{
+  "download": {
+    "format_version": 2,
+    "dataset": {
+      "id": 1421,
+      "title": "Lake Lucerne CTD Depth Time Grid",
+      "file_id": 2827614,
+      "start": "2026-08-01T02:00:48Z",
+      "end": "2026-08-18T09:13:52Z"
+    },
+    "time_encoding": "Unix seconds since 1970-01-01T00:00:00Z",
+    "missing_value": null,
+    "parameters": {
+      "x": {
+        "csv_column": "Time (UTC)",
+        "name": "Time",
+        "unit": "seconds since 1970-01-01 00:00:00",
+        "detail": null,
+        "netcdf_name": "time",
+        "description": "Time",
+        "is_time": true
+      },
+      "y": {
+        "csv_column": "Depth (m)",
+        "name": "Depth",
+        "unit": "m",
+        "detail": null,
+        "netcdf_name": "depth",
+        "description": "Depth is the vertical distance below the surface.",
+        "is_time": false
+      },
+      "z": {
+        "csv_column": "Water temperature (degC)",
+        "name": "Water temperature",
+        "unit": "degC",
+        "detail": null,
+        "netcdf_name": "Temp",
+        "description": "Lake water temperature is the in situ temperature of the lake water. To specify the depth at which the temperature applies use a vertical coordinate variable or scalar coordinate variable. There are standard names for lake_surface_temperature, lake_surface_skin_temperature, lake_surface_subskin_temperature and lake_surface_foundation_temperature which can be used to describe data located at the specified surfaces.",
+        "is_time": false
+      }
+    },
+    "data": {
+      "x": [1785549648, 1785571244],
+      "y": [1, 1.5],
+      "z": [
+        [23.341359210101444, 22.788582980815352],
+        [23.336519487073936, 22.72316312364361]
+      ]
+    }
+  },
+  "dataset": {
+    "accompanyingdata": "{\"git/158/walter/README.md\",\"git/158/walter/scripts/main.py\",\"git/158/walter/scripts/instruments.py\"}",
+    "citation": "Please get in touch for citation",
+    "datasource": "internal",
+    "datasourcelink": "walter/data/Level2/L2_Walter_20250701_000000.nc",
+    "description": "CTD depth time grid from the automatic Walter Profiler on Lake Lucerne",
+    "downloads": 363,
+    "embargo": 0,
+    "fileconnect": "time",
+    "id": 1421,
+    "lakes_id": 37,
+    "latitude": "47.011539",
+    "licenses_id": 6,
+    "liveconnect": "true",
+    "longitude": "8.433513",
+    "mapplot": "marker",
+    "mapplotfunction": "gitPlot",
+    "maxdatetime": "2026-08-18T09:13:52.000Z",
+    "maxdepth": "33.5",
+    "mindatetime": "2025-07-09T09:38:16.000Z",
+    "mindepth": "0.5",
+    "organisations_id": 1,
+    "origin": "measurement",
+    "persons_id": 1,
+    "plotproperties": {
+      "colors": "Rainbow",
+      "markerLabel": true,
+      "markerSymbol": "circle",
+      "markerFixedSize": true,
+      "markerSize": 20,
+      "vectorMagnitude": false,
+      "vectorArrows": false,
+      "vectorFlow": false,
+      "vectorArrowColor": false,
+      "vectorFlowColor": false,
+      "legend": false
+    },
+    "prefile": null,
+    "prescript": null,
+    "projects_id": 1,
+    "renku": 1,
+    "repositories_id": 158,
+    "title": "Lake Lucerne CTD Depth Time Grid",
+    "monitor": null,
+    "internal": null
+  },
+  "variables": [
+    {
+      "id": 6662,
+      "datasets_id": 1421,
+      "parameters_id": 1,
+      "sensors_id": 1,
+      "axis": "x",
+      "parseparameter": "time",
+      "unit": "seconds since 1970-01-01 00:00:00",
+      "link": null,
+      "detail": "none"
+    },
+    {
+      "id": 6663,
+      "datasets_id": 1421,
+      "parameters_id": 2,
+      "sensors_id": 1,
+      "axis": "y",
+      "parseparameter": "depth",
+      "unit": "m",
+      "link": null,
+      "detail": "none"
+    },
+    {
+      "id": 6664,
+      "datasets_id": 1421,
+      "parameters_id": 5,
+      "sensors_id": 1,
+      "axis": "z",
+      "parseparameter": "Temp",
+      "unit": "degC",
+      "link": null,
+      "detail": "none"
+    }
+  ],
+  "licenses": [
+    {
+      "id": 6,
+      "name": "MIT License",
+      "description": "A short and simple permissive license with conditions only requiring preservation of copyright and license notices. Licensed works, modifications, and larger works may be distributed under different terms and without source code.",
+      "link": "https://choosealicense.com/licenses/mit/"
+    }
+  ]
+}

@@ -76,6 +76,7 @@ function toAttribution(
     datasetUrl: `${DATALAKES_DATASET_PAGE_URL}/${id}`,
     ...(wire.citation ? { citation: wire.citation } : {}),
     ...(wire.datasource ? { datasource: wire.datasource } : {}),
+    ...(wire.datasourcelink ? { sourceReference: wire.datasourcelink } : {}),
     ...(wire.datasourcelink?.startsWith('https://') ? { sourceUrl: wire.datasourcelink } : {}),
     ...(organisation === undefined ? {} : { organisation }),
   };
