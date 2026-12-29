@@ -107,6 +107,7 @@ describe('Datalakes mapping', () => {
       datasetUrl: 'https://www.datalakes-eawag.ch/datadetail/1401',
       citation: 'Contact owner',
       datasource: 'internal',
+      sourceReference: DATASET.datasourcelink,
       organisation: { id: 8, name: 'SUPSI' },
     });
     expect(dataset.position).toBeUndefined();

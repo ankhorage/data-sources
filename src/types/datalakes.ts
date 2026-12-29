@@ -120,6 +120,7 @@ export interface DatalakesDownload {
   };
   readonly parameters: Readonly<Record<string, DatalakesDownloadParameter>>;
   readonly format_version?: number;
+  readonly missing_value?: null | number | string;
   readonly time_encoding?: string;
 }
 
@@ -152,6 +153,8 @@ export interface DatalakesAttribution {
   readonly citation?: string;
   readonly datasource?: string;
   readonly organisation?: DatalakesOrganisation;
+  /** Exact published source URL or producing-repository path. */
+  readonly sourceReference?: string;
   readonly sourceUrl?: string;
 }
 
@@ -215,6 +218,8 @@ export interface DatalakesObservationResult {
   readonly dataset: DatalakesDatasetSummary;
   readonly fileId: number;
   readonly freshness: DatalakesFreshness;
+  /** Flat, source-aligned rows only; original series and wire data always remain available. */
+  readonly projection: DatalakesObservationProjection;
   readonly provider: 'datalakes';
   readonly series: readonly DatalakesObservationSeries[];
   readonly timeSpan: DatalakesTimeSpan;
@@ -230,4 +235,55 @@ export interface DatalakesLatestValueResult {
   readonly variable: DatalakesVariable;
   readonly wire: DatalakesLatestValue;
   readonly observedAt?: string;
+}
+
+/** One scalar with its provider variable identity, unit, role and exact decoded JSON value. */
+export interface DatalakesObservationCell {
+  readonly rawValue: null | number | string;
+  readonly value: DatalakesValue;
+  readonly variable: DatalakesVariable;
+}
+
+/** One source array position, never deduplicated by time (profiles may repeat timestamps). */
+export interface DatalakesObservationRow extends DatalakesObservationCell {
+  /** Published depth coordinates at the same sample index; no inferred depth from titles/ranges. */
+  readonly coordinates: readonly DatalakesObservationCell[];
+  /** Includes source attribution, licence and measured/modelled/unknown classification. */
+  readonly dataset: DatalakesDatasetSummary;
+  readonly fileId: number;
+  /** Published quality masks at this index, linked to this variable or its time variable. */
+  readonly quality: readonly DatalakesObservationCell[];
+  readonly sampleIndex: number;
+  readonly site: {
+    readonly latitude: number;
+    readonly longitude: number;
+    readonly source: 'dataset';
+  };
+  readonly time: {
+    readonly axis: string;
+    readonly encoding: string;
+    readonly observedAt: string;
+    readonly rawValue: number;
+  };
+}
+
+export interface DatalakesProjectionIssue {
+  readonly reason:
+    | 'ambiguous-time-axis'
+    | 'conflicting-variable-metadata'
+    | 'invalid-time'
+    | 'unaligned-dimensions'
+    | 'unresolved-site'
+    | 'unresolved-variable'
+    | 'unsupported-format'
+    | 'unsupported-time-encoding';
+  readonly axis?: string;
+  readonly sampleIndex?: number;
+}
+
+/** No model version is inferred: the verified JSON format publishes no model-version field. */
+export interface DatalakesObservationProjection {
+  readonly issues: readonly DatalakesProjectionIssue[];
+  readonly rows: readonly DatalakesObservationRow[];
+  readonly status: 'complete' | 'partial' | 'unresolved';
 }

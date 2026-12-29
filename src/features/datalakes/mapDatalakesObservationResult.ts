@@ -7,11 +7,18 @@ import type {
   DatalakesWireValue,
 } from '../../types/datalakes.js';
 
+import { projectDatalakesObservations } from './projectDatalakesObservations.js';
 import { deriveDatalakesFreshness } from './utils/deriveDatalakesFreshness.js';
 import { toDatalakesValue } from './utils/toDatalakesValue.js';
 
 /***
  * Map one Datalakes JSON file download into series that keep the dataset's attribution.
+ *
+ * Projects format-2 flat tables only when site, time and variable metadata are unambiguous.
+ * Nested or mismatched dimensions remain explicitly unresolved; array lengths never establish
+ * a matrix's dimension order. Repeated timestamps retain their source index and depth coordinates.
+ * Rows retain decoded raw scalars, quality masks, units and dataset attribution. Model output stays
+ * classified as model output; format_version is not a model version.
  *
  * Source timestamps and units are unchanged. Returns `undefined` when the download belongs to a
  * different dataset than the supplied metadata.
@@ -58,6 +65,7 @@ export function mapDatalakesObservationResult(input: {
       asOf: input.asOf,
     }),
     series,
+    projection: projectDatalakesObservations(input),
     ...(download.time_encoding ? { timeEncoding: download.time_encoding } : {}),
   };
 }
