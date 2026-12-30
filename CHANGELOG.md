@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.17.6
+
+### Patch Changes
+
+- 398f327: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.17.5
 
 ### Patch Changes
