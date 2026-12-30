@@ -647,13 +647,13 @@ Source: `src/graphql/index.ts:59:1`
 
 Kind: `function`
 Module: `src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts`
-Source: `src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts:15:1`
+Source: `src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts:16:1`
 
-Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.
+Creates a bounded LINDAS Zefix company-discovery request from a canton, legal-name text, or UID.
 
-LINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query
-selects only published Zefix identifiers and master data, remains read-only, and intentionally has
-no company-name predicate or arbitrary-SPARQL input.
+At least one of `cantonId`, `text`, or `uid` is required; supplied criteria are combined.
+Text matches a case-insensitive substring of the published legal name or purpose description. The query is read-only,
+has a fixed shape, and never accepts arbitrary SPARQL.
 
 ### Signatures
 
@@ -2194,26 +2194,57 @@ Source: `src/packageInfo.ts:36:1`
   - kind: `string`
   - returns: `boolean`
 
-## LindasZefixCompanyDiscoveryInput
+## LindasZefixCompany
 
 Kind: `type`
 Module: `src/types/lindasZefix.ts`
-Source: `src/types/lindasZefix.ts:4:1`
+Source: `src/types/lindasZefix.ts:37:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| cantonId | property | `number` | yes |  |
+| addressLocality | property | `string \| undefined` | no |  |
+| canton | property | `string \| undefined` | no |  |
+| chid | property | `string \| undefined` | no |  |
+| description | property | `string \| undefined` | no |  |
+| ehraid | property | `string \| undefined` | no |  |
+| legalForm | property | `string \| undefined` | no |  |
+| legalName | property | `string \| undefined` | no |  |
+| municipality | property | `string \| undefined` | no |  |
+| municipalityName | property | `string \| undefined` | no |  |
+| postalCode | property | `string \| undefined` | no |  |
+| streetAddress | property | `string \| undefined` | no |  |
+| uid | property | `string` | yes |  |
+
+## LindasZefixCompanyBinding
+
+Kind: `unknown`
+Module: `src/types/lindasZefix.ts`
+Source: `src/types/lindasZefix.ts:24:1`
+
+## LindasZefixCompanyDiscoveryInput
+
+Kind: `type`
+Module: `src/types/lindasZefix.ts`
+Source: `src/types/lindasZefix.ts:8:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| cantonId | property | `number \| undefined` | no |  |
 | limit | property | `number` | yes |  |
 | municipalityId | property | `number \| undefined` | no |  |
 | offset | property | `number \| undefined` | no |  |
+| text | property | `string \| undefined` | no |  |
+| uid | property | `string \| undefined` | no |  |
 
 ## LindasZefixCompanyDiscoveryRequest
 
 Kind: `type`
 Module: `src/types/lindasZefix.ts`
-Source: `src/types/lindasZefix.ts:21:1`
+Source: `src/types/lindasZefix.ts:60:1`
 
 ### Members
 
@@ -2223,6 +2254,20 @@ Source: `src/types/lindasZefix.ts:21:1`
 | endpointId | property | `"company-discovery"` | yes |  |
 | operationId | property | `"company.discover"` | yes |  |
 | values | property | `{ readonly query: string; }` | yes |  |
+
+## LindasZefixCompanyResult
+
+Kind: `type`
+Module: `src/types/lindasZefix.ts`
+Source: `src/types/lindasZefix.ts:29:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| company | property | `LindasZefixCompany` | yes |  |
+| provider | property | `"lindas-zefix"` | yes |  |
+| wire | property | `Readonly<Record<string, { readonly value: string; } \| undefined>>` | yes |  |
 
 ## ManualRestApiDefinition
 
@@ -2465,6 +2510,22 @@ Returns `undefined` when the record lacks its layer or feature identifier. Featu
 - `(input: MapGeoAdminFeatureInput) => GeoAdminFeatureResult | undefined`
   - input: `MapGeoAdminFeatureInput`
   - returns: `GeoAdminFeatureResult | undefined`
+
+## mapLindasZefixCompanyResult
+
+Kind: `function`
+Module: `src/features/zefix/mapLindasZefixCompanyResult.ts`
+Source: `src/features/zefix/mapLindasZefixCompanyResult.ts:13:1`
+
+Map one LINDAS discovery row into a portable, provenance-preserving company result.
+
+Rows without a well-formed UID produce no result. Values that LINDAS did not publish are omitted.
+
+### Signatures
+
+- `(wire: Readonly<Record<string, { readonly value: string; } | undefined>>) => LindasZefixCompanyResult | undefined`
+  - wire: `Readonly<Record<string, { readonly value: string; } | undefined>>`
+  - returns: `LindasZefixCompanyResult | undefined`
 
 ## mapMeteoSwissParametersCsv
 

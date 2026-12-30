@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.17.6",
+      "value": "v2.18.0",
       "color": "cb3837"
     },
     {
@@ -1057,6 +1057,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/zefix/createLindasZefixOpenDataApi.ts",
+        "src/features/zefix/utils/normalizeZefixUid.ts",
         "src/types/lindasZefix.ts"
       ],
       "exports": [
@@ -1084,6 +1085,17 @@
       ]
     },
     {
+      "path": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/zefix/utils/normalizeZefixUid.ts",
+        "src/types/lindasZefix.ts"
+      ],
+      "exports": [
+        "mapLindasZefixCompanyResult"
+      ]
+    },
+    {
       "path": "src/features/zefix/mapZefixCompanyResult.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1105,6 +1117,14 @@
         "mapZefixLegalFormResult",
         "ZefixLegalFormResult",
         "ZefixLegalFormResultLegalForm"
+      ]
+    },
+    {
+      "path": "src/features/zefix/utils/normalizeZefixUid.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "normalizeZefixUid"
       ]
     },
     {
@@ -1503,8 +1523,11 @@
         "isSupportedApiOrigin",
         "isSupportedApiProtocol",
         "isSupportedDataSourceKind",
+        "LindasZefixCompany",
+        "LindasZefixCompanyBinding",
         "LindasZefixCompanyDiscoveryInput",
         "LindasZefixCompanyDiscoveryRequest",
+        "LindasZefixCompanyResult",
         "ManualRestApiDefinition",
         "ManualRestEndpointDefinition",
         "ManualRestMethod",
@@ -1519,6 +1542,7 @@
         "mapDatalakesVariableResult",
         "mapEawagEricDatasetResult",
         "mapGeoAdminFeature",
+        "mapLindasZefixCompanyResult",
         "mapMeteoSwissParametersCsv",
         "mapMeteoSwissRadarResult",
         "mapMeteoSwissSmnMetadataResult",
@@ -1877,8 +1901,11 @@
         "isSupportedApiOrigin",
         "isSupportedApiProtocol",
         "isSupportedDataSourceKind",
+        "LindasZefixCompany",
+        "LindasZefixCompanyBinding",
         "LindasZefixCompanyDiscoveryInput",
         "LindasZefixCompanyDiscoveryRequest",
+        "LindasZefixCompanyResult",
         "ManualRestApiDefinition",
         "ManualRestEndpointDefinition",
         "ManualRestMethod",
@@ -1893,6 +1920,7 @@
         "mapDatalakesVariableResult",
         "mapEawagEricDatasetResult",
         "mapGeoAdminFeature",
+        "mapLindasZefixCompanyResult",
         "mapMeteoSwissParametersCsv",
         "mapMeteoSwissRadarResult",
         "mapMeteoSwissSmnMetadataResult",
@@ -2252,8 +2280,11 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "LindasZefixCompany",
+        "LindasZefixCompanyBinding",
         "LindasZefixCompanyDiscoveryInput",
-        "LindasZefixCompanyDiscoveryRequest"
+        "LindasZefixCompanyDiscoveryRequest",
+        "LindasZefixCompanyResult"
       ]
     },
     {
@@ -4402,7 +4433,7 @@
     {
       "name": "createLindasZefixCompanyDiscoveryRequest",
       "title": null,
-      "description": "Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.\n\nLINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query\nselects only published Zefix identifiers and master data, remains read-only, and intentionally has\nno company-name predicate or arbitrary-SPARQL input.",
+      "description": "Creates a bounded LINDAS Zefix company-discovery request from a canton, legal-name text, or UID.\n\nAt least one of `cantonId`, `text`, or `uid` is required; supplied criteria are combined.\nText matches a case-insensitive substring of the published legal name or purpose description. The query is read-only,\nhas a fixed shape, and never accepts arbitrary SPARQL.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -4410,7 +4441,7 @@
       "modulePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
       "sourceLocation": {
         "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -9844,6 +9875,135 @@
       "structuredRows": []
     },
     {
+      "name": "LindasZefixCompany",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/lindasZefix.ts",
+      "sourceLocation": {
+        "filePath": "src/types/lindasZefix.ts",
+        "line": 37,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "addressLocality",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "canton",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "chid",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "description",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "ehraid",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "legalForm",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "legalName",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "municipality",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "municipalityName",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "postalCode",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "streetAddress",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "uid",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LindasZefixCompanyBinding",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/lindasZefix.ts",
+      "sourceLocation": {
+        "filePath": "src/types/lindasZefix.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "LindasZefixCompanyDiscoveryInput",
       "title": null,
       "description": null,
@@ -9854,7 +10014,7 @@
       "modulePath": "src/types/lindasZefix.ts",
       "sourceLocation": {
         "filePath": "src/types/lindasZefix.ts",
-        "line": 4,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -9866,8 +10026,8 @@
         {
           "name": "cantonId",
           "kind": "property",
-          "type": "number",
-          "required": true,
+          "type": "number | undefined",
+          "required": false,
           "description": null
         },
         {
@@ -9890,6 +10050,20 @@
           "type": "number | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "text",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "uid",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
         }
       ],
       "structuredRows": []
@@ -9905,7 +10079,7 @@
       "modulePath": "src/types/lindasZefix.ts",
       "sourceLocation": {
         "filePath": "src/types/lindasZefix.ts",
-        "line": 21,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -9939,6 +10113,52 @@
           "name": "values",
           "kind": "property",
           "type": "{ readonly query: string; }",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "LindasZefixCompanyResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/lindasZefix.ts",
+      "sourceLocation": {
+        "filePath": "src/types/lindasZefix.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LindasZefixCompany"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "company",
+          "kind": "property",
+          "type": "LindasZefixCompany",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "provider",
+          "kind": "property",
+          "type": "\"lindas-zefix\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "wire",
+          "kind": "property",
+          "type": "Readonly<Record<string, { readonly value: string; } | undefined>>",
           "required": true,
           "description": null
         }
@@ -10639,6 +10859,44 @@
             }
           ],
           "returnType": "GeoAdminFeatureResult | undefined",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "mapLindasZefixCompanyResult",
+      "title": null,
+      "description": "Map one LINDAS discovery row into a portable, provenance-preserving company result.\n\nRows without a well-formed UID produce no result. Values that LINDAS did not publish are omitted.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+      "sourceLocation": {
+        "filePath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+        "line": 13,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "LindasZefixCompanyResult"
+      ],
+      "signatures": [
+        {
+          "label": "(wire: Readonly<Record<string, { readonly value: string; } | undefined>>) => LindasZefixCompanyResult | undefined",
+          "parameters": [
+            {
+              "name": "wire",
+              "type": "Readonly<Record<string, { readonly value: string; } | undefined>>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "LindasZefixCompanyResult | undefined",
           "returnDescription": null
         }
       ],
@@ -18350,12 +18608,45 @@
     },
     {
       "name": "createLindasZefixCompanyDiscoveryRequest",
-      "description": "Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.\n\nLINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query\nselects only published Zefix identifiers and master data, remains read-only, and intentionally has\nno company-name predicate or arbitrary-SPARQL input.",
+      "description": "Creates a bounded LINDAS Zefix company-discovery request from a canton, legal-name text, or UID.\n\nAt least one of `cantonId`, `text`, or `uid` is required; supplied criteria are combined.\nText matches a case-insensitive substring of the published legal name or purpose description. The query is read-only,\nhas a fixed shape, and never accepts arbitrary SPARQL.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
-        "line": 15,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "discoveryCriteria",
+      "description": "Validates the supplied criteria and renders each as one predefined SPARQL constraint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
+      "name": "uidPattern",
+      "description": "Constrains companies to one exact canonical UID.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "textFilter",
+      "description": "Constrains legal names or purpose descriptions to a case-insensitive substring.\n\nBackslashes and control characters are rejected so that no input can form a SPARQL escape\nsequence; the only remaining string-literal delimiter, the double quote, is escaped.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+        "line": 81,
         "column": 1
       }
     },
@@ -18366,18 +18657,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
-        "line": 35,
-        "column": 1
-      }
-    },
-    {
-      "name": "municipalityValues",
-      "description": "Adds the optional published municipality resource constraint.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
-        "line": 79,
+        "line": 94,
         "column": 1
       }
     },
@@ -18388,7 +18668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
-        "line": 86,
+        "line": 134,
         "column": 1
       }
     },
@@ -18399,7 +18679,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
-        "line": 94,
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "boundedInteger",
+      "description": "Rejects values above the documented discovery bound.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+        "line": 150,
         "column": 1
       }
     },
@@ -18426,6 +18717,17 @@
       }
     },
     {
+      "name": "mapLindasZefixCompanyResult",
+      "description": "Map one LINDAS discovery row into a portable, provenance-preserving company result.\n\nRows without a well-formed UID produce no result. Values that LINDAS did not publish are omitted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
       "name": "mapZefixCompanyResult",
       "description": "Map one Zefix company DTO into a portable, provenance-preserving acquisition result.\n\nThe returned `wire` object is the provider record and remains distinct from the curated\n`company` projection. Manual CRM contacts, activities, follow-ups, and user-entered fields are\nintentionally absent: they must be stored by their application owner, not mixed with Zefix data.",
       "see": [],
@@ -18444,6 +18746,17 @@
       "sourceLocation": {
         "filePath": "src/features/zefix/mapZefixLegalFormResult.ts",
         "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "normalizeZefixUid",
+      "description": "Normalizes a Swiss UID to its compact `CHE123456789` form, or returns `undefined` if malformed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/zefix/utils/normalizeZefixUid.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -20332,7 +20645,7 @@
       "name": "createLindasZefixCompanyDiscoveryRequest",
       "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
       "symbolName": "createLindasZefixCompanyDiscoveryRequest",
-      "description": "Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.\n\nLINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query\nselects only published Zefix identifiers and master data, remains read-only, and intentionally has\nno company-name predicate or arbitrary-SPARQL input.",
+      "description": "Creates a bounded LINDAS Zefix company-discovery request from a canton, legal-name text, or UID.\n\nAt least one of `cantonId`, `text`, or `uid` is required; supplied criteria are combined.\nText matches a case-insensitive substring of the published legal name or purpose description. The query is read-only,\nhas a fixed shape, and never accepts arbitrary SPARQL.",
       "isReadme": false
     },
     {
@@ -20573,6 +20886,14 @@
       "sourcePath": "src/features/geodata/mapGeoAdminFeature.ts",
       "symbolName": "mapGeoAdminFeature",
       "description": "Map one geo.admin.ch GeoJSON feature into a result that keeps source IDs, CRS, and attribution.\n\n`spatialReference` must be the `sr` value of the request, because the feature does not state it.\nReturns `undefined` when the record lacks its layer or feature identifier. Feature ID `0` is valid.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "mapLindasZefixCompanyResult",
+      "sourcePath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+      "symbolName": "mapLindasZefixCompanyResult",
+      "description": "Map one LINDAS discovery row into a portable, provenance-preserving company result.\n\nRows without a well-formed UID produce no result. Values that LINDAS did not publish are omitted.",
       "isReadme": false
     },
     {
@@ -20988,6 +21309,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/zefix/createZefixPublicRestApi.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -21503,6 +21829,11 @@
       {
         "fromPath": "src/platform/index.ts",
         "toPath": "src/features/zefix/createZefixPublicRestApi.ts",
+        "sourcePath": "src/platform/index.ts"
+      },
+      {
+        "fromPath": "src/platform/index.ts",
+        "toPath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
         "sourcePath": "src/platform/index.ts"
       },
       {
@@ -22241,6 +22572,11 @@
         "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
       },
       {
+        "fromPath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts",
+        "toPath": "src/features/zefix/utils/normalizeZefixUid.ts",
+        "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
+      },
+      {
         "fromPath": "src/features/zefix/createLindasZefixOpenDataApi.ts",
         "toPath": "src/rest/index.ts",
         "sourcePath": "src/features/zefix/createLindasZefixOpenDataApi.ts"
@@ -22249,6 +22585,16 @@
         "fromPath": "src/features/zefix/createZefixPublicRestApi.ts",
         "toPath": "src/rest/index.ts",
         "sourcePath": "src/features/zefix/createZefixPublicRestApi.ts"
+      },
+      {
+        "fromPath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+        "toPath": "src/types/lindasZefix.ts",
+        "sourcePath": "src/features/zefix/mapLindasZefixCompanyResult.ts"
+      },
+      {
+        "fromPath": "src/features/zefix/mapLindasZefixCompanyResult.ts",
+        "toPath": "src/features/zefix/utils/normalizeZefixUid.ts",
+        "sourcePath": "src/features/zefix/mapLindasZefixCompanyResult.ts"
       },
       {
         "fromPath": "src/features/zefix/mapZefixCompanyResult.ts",
@@ -24883,6 +25229,12 @@
       },
       {
         "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
+        "toSymbol": "boundedInteger",
+        "callExpression": "boundedInteger",
+        "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
+      },
+      {
+        "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
         "toSymbol": "positiveInteger",
         "callExpression": "positiveInteger",
         "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
@@ -24906,9 +25258,33 @@
         "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
       },
       {
-        "fromSymbol": "discoveryQuery",
-        "toSymbol": "municipalityValues",
-        "callExpression": "municipalityValues",
+        "fromSymbol": "createLindasZefixCompanyDiscoveryRequest",
+        "toSymbol": "discoveryCriteria",
+        "callExpression": "discoveryCriteria",
+        "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
+      },
+      {
+        "fromSymbol": "discoveryCriteria",
+        "toSymbol": "positiveInteger",
+        "callExpression": "positiveInteger",
+        "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
+      },
+      {
+        "fromSymbol": "discoveryCriteria",
+        "toSymbol": "uidPattern",
+        "callExpression": "uidPattern",
+        "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
+      },
+      {
+        "fromSymbol": "discoveryCriteria",
+        "toSymbol": "textFilter",
+        "callExpression": "textFilter",
+        "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
+      },
+      {
+        "fromSymbol": "uidPattern",
+        "toSymbol": "normalizeZefixUid",
+        "callExpression": "normalizeZefixUid",
         "sourcePath": "src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"
       },
       {
@@ -24922,6 +25298,12 @@
         "toSymbol": "normalizeManualRestApi",
         "callExpression": "normalizeManualRestApi",
         "sourcePath": "src/features/zefix/createZefixPublicRestApi.ts"
+      },
+      {
+        "fromSymbol": "mapLindasZefixCompanyResult",
+        "toSymbol": "normalizeZefixUid",
+        "callExpression": "normalizeZefixUid",
+        "sourcePath": "src/features/zefix/mapLindasZefixCompanyResult.ts"
       },
       {
         "fromSymbol": "verifyZefixAuthenticationAsync",
@@ -25574,6 +25956,16 @@
         "fromSymbol": "createZefixPublicRestApi",
         "toType": "ExternalRestApiDefinition",
         "sourcePath": "src/features/zefix/createZefixPublicRestApi.ts"
+      },
+      {
+        "fromSymbol": "mapLindasZefixCompanyResult",
+        "toType": "LindasZefixCompanyResult",
+        "sourcePath": "src/features/zefix/mapLindasZefixCompanyResult.ts"
+      },
+      {
+        "fromSymbol": "mapLindasZefixCompanyResult",
+        "toType": "Readonly",
+        "sourcePath": "src/features/zefix/mapLindasZefixCompanyResult.ts"
       },
       {
         "fromSymbol": "mapZefixCompanyResult",
@@ -26899,6 +27291,16 @@
         "fromSymbol": "ZurichHydrometricStation",
         "toType": "ZurichHydrometricStationFeature",
         "sourcePath": "src/types/geodata.ts"
+      },
+      {
+        "fromSymbol": "LindasZefixCompanyResult",
+        "toType": "LindasZefixCompany",
+        "sourcePath": "src/types/lindasZefix.ts"
+      },
+      {
+        "fromSymbol": "LindasZefixCompanyResult",
+        "toType": "Readonly",
+        "sourcePath": "src/types/lindasZefix.ts"
       },
       {
         "fromSymbol": "LindasZefixCompanyDiscoveryRequest",

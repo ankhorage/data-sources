@@ -72,8 +72,10 @@ graph LR
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
   module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
+  module_src_features_zefix_mapLindasZefixCompanyResult_ts["src/features/zefix/mapLindasZefixCompanyResult.ts"]
   module_src_features_zefix_mapZefixCompanyResult_ts["src/features/zefix/mapZefixCompanyResult.ts"]
   module_src_features_zefix_mapZefixLegalFormResult_ts["src/features/zefix/mapZefixLegalFormResult.ts"]
+  module_src_features_zefix_utils_normalizeZefixUid_ts["src/features/zefix/utils/normalizeZefixUid.ts"]
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts["src/features/zefix/verifyZefixAuthenticationAsync.ts"]
   module_src_flow_createFlowApiOperationHandle_ts["src/flow/createFlowApiOperationHandle.ts"]
   module_src_flow_dataContractGuards_ts["src/flow/dataContractGuards.ts"]
@@ -557,10 +559,17 @@ graph LR
   module_src_packageInfo_ts --> export_isSupportedApiProtocol
   export_isSupportedDataSourceKind["isSupportedDataSourceKind"]
   module_src_packageInfo_ts --> export_isSupportedDataSourceKind
+  export_LindasZefixCompany["LindasZefixCompany"]
+  module_src_types_lindasZefix_ts --> export_LindasZefixCompany
+  export_LindasZefixCompanyBinding["LindasZefixCompanyBinding"]
+  module_src_types_lindasZefix_ts --> export_LindasZefixCompanyBinding
   export_LindasZefixCompanyDiscoveryInput["LindasZefixCompanyDiscoveryInput"]
   module_src_types_lindasZefix_ts --> export_LindasZefixCompanyDiscoveryInput
   export_LindasZefixCompanyDiscoveryRequest["LindasZefixCompanyDiscoveryRequest"]
   module_src_types_lindasZefix_ts --> export_LindasZefixCompanyDiscoveryRequest
+  export_LindasZefixCompanyResult["LindasZefixCompanyResult"]
+  module_src_types_lindasZefix_ts --> export_LindasZefixCompanyResult
+  export_LindasZefixCompanyResult -.-> export_LindasZefixCompany
   export_ManualRestApiDefinition["ManualRestApiDefinition"]
   module_src_rest_index_ts --> export_ManualRestApiDefinition
   export_ManualRestApiDefinition -.-> export_ManualRestEndpointDefinition
@@ -613,6 +622,9 @@ graph LR
   export_mapGeoAdminFeature["mapGeoAdminFeature"]
   module_src_features_geodata_mapGeoAdminFeature_ts --> export_mapGeoAdminFeature
   export_mapGeoAdminFeature -.-> export_GeoAdminFeatureResult
+  export_mapLindasZefixCompanyResult["mapLindasZefixCompanyResult"]
+  module_src_features_zefix_mapLindasZefixCompanyResult_ts --> export_mapLindasZefixCompanyResult
+  export_mapLindasZefixCompanyResult -.-> export_LindasZefixCompanyResult
   export_mapMeteoSwissParametersCsv["mapMeteoSwissParametersCsv"]
   module_src_features_meteoswiss_mapMeteoSwissParametersCsv_ts --> export_mapMeteoSwissParametersCsv
   export_mapMeteoSwissParametersCsv -.-> export_MeteoSwissParameter

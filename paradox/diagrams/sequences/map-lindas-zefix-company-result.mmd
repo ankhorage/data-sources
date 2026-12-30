@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_mapLindasZefixCompanyResult as mapLindasZefixCompanyResult
+  participant participant_normalizeZefixUid as normalizeZefixUid
+  participant_mapLindasZefixCompanyResult->>participant_normalizeZefixUid: normalizeZefixUid()
+  participant_normalizeZefixUid-->>participant_mapLindasZefixCompanyResult: return

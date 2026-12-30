@@ -72,8 +72,10 @@ graph LR
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts["src/features/zefix/createLindasZefixCompanyDiscoveryRequest.ts"]
   module_src_features_zefix_createLindasZefixOpenDataApi_ts["src/features/zefix/createLindasZefixOpenDataApi.ts"]
   module_src_features_zefix_createZefixPublicRestApi_ts["src/features/zefix/createZefixPublicRestApi.ts"]
+  module_src_features_zefix_mapLindasZefixCompanyResult_ts["src/features/zefix/mapLindasZefixCompanyResult.ts"]
   module_src_features_zefix_mapZefixCompanyResult_ts["src/features/zefix/mapZefixCompanyResult.ts"]
   module_src_features_zefix_mapZefixLegalFormResult_ts["src/features/zefix/mapZefixLegalFormResult.ts"]
+  module_src_features_zefix_utils_normalizeZefixUid_ts["src/features/zefix/utils/normalizeZefixUid.ts"]
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts["src/features/zefix/verifyZefixAuthenticationAsync.ts"]
   module_src_flow_createFlowApiOperationHandle_ts["src/flow/createFlowApiOperationHandle.ts"]
   module_src_flow_dataContractGuards_ts["src/flow/dataContractGuards.ts"]
@@ -266,9 +268,12 @@ graph LR
   module_src_features_openDataSwiss_createOpenDataSwissCkanApi_ts --> module_src_rest_index_ts
   module_src_features_openDataSwiss_mapOpenDataSwissDatasetResult_ts --> module_src_types_openDataSwiss_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_features_zefix_createLindasZefixOpenDataApi_ts
+  module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_features_zefix_utils_normalizeZefixUid_ts
   module_src_features_zefix_createLindasZefixCompanyDiscoveryRequest_ts --> module_src_types_lindasZefix_ts
   module_src_features_zefix_createLindasZefixOpenDataApi_ts --> module_src_rest_index_ts
   module_src_features_zefix_createZefixPublicRestApi_ts --> module_src_rest_index_ts
+  module_src_features_zefix_mapLindasZefixCompanyResult_ts --> module_src_features_zefix_utils_normalizeZefixUid_ts
+  module_src_features_zefix_mapLindasZefixCompanyResult_ts --> module_src_types_lindasZefix_ts
   module_src_features_zefix_mapZefixCompanyResult_ts --> module_src_types_zefix_ts
   module_src_features_zefix_mapZefixLegalFormResult_ts --> module_src_types_zefix_ts
   module_src_features_zefix_verifyZefixAuthenticationAsync_ts --> module_src_rest_index_ts
