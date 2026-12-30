@@ -46,6 +46,7 @@ export {
 export { createLindasZefixCompanyDiscoveryRequest } from './features/zefix/createLindasZefixCompanyDiscoveryRequest.js';
 export { createLindasZefixOpenDataApi } from './features/zefix/createLindasZefixOpenDataApi.js';
 export { createZefixPublicRestApi } from './features/zefix/createZefixPublicRestApi.js';
+export { mapLindasZefixCompanyResult } from './features/zefix/mapLindasZefixCompanyResult.js';
 export {
   mapZefixCompanyResult,
   type ZefixCompanyResult,

@@ -4,47 +4,99 @@ import type {
 } from '../../types/lindasZefix.js';
 
 import { createLindasZefixOpenDataApi } from './createLindasZefixOpenDataApi.js';
+import { normalizeZefixUid } from './utils/normalizeZefixUid.js';
 
 /***
- * Creates a bounded LINDAS Zefix company-discovery request for one canton and, optionally, municipality.
+ * Creates a bounded LINDAS Zefix company-discovery request from a canton, legal-name text, or UID.
  *
- * LINDAS publishes canton and municipality resources by numeric FSO identifier. The generated query
- * selects only published Zefix identifiers and master data, remains read-only, and intentionally has
- * no company-name predicate or arbitrary-SPARQL input.
+ * At least one of `cantonId`, `text`, or `uid` is required; supplied criteria are combined.
+ * Text matches a case-insensitive substring of the published legal name. The query is read-only,
+ * has a fixed shape, and never accepts arbitrary SPARQL.
  */
 export function createLindasZefixCompanyDiscoveryRequest(
   input: LindasZefixCompanyDiscoveryInput,
 ): LindasZefixCompanyDiscoveryRequest {
-  const cantonId = positiveInteger(input.cantonId, 'cantonId');
-  const municipalityId =
-    input.municipalityId === undefined
-      ? undefined
-      : positiveInteger(input.municipalityId, 'municipalityId');
-  const limit = positiveInteger(input.limit, 'limit');
-  const offset = input.offset === undefined ? 0 : nonNegativeInteger(input.offset, 'offset');
+  const limit = boundedInteger(positiveInteger(input.limit, 'limit'), MAX_LIMIT, 'limit');
+  const offset =
+    input.offset === undefined
+      ? 0
+      : boundedInteger(nonNegativeInteger(input.offset, 'offset'), MAX_OFFSET, 'offset');
 
   return {
     api: createLindasZefixOpenDataApi(),
     endpointId: 'company-discovery',
     operationId: 'company.discover',
-    values: { query: discoveryQuery(cantonId, municipalityId, limit, offset) },
+    values: { query: discoveryQuery(discoveryCriteria(input), limit, offset) },
   };
 }
 
+const MAX_LIMIT = 1000;
+const MAX_OFFSET = 1_000_000;
+const MIN_TEXT_LENGTH = 2;
+const MAX_TEXT_LENGTH = 100;
+
+/*** Validates the supplied criteria and renders each as one predefined SPARQL constraint. */
+function discoveryCriteria(input: LindasZefixCompanyDiscoveryInput): DiscoveryCriteria {
+  const { cantonId, municipalityId, text, uid } = input;
+  if (cantonId === undefined && text === undefined && uid === undefined) {
+    throw new TypeError('One of cantonId, text, or uid is required.');
+  }
+  if (cantonId === undefined && municipalityId !== undefined) {
+    throw new TypeError('municipalityId requires cantonId.');
+  }
+
+  return {
+    before: [
+      ...(cantonId === undefined
+        ? []
+        : [
+            `VALUES ?canton { <https://ld.admin.ch/canton/${positiveInteger(cantonId, 'cantonId')}> }`,
+          ]),
+      ...(municipalityId === undefined
+        ? []
+        : [
+            `VALUES ?municipality { <https://ld.admin.ch/municipality/${positiveInteger(municipalityId, 'municipalityId')}> }`,
+          ]),
+      ...(uid === undefined ? [] : [uidPattern(uid)]),
+    ],
+    after: text === undefined ? [] : [textFilter(text)],
+  };
+}
+
+/*** Constrains companies to one exact canonical UID. */
+function uidPattern(value: string): string {
+  const uid = normalizeZefixUid(value);
+  if (uid === undefined) throw new TypeError('uid must be a Swiss UID such as CHE-123.456.789.');
+
+  return `?company schema:identifier ?requestedUid.
+  ?requestedUid schema:name "CompanyUID"; schema:value "${uid}".`;
+}
+
+/***
+ * Constrains legal names to a case-insensitive substring.
+ *
+ * Backslashes and control characters are rejected so that no input can form a SPARQL escape
+ * sequence; the only remaining string-literal delimiter, the double quote, is escaped.
+ */
+function textFilter(value: string): string {
+  const text = value.trim();
+  if (text.length < MIN_TEXT_LENGTH || text.length > MAX_TEXT_LENGTH || /[\\\p{Cc}]/u.test(text)) {
+    throw new TypeError(
+      `text must be ${MIN_TEXT_LENGTH} to ${MAX_TEXT_LENGTH} characters without backslashes or control characters.`,
+    );
+  }
+
+  return `FILTER(CONTAINS(LCASE(STR(?legalName)), LCASE("${text.replaceAll('"', '\\"')}")))`;
+}
+
 /*** Builds the fixed-shape SPARQL query used by LINDAS Zefix company discovery. */
-function discoveryQuery(
-  cantonId: number,
-  municipalityId: number | undefined,
-  limit: number,
-  offset: number,
-): string {
+function discoveryQuery(criteria: DiscoveryCriteria, limit: number, offset: number): string {
   return `PREFIX schema: <http://schema.org/>
 PREFIX zefix: <https://schema.ld.admin.ch/>
 
 SELECT ?company ?uid ?chid ?ehraid ?legalName ?legalForm ?municipality ?municipalityName ?canton ?streetAddress ?postalCode ?addressLocality
 WHERE {
-  VALUES ?canton { <https://ld.admin.ch/canton/${cantonId}> }
-  ${municipalityValues(municipalityId)}
+  ${criteria.before.join('\n  ')}
   ?company a zefix:ZefixOrganisation;
     schema:legalName ?legalName;
     zefix:municipality ?municipality.
@@ -69,17 +121,11 @@ WHERE {
     OPTIONAL { ?address schema:postalCode ?postalCode. }
     OPTIONAL { ?address schema:addressLocality ?addressLocality. }
   }
+  ${criteria.after.join('\n  ')}
 }
-ORDER BY ?company
+ORDER BY ?company ?uid ?chid ?ehraid ?legalName ?legalForm ?municipality ?municipalityName ?streetAddress ?postalCode ?addressLocality
 LIMIT ${limit}
 OFFSET ${offset}`;
-}
-
-/*** Adds the optional published municipality resource constraint. */
-function municipalityValues(municipalityId: number | undefined): string {
-  return municipalityId === undefined
-    ? ''
-    : `VALUES ?municipality { <https://ld.admin.ch/municipality/${municipalityId}> }`;
 }
 
 /*** Rejects values that cannot safely form a published positive numeric resource identifier. */
@@ -96,4 +142,15 @@ function nonNegativeInteger(value: number, name: string): number {
     throw new TypeError(`${name} must be a non-negative safe integer.`);
   }
   return value;
+}
+
+/*** Rejects values above the documented discovery bound. */
+function boundedInteger(value: number, maximum: number, name: string): number {
+  if (value > maximum) throw new TypeError(`${name} must not exceed ${maximum}.`);
+  return value;
+}
+
+interface DiscoveryCriteria {
+  readonly after: readonly string[];
+  readonly before: readonly string[];
 }
