@@ -152,7 +152,7 @@
     "proj4": "^2.23.1"
   },
   "devDependencies": {
-    "@ankhorage/ankh": "^0.13.64",
+    "@ankhorage/ankh": "^0.13.65",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/devtools": "^4.0.53",
     "@ankhorage/paradox": "^0.7.8",
