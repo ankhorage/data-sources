@@ -27,6 +27,7 @@ const COMPANY_FIELDS: ReadonlySet<string> = new Set([
   'addressLocality',
   'canton',
   'chid',
+  'description',
   'ehraid',
   'legalForm',
   'legalName',

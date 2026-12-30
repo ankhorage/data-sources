@@ -10,7 +10,7 @@ import { normalizeZefixUid } from './utils/normalizeZefixUid.js';
  * Creates a bounded LINDAS Zefix company-discovery request from a canton, legal-name text, or UID.
  *
  * At least one of `cantonId`, `text`, or `uid` is required; supplied criteria are combined.
- * Text matches a case-insensitive substring of the published legal name. The query is read-only,
+ * Text matches a case-insensitive substring of the published legal name or purpose description. The query is read-only,
  * has a fixed shape, and never accepts arbitrary SPARQL.
  */
 export function createLindasZefixCompanyDiscoveryRequest(
@@ -73,7 +73,7 @@ function uidPattern(value: string): string {
 }
 
 /***
- * Constrains legal names to a case-insensitive substring.
+ * Constrains legal names or purpose descriptions to a case-insensitive substring.
  *
  * Backslashes and control characters are rejected so that no input can form a SPARQL escape
  * sequence; the only remaining string-literal delimiter, the double quote, is escaped.
@@ -86,7 +86,8 @@ function textFilter(value: string): string {
     );
   }
 
-  return `FILTER(CONTAINS(LCASE(STR(?legalName)), LCASE("${text.replaceAll('"', '\\"')}")))`;
+  const literal = `LCASE("${text.replaceAll('"', '\\"')}")`;
+  return `FILTER(CONTAINS(LCASE(STR(?legalName)), ${literal}) || CONTAINS(LCASE(COALESCE(STR(?description), "")), ${literal}))`;
 }
 
 /*** Builds the fixed-shape SPARQL query used by LINDAS Zefix company discovery. */
@@ -94,7 +95,7 @@ function discoveryQuery(criteria: DiscoveryCriteria, limit: number, offset: numb
   return `PREFIX schema: <http://schema.org/>
 PREFIX zefix: <https://schema.ld.admin.ch/>
 
-SELECT ?company ?uid ?chid ?ehraid ?legalName ?legalForm ?municipality ?municipalityName ?canton ?streetAddress ?postalCode ?addressLocality
+SELECT ?company ?uid ?chid ?ehraid ?legalName ?description ?legalForm ?municipality ?municipalityName ?canton ?streetAddress ?postalCode ?addressLocality
 WHERE {
   ${criteria.before.join('\n  ')}
   ?company a zefix:ZefixOrganisation;
@@ -102,6 +103,7 @@ WHERE {
     zefix:municipality ?municipality.
   ?municipality schema:containedInPlace ?canton;
     schema:name ?municipalityName.
+  OPTIONAL { ?company schema:description ?description. }
   OPTIONAL { ?company schema:additionalType ?legalForm. }
   OPTIONAL {
     ?company schema:identifier ?uidIdentifier.
@@ -123,7 +125,7 @@ WHERE {
   }
   ${criteria.after.join('\n  ')}
 }
-ORDER BY ?company ?uid ?chid ?ehraid ?legalName ?legalForm ?municipality ?municipalityName ?streetAddress ?postalCode ?addressLocality
+ORDER BY ?company ?uid ?chid ?ehraid ?legalName ?description ?legalForm ?municipality ?municipalityName ?streetAddress ?postalCode ?addressLocality
 LIMIT ${limit}
 OFFSET ${offset}`;
 }

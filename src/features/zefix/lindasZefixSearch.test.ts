@@ -6,10 +6,11 @@ import {
 } from '../../index.js';
 
 describe('LINDAS Zefix text and UID search', () => {
-  it('searches legal names without requiring a canton', () => {
+  it('searches legal names and purposes without requiring a canton', () => {
     const { query } = createLindasZefixCompanyDiscoveryRequest({ text: ' Web ', limit: 10 }).values;
 
-    expect(query).toContain('FILTER(CONTAINS(LCASE(STR(?legalName)), LCASE("Web")))');
+    expect(query).toContain('FILTER(CONTAINS(LCASE(STR(?legalName)), LCASE("Web"))');
+    expect(query).toContain('LCASE(COALESCE(STR(?description), "")), LCASE("Web")');
     expect(query).not.toContain('VALUES ?canton');
   });
 

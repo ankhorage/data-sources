@@ -14,7 +14,7 @@ export interface LindasZefixCompanyDiscoveryInput {
   readonly municipalityId?: number;
   /** Zero-based result offset for SPARQL pagination, at most 1000000. Defaults to zero. */
   readonly offset?: number;
-  /** Case-insensitive legal-name substring of 2 to 100 characters. */
+  /** Case-insensitive substring of the legal name or purpose description, 2 to 100 characters. */
   readonly text?: string;
   /** Exact Swiss UID, with or without separators. */
   readonly uid?: string;
@@ -40,6 +40,8 @@ export interface LindasZefixCompany {
   readonly addressLocality?: string;
   readonly canton?: string;
   readonly chid?: string;
+  /** Published company purpose. */
+  readonly description?: string;
   readonly ehraid?: string;
   readonly legalForm?: string;
   readonly legalName?: string;
