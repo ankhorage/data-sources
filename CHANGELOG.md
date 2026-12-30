@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.18.1
+
+### Patch Changes
+
+- cf389cb: Update dependencies: `@ankhorage/contracts`.
+
 ## 2.18.0
 
 ### Minor Changes
