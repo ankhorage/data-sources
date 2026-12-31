@@ -298,6 +298,11 @@
       <small>2 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/eawagEric/readUwoFieldObservations.ts">
+      src/features/eawagEric/readUwoFieldObservations.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/geodata/createGeoAdminRestApi.ts">
       src/features/geodata/createGeoAdminRestApi.ts
       <small>1 function</small>
@@ -619,7 +624,7 @@
       <div class="summary">
         <div><strong>287</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>119</strong><span class="muted">modules</span></div>
+        <div><strong>121</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -938,6 +943,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/eawagEric.ts</code></p>
     <p><strong>Exports:</strong> <code>mapUwoFieldObservation</code></p>
+  </article><article class="item" data-search="src/features/eawagEric/readUwoFieldObservations.ts src/features/eawagEric/createUwoFieldObservationSelection.ts src/features/eawagEric/mapUwoFieldObservation.ts src/types/eawagEric.ts readUwoFieldObservations">
+    <h3>src/features/eawagEric/readUwoFieldObservations.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/eawagEric/createUwoFieldObservationSelection.ts</code>, <code>src/features/eawagEric/mapUwoFieldObservation.ts</code>, <code>src/types/eawagEric.ts</code></p>
+    <p><strong>Exports:</strong> <code>readUwoFieldObservations</code></p>
   </article><article class="item" data-search="src/features/geodata/createGeoAdminRestApi.ts src/rest/index.ts createGeoAdminRestApi">
     <h3>src/features/geodata/createGeoAdminRestApi.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1253,6 +1263,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createManualRestApi</code>, <code>extractRestPathParams</code>, <code>isManualRestMethod</code>, <code>ManualRestApiDefinition</code>, <code>ManualRestEndpointDefinition</code>, <code>ManualRestMethod</code>, <code>ManualRestOperationDefinition</code>, <code>normalizeManualRestApi</code>, <code>normalizeManualRestMethod</code>, <code>validateManualRestApi</code></p>
+  </article><article class="item" data-search="src/server/index.ts readUwoFieldObservations">
+    <h3>src/server/index.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>readUwoFieldObservations</code></p>
   </article><article class="item" data-search="src/test-runner/binary.ts src/test-runner/result.ts src/test-runner/types.ts createBinaryEndpointTestResult">
     <h3>src/test-runner/binary.ts</h3>
     <p class="muted">Referenced module</p>
@@ -12251,6 +12266,11 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_mapUwoFieldObservation_ts[&quot;src/features/eawagEric/mapUwoFieldObservation.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_features_eawagEric_mapUwoFieldObservation_ts
   module_src_features_eawagEric_mapUwoFieldObservation_ts --&gt; module_src_types_eawagEric_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts[&quot;src/features/eawagEric/readUwoFieldObservations.ts&quot;]
+  package__ankhorage_data_sources -.-&gt; module_src_features_eawagEric_readUwoFieldObservations_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_createUwoFieldObservationSelection_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_mapUwoFieldObservation_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_geodata_createGeoAdminRestApi_ts[&quot;src/features/geodata/createGeoAdminRestApi.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_features_geodata_createGeoAdminRestApi_ts
   module_src_features_geodata_createGeoAdminRestApi_ts --&gt; module_src_rest_index_ts
@@ -12481,6 +12501,8 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   package__ankhorage_data_sources -.-&gt; module_src_platform_index_ts
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_rest_index_ts
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  package__ankhorage_data_sources -.-&gt; module_src_server_index_ts
   module_src_test_runner_binary_ts[&quot;src/test-runner/binary.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_binary_ts
   module_src_test_runner_binary_ts --&gt; module_src_test_runner_result_ts
@@ -12703,6 +12725,11 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_mapUwoFieldObservation_ts[&quot;src/features/eawagEric/mapUwoFieldObservation.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_features_eawagEric_mapUwoFieldObservation_ts
   module_src_features_eawagEric_mapUwoFieldObservation_ts --&gt; module_src_types_eawagEric_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts[&quot;src/features/eawagEric/readUwoFieldObservations.ts&quot;]
+  package__ankhorage_data_sources -.-&gt; module_src_features_eawagEric_readUwoFieldObservations_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_createUwoFieldObservationSelection_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_mapUwoFieldObservation_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_geodata_createGeoAdminRestApi_ts[&quot;src/features/geodata/createGeoAdminRestApi.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_features_geodata_createGeoAdminRestApi_ts
   module_src_features_geodata_createGeoAdminRestApi_ts --&gt; module_src_rest_index_ts
@@ -12933,6 +12960,8 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   package__ankhorage_data_sources -.-&gt; module_src_platform_index_ts
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_rest_index_ts
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
+  package__ankhorage_data_sources -.-&gt; module_src_server_index_ts
   module_src_test_runner_binary_ts[&quot;src/test-runner/binary.ts&quot;]
   package__ankhorage_data_sources -.-&gt; module_src_test_runner_binary_ts
   module_src_test_runner_binary_ts --&gt; module_src_test_runner_result_ts
@@ -13024,6 +13053,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts[&quot;src/features/eawagEric/createUwoFieldObservationSelection.ts&quot;]
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts[&quot;src/features/eawagEric/mapEawagEricDatasetResult.ts&quot;]
   module_src_features_eawagEric_mapUwoFieldObservation_ts[&quot;src/features/eawagEric/mapUwoFieldObservation.ts&quot;]
+  module_src_features_eawagEric_readUwoFieldObservations_ts[&quot;src/features/eawagEric/readUwoFieldObservations.ts&quot;]
   module_src_features_geodata_createGeoAdminRestApi_ts[&quot;src/features/geodata/createGeoAdminRestApi.ts&quot;]
   module_src_features_geodata_createGeoAdminWmsApi_ts[&quot;src/features/geodata/createGeoAdminWmsApi.ts&quot;]
   module_src_features_geodata_createZurichHydrometricStationsApi_ts[&quot;src/features/geodata/createZurichHydrometricStationsApi.ts&quot;]
@@ -13087,6 +13117,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_packageInfo_ts[&quot;src/packageInfo.ts&quot;]
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
   module_src_test_runner_binary_ts[&quot;src/test-runner/binary.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
   module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
@@ -13193,6 +13224,9 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_eawagEric_mapUwoFieldObservation_ts --&gt; module_src_types_eawagEric_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_createUwoFieldObservationSelection_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_mapUwoFieldObservation_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_geodata_createGeoAdminRestApi_ts --&gt; module_src_rest_index_ts
   module_src_features_geodata_createGeoAdminWmsApi_ts --&gt; module_src_rest_index_ts
   module_src_features_geodata_createZurichHydrometricStationsApi_ts --&gt; module_src_rest_index_ts
@@ -13355,6 +13389,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts[&quot;src/features/eawagEric/createUwoFieldObservationSelection.ts&quot;]
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts[&quot;src/features/eawagEric/mapEawagEricDatasetResult.ts&quot;]
   module_src_features_eawagEric_mapUwoFieldObservation_ts[&quot;src/features/eawagEric/mapUwoFieldObservation.ts&quot;]
+  module_src_features_eawagEric_readUwoFieldObservations_ts[&quot;src/features/eawagEric/readUwoFieldObservations.ts&quot;]
   module_src_features_geodata_createGeoAdminRestApi_ts[&quot;src/features/geodata/createGeoAdminRestApi.ts&quot;]
   module_src_features_geodata_createGeoAdminWmsApi_ts[&quot;src/features/geodata/createGeoAdminWmsApi.ts&quot;]
   module_src_features_geodata_createZurichHydrometricStationsApi_ts[&quot;src/features/geodata/createZurichHydrometricStationsApi.ts&quot;]
@@ -13418,6 +13453,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_packageInfo_ts[&quot;src/packageInfo.ts&quot;]
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
   module_src_test_runner_binary_ts[&quot;src/test-runner/binary.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
   module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
@@ -13524,6 +13560,9 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_eawagEric_mapUwoFieldObservation_ts --&gt; module_src_types_eawagEric_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_createUwoFieldObservationSelection_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_features_eawagEric_mapUwoFieldObservation_ts
+  module_src_features_eawagEric_readUwoFieldObservations_ts --&gt; module_src_types_eawagEric_ts
   module_src_features_geodata_createGeoAdminRestApi_ts --&gt; module_src_rest_index_ts
   module_src_features_geodata_createGeoAdminWmsApi_ts --&gt; module_src_rest_index_ts
   module_src_features_geodata_createZurichHydrometricStationsApi_ts --&gt; module_src_rest_index_ts
@@ -13688,6 +13727,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts[&quot;src/features/eawagEric/createUwoFieldObservationSelection.ts&quot;]
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts[&quot;src/features/eawagEric/mapEawagEricDatasetResult.ts&quot;]
   module_src_features_eawagEric_mapUwoFieldObservation_ts[&quot;src/features/eawagEric/mapUwoFieldObservation.ts&quot;]
+  module_src_features_eawagEric_readUwoFieldObservations_ts[&quot;src/features/eawagEric/readUwoFieldObservations.ts&quot;]
   module_src_features_geodata_createGeoAdminRestApi_ts[&quot;src/features/geodata/createGeoAdminRestApi.ts&quot;]
   module_src_features_geodata_createGeoAdminWmsApi_ts[&quot;src/features/geodata/createGeoAdminWmsApi.ts&quot;]
   module_src_features_geodata_createZurichHydrometricStationsApi_ts[&quot;src/features/geodata/createZurichHydrometricStationsApi.ts&quot;]
@@ -13751,6 +13791,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_packageInfo_ts[&quot;src/packageInfo.ts&quot;]
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
   module_src_test_runner_binary_ts[&quot;src/test-runner/binary.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
   module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
@@ -14677,6 +14718,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_features_eawagEric_createUwoFieldObservationSelection_ts[&quot;src/features/eawagEric/createUwoFieldObservationSelection.ts&quot;]
   module_src_features_eawagEric_mapEawagEricDatasetResult_ts[&quot;src/features/eawagEric/mapEawagEricDatasetResult.ts&quot;]
   module_src_features_eawagEric_mapUwoFieldObservation_ts[&quot;src/features/eawagEric/mapUwoFieldObservation.ts&quot;]
+  module_src_features_eawagEric_readUwoFieldObservations_ts[&quot;src/features/eawagEric/readUwoFieldObservations.ts&quot;]
   module_src_features_geodata_createGeoAdminRestApi_ts[&quot;src/features/geodata/createGeoAdminRestApi.ts&quot;]
   module_src_features_geodata_createGeoAdminWmsApi_ts[&quot;src/features/geodata/createGeoAdminWmsApi.ts&quot;]
   module_src_features_geodata_createZurichHydrometricStationsApi_ts[&quot;src/features/geodata/createZurichHydrometricStationsApi.ts&quot;]
@@ -14740,6 +14782,7 @@ URLs, credentials, defaults, headers, cookies, or executable values.</p>
   module_src_packageInfo_ts[&quot;src/packageInfo.ts&quot;]
   module_src_platform_index_ts[&quot;src/platform/index.ts&quot;]
   module_src_rest_index_ts[&quot;src/rest/index.ts&quot;]
+  module_src_server_index_ts[&quot;src/server/index.ts&quot;]
   module_src_test_runner_binary_ts[&quot;src/test-runner/binary.ts&quot;]
   module_src_test_runner_index_ts[&quot;src/test-runner/index.ts&quot;]
   module_src_test_runner_isDataContractValue_ts[&quot;src/test-runner/isDataContractValue.ts&quot;]
@@ -17510,6 +17553,15 @@ Without a window the provider states no expected update rate, so age alone is ne
     <h3>text</h3>
     <p class="muted"><code>src/features/eawagEric/mapUwoFieldObservation.ts:51:1</code></p>
     <p>Reads a non-blank SQLite text field.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-eawageric-readuwofieldobservations-ts" class="view" data-view="src/features/eawagEric/readUwoFieldObservations.ts" hidden>
+    <section class="panel">
+      <h2>src/features/eawagEric/readUwoFieldObservations.ts</h2>
+      <article class="item" data-search="readUwoFieldObservations src/features/eawagEric/readUwoFieldObservations.ts Read a bounded site and time selection from an explicitly supplied local UWO SQLite file.">
+    <h3>readUwoFieldObservations</h3>
+    <p class="muted"><code>src/features/eawagEric/readUwoFieldObservations.ts:9:1</code></p>
+    <p>Read a bounded site and time selection from an explicitly supplied local UWO SQLite file.</p>
 </article>
     </section>
   </section><section id="view-src-features-geodata-creategeoadminrestapi-ts" class="view" data-view="src/features/geodata/createGeoAdminRestApi.ts" hidden>

@@ -1,5 +1,11 @@
 # @ankhorage/data-sources
 
+## 2.19.0
+
+### Minor Changes
+
+- a34ed5b: Add a server-only reader for bounded, parameterized selections from locally supplied UWO SQLite resources.
+
 ## 2.18.5
 
 ### Patch Changes

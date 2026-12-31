@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v2.18.5",
+      "value": "v2.19.0",
       "color": "cb3837"
     },
     {
@@ -713,6 +713,18 @@
       ],
       "exports": [
         "mapUwoFieldObservation"
+      ]
+    },
+    {
+      "path": "src/features/eawagEric/readUwoFieldObservations.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "src/types/eawagEric.ts"
+      ],
+      "exports": [
+        "readUwoFieldObservations"
       ]
     },
     {
@@ -2048,6 +2060,14 @@
         "normalizeManualRestApi",
         "normalizeManualRestMethod",
         "validateManualRestApi"
+      ]
+    },
+    {
+      "path": "src/server/index.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readUwoFieldObservations"
       ]
     },
     {
@@ -17661,6 +17681,17 @@
       }
     },
     {
+      "name": "readUwoFieldObservations",
+      "description": "Read a bounded site and time selection from an explicitly supplied local UWO SQLite file.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/eawagEric/readUwoFieldObservations.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeoAdminRestApi",
       "description": "Create the public, read-only geo.admin.ch REST descriptor for feature discovery and layer metadata.\n\nFeature operations default to GeoJSON in EPSG:4326. The provider limits these services to\ninteractive use: one query at a time, never a sweep over bounding boxes to export a layer.",
       "see": [],
@@ -21922,6 +21953,11 @@
         "sourcePath": "src/platform/index.ts"
       },
       {
+        "fromPath": "src/server/index.ts",
+        "toPath": "src/features/eawagEric/readUwoFieldObservations.ts",
+        "sourcePath": "src/server/index.ts"
+      },
+      {
         "fromPath": "src/test-runner/binary.ts",
         "toPath": "src/test-runner/result.ts",
         "sourcePath": "src/test-runner/binary.ts"
@@ -22290,6 +22326,21 @@
         "fromPath": "src/features/eawagEric/mapUwoFieldObservation.ts",
         "toPath": "src/types/eawagEric.ts",
         "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/readUwoFieldObservations.ts",
+        "toPath": "src/types/eawagEric.ts",
+        "sourcePath": "src/features/eawagEric/readUwoFieldObservations.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/readUwoFieldObservations.ts",
+        "toPath": "src/features/eawagEric/createUwoFieldObservationSelection.ts",
+        "sourcePath": "src/features/eawagEric/readUwoFieldObservations.ts"
+      },
+      {
+        "fromPath": "src/features/eawagEric/readUwoFieldObservations.ts",
+        "toPath": "src/features/eawagEric/mapUwoFieldObservation.ts",
+        "sourcePath": "src/features/eawagEric/readUwoFieldObservations.ts"
       },
       {
         "fromPath": "src/features/geodata/createGeoAdminRestApi.ts",
@@ -24566,6 +24617,18 @@
         "toSymbol": "text",
         "callExpression": "text",
         "sourcePath": "src/features/eawagEric/mapUwoFieldObservation.ts"
+      },
+      {
+        "fromSymbol": "readUwoFieldObservations",
+        "toSymbol": "createUwoFieldObservationSelection",
+        "callExpression": "createUwoFieldObservationSelection",
+        "sourcePath": "src/features/eawagEric/readUwoFieldObservations.ts"
+      },
+      {
+        "fromSymbol": "src/features/eawagEric/readUwoFieldObservations.ts",
+        "toSymbol": "mapUwoFieldObservation",
+        "callExpression": "mapUwoFieldObservation",
+        "sourcePath": "src/features/eawagEric/readUwoFieldObservations.ts"
       },
       {
         "fromSymbol": "createGeoAdminRestApi",
